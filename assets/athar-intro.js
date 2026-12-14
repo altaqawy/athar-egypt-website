@@ -17,6 +17,7 @@
  const S=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
  const A=(node,key,val)=>node.setAttribute(key,val);
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const mobile=matchMedia('(max-width: 600px), (pointer: coarse)').matches;
  const duration=4800;
  let active=null, slow=false;
  const marks=art.map(d=>'<path d="'+d+'"/>').join('');
@@ -30,6 +31,7 @@
     *{box-sizing:border-box}
     #stage{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 49% 44%,#fffdf6 0,#fff9ed 52%,#f4e7d4 100%)}
     #weave{position:absolute;inset:0;width:100%;height:100%;mask-image:radial-gradient(ellipse closest-side at center,transparent 46%,#000 180%);opacity:.58}
+    @media(max-width:600px){#weave{display:none}#flower{width:min(76vw,52vh,520px)}}
     #flower{position:absolute;top:50%;left:50%;width:min(78vw,64vh,760px);height:auto;transform:translate(-50%,-50%);overflow:visible}
     #tools{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;direction:rtl;white-space:nowrap}
     button{font:14px ui,Tahoma,sans-serif;cursor:pointer;color:#485b62;background:#fff9ede8;border:1px solid #dbccba;padding:8px 16px;min-height:43px;border-radius:40px;display:flex;align-items:center;gap:9px}
@@ -69,7 +71,9 @@
      const shift=S(.408,.572,t);
      const release=S(.847,1,t);
      const diag=Math.hypot(innerWidth,innerHeight);
-     const fly=release?diag*560/Math.max(1,root.getElementById('flower').getBoundingClientRect().width):0;
+     const compact=innerHeight<=410;
+     const flowerWidth=compact?Math.min(innerWidth*.69,innerHeight*.55):Math.min(innerWidth*.78,innerHeight*.64,760);
+     const fly=release?diag*560/Math.max(1,flowerWidth):0;
      const spin=S(.579,.781,t);
      const swivel=-3.682*shift+90*spin;
      const size=1.34-.384*shift+.023*S(.63,.738,t)-.04*S(.724,.785,t)+release*.39;
@@ -111,9 +115,9 @@
      A(rim.children[1],'stroke-dashoffset',1-S(.50,.75,t));
      A(rim,'opacity',rimIn*.68*(1-S(.818,.913,t)));
      A(rim,'transform',`scale(${size}) rotate(${-31+swivel})`);
-     stage.style.opacity=cover;
+     stage.style.opacity=mobile?cover*(1-S(.90,1,t)):cover;
      A(flower,'opacity',1-S(.29,.86,release));
-     if(release>0){
+     if(release>0&&!mobile){
        const radius=Math.ceil(Math.hypot(innerWidth,innerHeight)*.516);
        const r=radius*release;
        stage.style.maskImage=`radial-gradient(circle at 50% 50%,transparent ${Math.max(0,r-2)}px,#000 ${r}px)`;

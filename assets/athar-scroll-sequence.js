@@ -39,14 +39,18 @@
   }
 
   function findGate(current, target, direction) {
-    for (const gate of gates) {
-      const { start, end } = getRange(gate);
-      if (direction > 0 && current < end - 1 && target > start + 1) {
-        return { gate, start, end };
-      }
-      if (direction < 0 && current > start + 1 && target < end - 1) {
-        return { gate, start, end };
-      }
+    const candidates = gates.map(gate => ({ gate, ...getRange(gate) }));
+    if (direction > 0) {
+      // When a single wheel event crosses several scenes, handle the nearest one first.
+      return candidates
+        .filter(item => current < item.end - 1 && target > item.start + 1)
+        .sort((a, b) => a.start - b.start)[0] || null;
+    }
+    if (direction < 0) {
+      // On reverse scroll, resume the most recently entered scene first.
+      return candidates
+        .filter(item => current > item.start + 1 && target < item.end - 1)
+        .sort((a, b) => b.end - a.end)[0] || null;
     }
     return null;
   }

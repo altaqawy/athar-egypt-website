@@ -642,6 +642,47 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 }
 
 
+
+/* ATHAR MOBILE PIN FIX */
+:root{--athar-story-view:100vh;--athar-pin-top:93px;--athar-story-height:calc(var(--athar-story-view) - var(--athar-pin-top))}
+@supports(height:100svh){:root{--athar-story-view:100svh}}
+@media(max-width:860px){:root{--athar-pin-top:83px}}
+@media(max-width:600px){:root{--athar-pin-top:67px}}
+html{overflow-x:clip}
+body:not(.overlay-open):not(.athar-intro-active){overflow:visible;overflow-x:clip}
+#home,.motif-story-v7,.halde-reveal,.scroll-museum,.motif-scroll-track{overflow:visible!important}
+.halde-reveal{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.15)!important;min-height:0!important}
+.scroll-museum{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.35)!important;min-height:0!important}
+.motif-scroll-track{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.95)!important;min-height:0!important}
+.halde-viewport,.museum-sticky,.motif-sticky-stage{position:sticky;top:var(--athar-pin-top);height:var(--athar-story-height);min-height:0!important;overflow:hidden}
+@media(max-width:860px){
+ .halde-reveal{height:calc(var(--athar-story-height) + var(--athar-story-view) * .95)!important}
+ .scroll-museum{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.05)!important}
+ .motif-scroll-track{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.5)!important}
+ .motif-stage-layout{height:100%;padding-top:10px;padding-bottom:28px;gap:8px;justify-content:center}
+ .motif-stage-copy{padding-top:0}
+ .motif-stage-copy p{min-height:0;margin:4px 0 0}
+ .motif-artwork{width:min(100%,calc(var(--athar-story-height) * .53),470px);height:auto;max-height:none;flex:0 0 auto}
+ .motif-stage-footer{bottom:9px}
+ .halde-kicker{top:9%}
+ .museum-heading{top:6%}
+ .museum-note{bottom:4%}
+ .museum-object{width:min(70vw,calc(var(--athar-story-height) * .55));top:51%}
+}
+@media(max-width:860px) and (max-height:560px) and (orientation:landscape){
+ .motif-stage-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ .motif-artwork{width:min(100%,calc(var(--athar-story-height) * .8))}
+ .motif-stage-copy h3{font-size:26px}
+}
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
+ .halde-viewport,.motif-sticky-stage{touch-action:pan-x pinch-zoom}
+}
+@media(prefers-reduced-motion:reduce){
+ .halde-reveal,.scroll-museum,.motif-scroll-track{height:auto!important;min-height:0!important}
+ .halde-viewport,.museum-sticky,.motif-sticky-stage{position:relative!important;top:auto;height:var(--athar-story-height);min-height:0!important;touch-action:auto}
+ .motif-stage-layout{min-height:0}
+}
+
 /* ATHAR BLOOM INTRO */
 body.athar-intro-active{overflow:hidden}
 
@@ -1250,9 +1291,10 @@ initializeCatalog();
     ticking=false;
     if(motion.matches){viewport.style.setProperty('--expand','1');viewport.style.setProperty('--fx-progress','1');words.forEach(w=>w.classList.add('lit'));return}
     const rect=section.getBoundingClientRect();
-    const distance=Math.max(1,rect.height-innerHeight);
-    const progress=clamp(-rect.top/distance);
-    const expanded=clamp((progress-.04)/.96);
+    const pinTop=parseFloat(getComputedStyle(viewport).top)||0;
+    const distance=Math.max(1,rect.height-viewport.getBoundingClientRect().height);
+    const progress=clamp((pinTop-rect.top)/distance);
+    const expanded=clamp((progress-.035)/.845);
     viewport.style.setProperty('--expand',expanded.toFixed(4));
     viewport.style.setProperty('--fx-progress',progress.toFixed(4));
     const m=manifesto.getBoundingClientRect();
@@ -1280,8 +1322,9 @@ initializeCatalog();
     pending=false;
     const vh=window.innerHeight || 800;
     const r=scene.getBoundingClientRect();
-    const distance=Math.max(1,r.height-vh);
-    const p=clamp(-r.top/distance,0,1);
+    const pinTop=parseFloat(getComputedStyle(stage).top)||0;
+    const distance=Math.max(1,r.height-stage.getBoundingClientRect().height);
+    const p=reduced.matches?1:clamp((pinTop-r.top)/distance,0,1);
     const appear=reduced.matches ? 1 : clamp((p-.12)/.24,0,1);
     const phase=reduced.matches ? 0 : clamp((p-.59)/.24,0,1);
     stage.style.setProperty('--progress',p.toFixed(3));
@@ -1331,11 +1374,12 @@ initializeCatalog();
     raf=0;
     const r=track.getBoundingClientRect();
     const vh=window.innerHeight || 800;
-    const scrollable=Math.max(1,r.height-vh);
-    const p=reduced.matches ? 1 : clamp(-r.top/scrollable);
+    const pinTop=parseFloat(getComputedStyle(stage).top)||0;
+    const scrollable=Math.max(1,r.height-stage.getBoundingClientRect().height);
+    const p=reduced.matches ? 1 : clamp((pinTop-r.top)/scrollable);
     // Hold the original photo, reveal the floating motif, then the final gold product.
     const reveal=smooth((p-.20)/.22);
-    const gold=smooth((p-.60)/.36);
+    const gold=smooth((p-.56)/.31);
     const source=1-reveal;
     const historic=reveal*(1-gold);
     const product=gold;
@@ -1365,6 +1409,6 @@ initializeCatalog();
 })();
 
 </script>
-<script src="assets/athar-scroll-sequence.js"></script>
+<script src="assets/athar-scroll-sequence.js?v=mobile-pin-2"></script>
 </body>
 </html>

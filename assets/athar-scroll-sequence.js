@@ -1,150 +1,63 @@
-/* Athar — finish each cinematic scroll scene before releasing the next section. */
+/* Athar cinematic scroll — measured pin geometry, scoped touch input. */
 (() => {
-  'use strict';
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const selectors = [
-    { selector: '.halde-reveal', name: 'architecture-to-piece' },
-    { selector: '[data-motif-track]', name: 'ornament-journey' }
-  ];
-
-  const gates = selectors
-    .map(item => ({ ...item, element: document.querySelector(item.selector) }))
-    .filter(item => item.element);
-
-  if (!gates.length) return;
-
-  let lastTouchY = null;
-
-  function isBlockedTarget(target) {
-    if (!(target instanceof Element)) return false;
-    return !!target.closest(
-      'input, textarea, select, [contenteditable="true"], [data-native-scroll], .drawer, .mobile-nav'
-    );
+ 'use strict';
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const gates=[['.halde-reveal','.halde-viewport'],['[data-motif-track]','[data-motif-stage]']].map(([a,b])=>({track:document.querySelector(a),stage:document.querySelector(b)})).filter(g=>g.track&&g.stage);
+ if(!gates.length)return;
+ let touch=null;
+ const blocked=t=>t instanceof Element&&!!t.closest('input,textarea,select,[contenteditable=true],[data-native-scroll],.drawer,.mobile-nav,.product-dialog');
+ const enabled=e=>!reduced.matches&&!document.body.classList.contains('overlay-open')&&!document.body.classList.contains('athar-intro-active')&&!blocked(e.target);
+ function range(g){
+  const rect=g.track.getBoundingClientRect(),pin=parseFloat(getComputedStyle(g.stage).top)||0;
+  const start=rect.top+scrollY-pin;
+  return {start,end:start+Math.max(0,rect.height-g.stage.getBoundingClientRect().height)};
+ }
+ function nearest(y,target){
+  const all=gates.map(range);
+  return target>y?all.filter(g=>y<g.end-.5&&target>g.start).sort((a,b)=>a.start-b.start)[0]:all.filter(g=>y>g.start+.5&&target<g.end).sort((a,b)=>b.end-a.end)[0];
+ }
+ function instant(y){
+  const root=document.documentElement,old=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';
+  try{window.scrollTo({top:Math.max(0,y),behavior:'instant'})}catch{window.scrollTo(0,Math.max(0,y))}
+  root.style.scrollBehavior=old;
+ }
+ function advance(delta,limit,manual=false){
+  if(!Number.isFinite(delta)||!delta)return false;
+  const y=scrollY,gate=nearest(y,y+delta);
+  if(!gate&&!manual)return false;
+  let next=y+Math.sign(delta)*Math.min(Math.abs(delta),limit);
+  if(gate){
+   if(delta>0)next=y<gate.start?Math.min(next,gate.start):Math.min(next,gate.end);
+   else next=y>gate.end?Math.max(next,gate.end):Math.max(next,gate.start);
   }
-
-  function canControl(event) {
-    if (reducedMotion.matches) return false;
-    if (document.body.classList.contains('overlay-open')) return false;
-    if (document.documentElement.classList.contains('athar-intro-active')) return false;
-    if (event && isBlockedTarget(event.target)) return false;
-    return true;
-  }
-
-  function getRange(gate) {
-    const rect = gate.element.getBoundingClientRect();
-    const start = rect.top + window.scrollY;
-    const end = start + Math.max(0, rect.height - window.innerHeight);
-    return { start, end };
-  }
-
-  function findGate(current, target, direction) {
-    const candidates = gates.map(gate => ({ gate, ...getRange(gate) }));
-    if (direction > 0) {
-      // When a single wheel event crosses several scenes, handle the nearest one first.
-      return candidates
-        .filter(item => current < item.end - 1 && target > item.start + 1)
-        .sort((a, b) => a.start - b.start)[0] || null;
-    }
-    if (direction < 0) {
-      // On reverse scroll, resume the most recently entered scene first.
-      return candidates
-        .filter(item => current > item.start + 1 && target < item.end - 1)
-        .sort((a, b) => b.end - a.end)[0] || null;
-    }
-    return null;
-  }
-
-  function scrollImmediately(top) {
-    const root = document.documentElement;
-    const previous = root.style.scrollBehavior;
-    root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, Math.max(0, top));
-    root.style.scrollBehavior = previous;
-  }
-
-  function consume(delta, source) {
-    if (!delta || !Number.isFinite(delta)) return false;
-
-    const current = window.scrollY;
-    const target = current + delta;
-    const gate = findGate(current, target, Math.sign(delta));
-    if (!gate) return false;
-
-    const vh = Math.max(1, window.innerHeight);
-    const limits = {
-      wheel: Math.max(120, Math.min(170, vh * 0.2)),
-      touch: Math.max(100, Math.min(155, vh * 0.18)),
-      keyboard: Math.max(130, Math.min(210, vh * 0.26))
-    };
-    const limit = limits[source] || limits.wheel;
-    const movement = Math.sign(delta) * Math.min(Math.abs(delta), limit);
-
-    // A large wheel fling is deliberately metered so it cannot skip the scene.
-    // The last small movement may cross the boundary and release the next section.
-    scrollImmediately(current + movement);
-    return true;
-  }
-
-  function onWheel(event) {
-    if (!canControl(event) || event.ctrlKey || event.metaKey || event.altKey) return;
-
-    let delta = event.deltaY;
-    if (event.deltaMode === 1) delta *= 16;
-    else if (event.deltaMode === 2) delta *= Math.max(1, window.innerHeight);
-
-    if (consume(delta, 'wheel')) event.preventDefault();
-  }
-
-  function onTouchStart(event) {
-    lastTouchY = event.touches.length === 1 ? event.touches[0].clientY : null;
-  }
-
-  function onTouchMove(event) {
-    if (!canControl(event) || event.touches.length !== 1) {
-      lastTouchY = null;
-      return;
-    }
-
-    const nextY = event.touches[0].clientY;
-    if (lastTouchY === null) {
-      lastTouchY = nextY;
-      return;
-    }
-
-    const delta = lastTouchY - nextY;
-    lastTouchY = nextY;
-
-    if (consume(delta, 'touch')) event.preventDefault();
-  }
-
-  function onKeyDown(event) {
-    if (!canControl(event) || event.altKey || event.ctrlKey || event.metaKey) return;
-
-    let delta = 0;
-    const pageStep = Math.max(130, window.innerHeight * 0.42);
-
-    if (event.key === 'ArrowDown') delta = 120;
-    else if (event.key === 'ArrowUp') delta = -120;
-    else if (event.key === 'PageDown') delta = pageStep;
-    else if (event.key === 'PageUp') delta = -pageStep;
-    else if (event.key === ' ' && !event.shiftKey) delta = pageStep;
-    else if (event.key === ' ' && event.shiftKey) delta = -pageStep;
-
-    if (!delta) return;
-    if (event.key === ' ' && event.target instanceof Element &&
-        event.target.closest('button, a, [role="button"]')) return;
-
-    if (consume(delta, 'keyboard')) event.preventDefault();
-  }
-
-  window.addEventListener('wheel', onWheel, { passive: false, capture: true });
-  window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
-  window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
-  window.addEventListener('touchend', () => { lastTouchY = null; }, { passive: true });
-  window.addEventListener('touchcancel', () => { lastTouchY = null; }, { passive: true });
-  window.addEventListener('keydown', onKeyDown, true);
-  window.addEventListener('blur', () => { lastTouchY = null; });
-
-  reducedMotion.addEventListener?.('change', () => { lastTouchY = null; });
+  instant(next);return true;
+ }
+ window.addEventListener('wheel',e=>{
+  if(!e.cancelable||!enabled(e)||e.ctrlKey||e.metaKey||e.altKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+  if(advance(d,Math.max(80,innerHeight*.17)))e.preventDefault();
+ },{passive:false,capture:true});
+ window.addEventListener('touchstart',e=>{
+  touch=null;
+  if(!enabled(e)||e.touches.length!==1||!(e.target instanceof Element)||!gates.some(g=>g.stage.contains(e.target)))return;
+  const t=e.touches[0];touch={x:t.clientX,y:t.clientY,last:t.clientY,mode:null};
+ },{passive:true,capture:true});
+ window.addEventListener('touchmove',e=>{
+  if(!touch||!enabled(e)||e.touches.length!==1||!e.cancelable){touch=null;return}
+  const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+  if(!touch.mode){if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;touch.mode=Math.abs(dy)>Math.abs(dx)?'vertical':'horizontal'}
+  if(touch.mode!=='vertical')return;
+  const delta=touch.last-t.clientY;touch.last=t.clientY;
+  e.preventDefault();advance(delta,Math.max(80,innerHeight*.20),true);
+ },{passive:false,capture:true});
+ ['touchend','touchcancel','blur'].forEach(n=>window.addEventListener(n,()=>{touch=null},{passive:true}));
+ window.addEventListener('keydown',e=>{
+  if(!e.cancelable||!enabled(e)||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '&&e.target instanceof Element&&e.target.closest('button,a,[role=button]'))return;
+  const page=innerHeight*.65;
+  const d=e.key==='ArrowDown'?100:e.key==='ArrowUp'?-100:e.key==='PageDown'?page:e.key==='PageUp'?-page:e.key===' '?(e.shiftKey?-page:page):0;
+  if(advance(d,Math.max(100,innerHeight*.25)))e.preventDefault();
+ },true);
+ reduced.addEventListener?.('change',()=>{touch=null});
 })();

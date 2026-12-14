@@ -782,7 +782,7 @@ h1,h2,h3,.hero-title,.section-title,.product-title,.brand-text strong{font-famil
 
 
 <!-- Scroll-expand photo, split title and progressively revealed words: original animation for Athar. -->
-<section class="halde-reveal" id="scroll-reveal" aria-label="مشهد بصري يتسع مع التمرير">
+<section class="halde-reveal" id="scroll-reveal" data-scroll-sequence="architecture-to-piece" aria-label="مشهد بصري يتسع مع التمرير">
   <div class="halde-viewport" data-halde-viewport>
     <div class="halde-photo">
       <img src="https://images.unsplash.com/photo-1781133548263-05abf3087dcc?auto=format&amp;fit=crop&amp;w=1800&amp;q=82" alt="أعمدة معبد مصري تتسع صورته مع التمرير" loading="lazy" onerror="this.style.opacity='0'">
@@ -860,7 +860,7 @@ h1,h2,h3,.hero-title,.section-title,.product-title,.brand-text strong{font-famil
     </div>
     <span class="motif-intro-cue" aria-hidden="true">مرّر لاكتشاف التحوّل <span>↓</span></span>
   </div>
-  <div class="motif-scroll-track" data-motif-track>
+  <div class="motif-scroll-track" data-motif-track data-scroll-sequence="ornament-journey">
     <div class="motif-sticky-stage" data-motif-stage style="--source-opacity:1;--motif-opacity:0;--product-opacity:0;--motif-progress:0;--orbit-opacity:0;--source-scale:1;--cutout-scale:.82">
       <div class="motif-stage-background" aria-hidden="true"></div>
       <div class="motif-stage-layout container">
@@ -1252,7 +1252,7 @@ initializeCatalog();
     const rect=section.getBoundingClientRect();
     const distance=Math.max(1,rect.height-innerHeight);
     const progress=clamp(-rect.top/distance);
-    const expanded=clamp((progress-.06)/.8);
+    const expanded=clamp((progress-.04)/.96);
     viewport.style.setProperty('--expand',expanded.toFixed(4));
     viewport.style.setProperty('--fx-progress',progress.toFixed(4));
     const m=manifesto.getBoundingClientRect();
@@ -1335,7 +1335,7 @@ initializeCatalog();
     const p=reduced.matches ? 1 : clamp(-r.top/scrollable);
     // Hold the original photo, reveal the floating motif, then the final gold product.
     const reveal=smooth((p-.20)/.22);
-    const gold=smooth((p-.60)/.22);
+    const gold=smooth((p-.60)/.36);
     const source=1-reveal;
     const historic=reveal*(1-gold);
     const product=gold;
@@ -1365,5 +1365,6 @@ initializeCatalog();
 })();
 
 </script>
+<script src="assets/athar-scroll-sequence.js"></script>
 </body>
 </html>

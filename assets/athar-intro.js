@@ -34,12 +34,12 @@
     @media(max-width:600px){#weave{display:none}#flower{width:min(76vw,52vh,520px)}}
     #flower{position:absolute;top:50%;left:50%;width:min(78vw,64vh,760px);height:auto;transform:translate(-50%,-50%);overflow:visible}
     #tools{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;direction:rtl;white-space:nowrap}
-    button{font:20px var(--athar-font,'Athar Uploaded','Noto Naskh Arabic',serif);cursor:pointer;color:#485b62;background:#fff9ede8;border:1px solid #dbccba;padding:8px 16px;min-height:43px;border-radius:40px;display:flex;align-items:center;gap:9px}
+    button{font:15px var(--athar-font,'Athar Uploaded','Noto Naskh Arabic',serif);cursor:pointer;color:#485b62;background:#fff9ede8;border:1px solid #dbccba;padding:8px 16px;min-height:43px;border-radius:40px;display:flex;align-items:center;gap:9px}
     button:hover{border-color:#94734d}button:focus-visible{outline:2px solid #94734d;outline-offset:2px}
     #slow:before{content:"";width:27px;height:16px;border-radius:50px;background:radial-gradient(circle at 19px 8px,#fff 5px,transparent 5.6px),#acaaa3}
     #slow[aria-pressed=true]:before{background:radial-gradient(circle at 8px 8px,#fff 5px,transparent 5.6px),#5a696e}
-    #skip{font-size:19px}
-    @media(max-height:410px){#tools{bottom:6px}button{min-height:32px;font-size:16px;padding:4px 12px}#flower{width:min(69vw,55vh)}}
+    #skip{font-size:14px}
+    @media(max-height:410px){#tools{bottom:6px}button{min-height:32px;font-size:12px;padding:4px 12px}#flower{width:min(69vw,55vh)}}
    </style>
    <div id="stage" aria-hidden="true">
    <svg id="weave" xmlns="http://www.w3.org/2000/svg">

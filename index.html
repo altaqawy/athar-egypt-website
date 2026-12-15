@@ -7,7 +7,7 @@
 <meta name="description" content="أثر — قطع مستلهمة من روح الزخارف والتراث، مصاغة في مرايا وزخارف وإطارات تحمل جمالًا له حكاية.">
 <title>أثر | تراث يُرى ويُقتنى</title>
 <script>document.documentElement.classList.add('athar-booting');</script>
-<link rel="preload" href="assets/fonts/ATHER-Naskh-Modified.ttf?v=20261216" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/ATHER-Naskh-Modified.ttf?v=20261216-r2" as="font" type="font/ttf" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -715,7 +715,7 @@ body.athar-intro-active{overflow:hidden}
 /* ATHAR — supplied ATHER Naskh Regular TrueType font, with missing-glyph fallback. */
 @font-face{
  font-family:'Athar Uploaded';
- src:url('assets/fonts/ATHER-Naskh-Modified.ttf?v=20261216') format('truetype');
+ src:url('assets/fonts/ATHER-Naskh-Modified.ttf?v=20261216-r2') format('truetype');
  font-style:normal;font-weight:400 700;font-display:swap;
 }
 :root{
@@ -813,7 +813,19 @@ h1,h2,h3,.hero-title,.section-title,.product-title,.brand-text strong{font-famil
       }else if(!configReady){settings={};configReady=true}
 
       if(document.fonts?.ready){
-        await Promise.race([Promise.allSettled([document.fonts.load("400 24px 'Athar Uploaded'", 'من روح التراث إلى تفاصيل بيت اليوم 0123456789'),document.fonts.ready]),delay(10000)]);
+        const fontSample='من روح التراث إلى تفاصيل بيت اليوم 0123456789';
+        const checkFont=document.fonts.load("400 24px 'Athar Uploaded'",fontSample).then(faces=>{
+          const ok=faces.some(face=>face.status==='loaded'&&face.family.replace(/['"]/g,'')==='Athar Uploaded');
+          document.documentElement.dataset.atharFontStatus=ok?'loaded':'missing';
+          if(!ok)console.warn('Athar webfont not available');
+          return ok;
+        }).catch(error=>{
+          document.documentElement.dataset.atharFontStatus='error';
+          console.warn('Athar webfont failed to load',error);
+          return false;
+        });
+        document.documentElement.dataset.atharFontStatus='loading';
+        await Promise.race([Promise.allSettled([checkFont,document.fonts.ready]),delay(10000)]);
       }
 
       const images=[...document.images].filter(img=>img.getAttribute('src')||img.getAttribute('srcset'));
@@ -1499,5 +1511,20 @@ window.__atharCatalogReady=initializeCatalog();
 
 </script>
 <!-- Native scrolling keeps touch momentum smooth; scene progress remains scroll-linked. -->
+<script>
+if(new URLSearchParams(location.search).has('fontcheck')){
+  const label=document.createElement('output');
+  label.dir='rtl';
+  label.style.cssText='position:fixed;bottom:12px;left:12px;right:auto;max-width:calc(100vw - 24px);padding:12px 18px;background:#26383d;color:#fff9ed;z-index:10000;border-radius:10px;font-size:15px;box-shadow:0 4px 18px #0003';
+  function refresh(){
+    const status=document.documentElement.dataset.atharFontStatus;
+    label.textContent=status==='loaded'?'خط أثر تم تحميله بنجاح — ATHER Naskh':status==='error'||status==='missing'?'تعذر تحميل خط أثر — يظهر الخط الاحتياطي':'جاري التحقق من تحميل خط أثر';
+  }
+  document.body.append(label);
+  const observer=new MutationObserver(refresh);
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['data-athar-font-status']});
+  refresh();
+}
+</script>
 </body>
 </html>

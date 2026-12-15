@@ -1,3 +1,3 @@
 # Athar typography
 
-Place the supplied, authorized web-use font here with the exact filename `atherfont.ttf`. The storefront and intro load this file automatically. The fallback covers characters not present in the supplied font and is also used if the file is absent.
+The storefront uses `ATHER-Naskh-Modified.ttf` as its primary Arabic font, including the opening screen and intro controls. The font is preloaded and the loading gate awaits font readiness. Fallbacks remain for unsupported glyphs (including Latin letters) and network failures. The uploaded font has not been modified by this change.

@@ -711,14 +711,14 @@ html.athar-ready .athar-wait{opacity:0;visibility:hidden;pointer-events:none}
 body.athar-intro-active{overflow:hidden}
 
 
-/* ATHAR — unified site typography. Local face until licensed webfont is supplied. */
+/* ATHAR — supplied atherfont TrueType webfont, with missing-glyph fallback. */
 @font-face{
- font-family:'JH Naskh Expanded Medium';
- src:local('JHNaskhExpandedMedium'),local('JHNaskhExpandedMedium ☞'),local('JH Naskh Expanded Medium');
+ font-family:'Athar Uploaded';
+ src:url('assets/fonts/atherfont.ttf') format('truetype');
  font-style:normal;font-weight:400 700;font-display:swap;
 }
 :root{
- --athar-font:'JH Naskh Expanded Medium','Noto Naskh Arabic',serif;
+ --athar-font:'Athar Uploaded','Noto Naskh Arabic',serif;
  --serif:var(--athar-font);
  --sans:var(--athar-font);
 }
@@ -734,7 +734,7 @@ h1,h2,h3,.hero-title,.section-title,.product-title,.brand-text strong{font-famil
 ::selection{background:#DCE5E1;color:#26383D}
 
 </style>
-<script src="assets/athar-intro.js?v=unified-font-20261215"></script>
+<script src="assets/athar-intro.js?v=atherfont-20261215"></script>
 </head>
 <body>
 <div class="athar-wait" id="athar-wait" role="status" aria-live="polite">
@@ -811,7 +811,9 @@ h1,h2,h3,.hero-title,.section-title,.product-title,.brand-text strong{font-famil
         if(!completed&&!configReady){settings={};configReady=true}
       }else if(!configReady){settings={};configReady=true}
 
-      if(document.fonts?.ready)await Promise.race([document.fonts.ready,delay(10000)]);
+      if(document.fonts?.ready){
+        await Promise.race([Promise.allSettled([document.fonts.load("400 24px 'Athar Uploaded'", 'من روح التراث إلى تفاصيل بيت اليوم 0123456789'),document.fonts.ready]),delay(10000)]);
+      }
 
       const images=[...document.images].filter(img=>img.getAttribute('src')||img.getAttribute('srcset'));
       const jobs=images.map(decodeImage);

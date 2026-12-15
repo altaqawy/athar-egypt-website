@@ -1,3 +1,3 @@
 # Athar typography
 
-The storefront uses `ATHER-Naskh-Modified.ttf` as its primary Arabic font, including the opening screen and intro controls. The font is preloaded and the loading gate awaits font readiness. Fallbacks remain for unsupported glyphs (including Latin letters) and network failures. The uploaded font has not been modified by this change.
+The storefront prefers the supplied `ATHER-Naskh-VisualFix(1).woff2` font. Upload the authorized web-use file with that exact filename into this directory. It is preloaded and uses the existing 145% optical calibration because the measured glyph dimensions and units per em are unchanged. The previous TTF stays as a fallback until the WOFF2 is available. No font binaries were changed by this commit.

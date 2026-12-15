@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#FFF9ED">
 <meta name="description" content="أثر — قطع مستلهمة من روح الزخارف والتراث، مصاغة في مرايا وزخارف وإطارات تحمل جمالًا له حكاية.">
 <title>أثر | تراث يُرى ويُقتنى</title>
-<script>document.documentElement.classList.add('athar-booting');</script>
+<script>document.documentElement.classList.add('athar-booting');if(new URLSearchParams(location.search).get('font')==='jh')document.documentElement.dataset.atharFont='jh';</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -709,6 +709,27 @@ html.athar-ready .athar-wait{opacity:0;visibility:hidden;pointer-events:none}
 
 /* ATHAR BLOOM INTRO */
 body.athar-intro-active{overflow:hidden}
+
+
+/* ATHAR — optional installed JH Naskh Expanded Medium preview.
+   No font file is redistributed; public visitors retain the licensed fallback. */
+@font-face{
+  font-family:'Athar JH Naskh Local';
+  src:local('JHNaskhExpandedMedium'),local('JHNaskhExpandedMedium ☞'),local('JH Naskh Expanded Medium');
+  font-style:normal;
+  font-weight:400 700;
+  font-display:swap;
+}
+html[data-athar-font="jh"]{
+  --serif:'Athar JH Naskh Local','Noto Naskh Arabic','Amiri',serif;
+}
+html[data-athar-font="jh"] :is(h1,h2,h3,.hero-title,.section-title,.product-title,.brand-text strong,.halde-caption b,.architecture-card figcaption strong,.hero-mobile-photo-caption strong){
+  font-synthesis:none;
+  letter-spacing:normal;
+}
+html[data-athar-font="jh"] .hero-copy h1,
+html[data-athar-font="jh"] .section-head h2,
+html[data-athar-font="jh"] .motif-stage-copy h3{line-height:1.35}
 
 /* ATHAR BOTANICAL BRAND REFRESH */
 body{background-color:var(--bg);color:var(--ink)}

@@ -21,7 +21,7 @@
  const duration=4800;
  let active=null, slow=false;
  const marks=art.map(d=>'<path d="'+d+'"/>').join('');
- const penPaths=trajectories.map(([d,j,w],i)=>`<g clip-path="url(#cut${j})"><path d="${d}" pathLength="1" stroke-width="${w}" stroke-dasharray="1 2" stroke="#5A696E"/><path d="${d}" pathLength="1" stroke-width="${w+2}" stroke-dasharray="${i<2?.028:.074} 2" stroke="#C59962"/></g>`).join('');
+ const penPaths=trajectories.map(([d,j,w],i)=>`<g clip-path="url(#cut${j})"><path d="${d}" pathLength="1" stroke-width="${w}" stroke-dasharray="1 2" stroke="${ink}"/></g>`).join('');
  function build(){
    const el=document.createElement('div');
    el.setAttribute('data-athar-intro',''); el.setAttribute('dir','rtl');
@@ -50,21 +50,13 @@
    <svg xmlns="http://www.w3.org/2000/svg" id="flower" viewBox="-550 -550 1100 1100">
     <defs><g id="logo">${marks}</g>
     ${art.map((d,i)=>`<clipPath id="cut${i}"><path d="${d}"/></clipPath>`).join('')}
-    <linearGradient id="foil" x1="0" y1="1" x2="1" y2="0">
-    <stop stop-color="#996533"/><stop offset=".39" stop-color="#b68a50"/><stop offset=".64" stop-color="#e4bd86"/><stop offset="1" stop-color="#b88852"/></linearGradient>
-    <linearGradient id="steel" x1=".05" y1=".9" x2=".9" y2=".07">
-    <stop stop-color="#46575C"/><stop offset=".59" stop-color="#5A696E"/><stop offset="1" stop-color="#728287"/></linearGradient>
     </defs>
-    <g id="rim" fill="none" stroke="#BD925A" transform="rotate(-31)">
-     <circle r="516" pathLength="1" stroke-dasharray="1 1" stroke-width="1.65"/>
-     <circle r="530" pathLength="1" stroke-dasharray="1 1" stroke-width="1" transform="rotate(180)"/>
-    </g>
     <g id="written" fill="none" stroke-linecap="butt" stroke-linejoin="round">${penPaths}</g>
-    <g id="bloom">${Array.from({length:8},(_,j)=>`<g data-copy="${7-j}"><use href="#logo" fill="url(#steel)"/><use href="#logo" fill="url(#foil)"/></g>`).join('')}</g>
+    <g id="bloom">${Array.from({length:8},(_,j)=>`<g data-copy="${7-j}"><use href="#logo" fill="${ink}"/></g>`).join('')}</g>
    </svg></div>
    <div id="tools"><button type="button" id="slow">عرض بطيء</button><button type="button" id="skip">تخطّي <span aria-hidden="true">←</span></button></div>`;
    const find=id=>root.getElementById(id);
-   const [stage,rim,pen,flower,tools,slowBtn,skip]=['stage','rim','written','bloom','tools','slow','skip'].map(find);
+   const [stage,pen,flower,tools,slowBtn,skip]=['stage','written','bloom','tools','slow','skip'].map(find);
    const copies=Array.from(flower.children).reverse();
    const layers=Array.from(pen.children);
    function render(t,cover=1){
@@ -88,8 +80,6 @@
          const node=layers[i];
          node.style.display=k>0?'':'none';
          A(node.children[0],'stroke-dashoffset',1-u);
-         A(node.children[1],'stroke-dashoffset',(i<2?.028:.074)-u);
-         A(node.children[1],'opacity',1-S(.87,1,k));
        });
      }else{
        pen.style.display='none';flower.style.display='';
@@ -103,18 +93,10 @@
          const visible=i===0||theta>0;
          node.style.display=visible?'':'none';
          if(!visible)return;
-         const fresh=i===0?0:1-S(14,113,theta);
-         const glint=1-S(.003,.054,Math.abs(t-(.667+.011*(i===0?7:i-1))));
          A(node,'opacity',i===0?1:S(0,17,theta));
-         A(node.children[1],'opacity',Math.max(fresh*(1-S(.684,.751,t)),glint*.81,release*.68));
          A(node,'transform',`rotate(${theta}) translate(${release*fly*.966} ${-release*fly*.42}) rotate(${release*38}) ${pivot}`);
        });
      }
-     const rimIn=S(.539,.704,t);
-     A(rim.children[0],'stroke-dashoffset',1-rimIn);
-     A(rim.children[1],'stroke-dashoffset',1-S(.50,.75,t));
-     A(rim,'opacity',rimIn*.68*(1-S(.818,.913,t)));
-     A(rim,'transform',`scale(${size}) rotate(${-31+swivel})`);
      stage.style.opacity=mobile?cover*(1-S(.90,1,t)):cover;
      A(flower,'opacity',1-S(.29,.86,release));
      if(release>0&&!mobile){
@@ -137,7 +119,15 @@
    if(reduced.matches&&!opts.manual){opts.swap?.();return Promise.resolve()}
    const ui=build();
    const {el,render,slowBtn,skip,tools}=ui;
-   let pos=0,last,raf,settled=false,resolve;
+   let pos=0,last,raf,settled=false,resolve,skipRequested=false;
+   const holdPoint=.82;
+   const ready=()=>typeof opts.ready!=='function'||opts.ready();
+   function requestSkip(){
+     if(ready()){end();return}
+     skipRequested=true;
+     pos=holdPoint;
+     render(pos,1);
+   }
    const ms=Math.min(18000,Math.max(1400,Number(opts.duration)||duration));
    const done=new Promise(r=>resolve=r);
    const prev=document.activeElement;
@@ -159,7 +149,7 @@
      active=null;resolve();change();
    }
    function key(e){
-     if(e.key==='Escape')end();
+     if(e.key==='Escape')requestSkip();
      if(e.key==='Tab' && opts.controls!==false){
        e.preventDefault();
        (el.shadowRoot.activeElement===slowBtn?skip:slowBtn).focus();
@@ -168,17 +158,24 @@
    function update(now){
      if(settled)return;
      if(last===undefined)last=now;
-     pos+=Math.max(0,now-last)/(ms*(slow?2.7:1));last=now;
-     if(pos>=1){end();return}
-     if(pos>=.55){try{change()}catch(error){end();throw error}}
-     render(pos,opts.fadeIn?S(0,.036,pos):1);
+     const currentMs=Math.min(18000,Math.max(1400,Number(opts.getDuration?.())||ms));
+     const dt=Math.min(100,Math.max(0,now-last));last=now;
+     const canReveal=ready();
+     if(skipRequested&&canReveal){end();return}
+     const next=Math.min(canReveal?1:holdPoint,pos+dt/(currentMs*(slow?2.7:1)));
+     if(next>=1){end();return}
+     if(next!==pos){
+       pos=next;
+       if(pos>=.55){try{change()}catch(error){end();throw error}}
+       render(pos,opts.fadeIn?S(0,.036,pos):1);
+     }
      raf=requestAnimationFrame(update);
    }
    active={done,end,slowBtn};
    if(opts.controls===false)tools.style.display='none';
    setSlow(opts.slow??slow);
    slowBtn.onclick=()=>setSlow(!slow);
-   skip.onclick=end;
+   skip.onclick=requestSkip;
    el.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
    render(0,opts.fadeIn?0:1);
    document.documentElement.append(el);

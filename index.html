@@ -685,27 +685,13 @@ body:not(.overlay-open):not(.athar-intro-active){overflow:visible;overflow-x:cli
 }
 
 
-/* ATHAR — real loading gate and light mobile rendering */
-html.athar-booting,html.athar-booting body{overflow:hidden!important;height:100%;overscroll-behavior:none}
-.athar-wait{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(ellipse at 50% 42%,#fffdf7 0%,#fff9ed 62%,#f4e7d4 100%);color:#5a696e;opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s linear .55s;pointer-events:auto}
-.athar-wait-mark{width:94px;height:94px;border:1px solid rgba(181,142,87,.38);border-radius:50%;display:grid;place-items:center;position:relative;color:#5a696e;font:500 37px/1 var(--athar-font)}
-.athar-wait-mark:before{content:"";position:absolute;inset:-6px;border:2px solid transparent;border-top-color:#b68a50;border-left-color:#b68a50;border-radius:50%;animation:athar-wait-spin 1.7s linear infinite}
-.athar-wait-mark:after{content:"";position:absolute;inset:9px;border:1px solid rgba(90,105,110,.17);border-radius:50%}
-.athar-wait-caption{font:13px/1.8 var(--athar-font);letter-spacing:.02em;color:#5a696e}
-.athar-wait-track{width:116px;height:2px;overflow:hidden;background:rgba(90,105,110,.16);border-radius:5px}
-.athar-wait-track:after{content:"";display:block;width:38%;height:100%;background:#b68a50;border-radius:5px;animation:athar-wait-progress 1.25s ease-in-out infinite}
-html.athar-ready .athar-wait{opacity:0;visibility:hidden;pointer-events:none}
-@keyframes athar-wait-spin{to{transform:rotate(360deg)}}
-@keyframes athar-wait-progress{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+/* ATHAR — the intro is the only loading overlay */
+html.athar-booting,html.athar-booting body{overflow:hidden!important;overscroll-behavior:none}
+html.athar-booting{background:#FFF9ED}
 @media(max-width:600px){
- .athar-wait-mark{width:78px;height:78px;font-size:32px}
  .museum-temple,.architecture-card img{will-change:auto}
  .motif-cutout{filter:none!important}
  .motif-source-photo{box-shadow:0 16px 38px rgba(38,56,61,.16)}
-}
-@media(prefers-reduced-motion:reduce){
- .athar-wait-mark:before,.athar-wait-track:after{animation:none}
- .athar-wait{transition:none}
 }
 
 /* ATHAR BLOOM INTRO */
@@ -756,8 +742,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .architecture-card figcaption span,.halde-kicker,.halde-sequence,.museum-kicker,.museum-note>span{font-size:13px;line-height:1.5}
 .motif-stage-copy p{font-size:15px;line-height:1.65}
 .motif-stage-footer{font-size:13px;line-height:1.5}
-.athar-wait-caption{font-size:15px;line-height:1.6}
-.athar-wait-mark{font-size:30px}
+
+
 .hero-copy h1{font-size:clamp(40px,4vw,60px);line-height:1.55}
 .section-head h2{font-size:clamp(32px,3.6vw,54px);line-height:1.5}
 .halde-title{font-size:clamp(44px,5.6vw,98px);line-height:1.4}
@@ -796,14 +782,9 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 }
 
 </style>
-<script src="assets/athar-intro.js?v=ather-calibrated-20261216"></script>
+<script src="assets/athar-intro.js?v=single-intro-20261216"></script>
 </head>
 <body>
-<div class="athar-wait" id="athar-wait" role="status" aria-live="polite">
-  <div class="athar-wait-mark" aria-hidden="true">أثر</div>
-  <div class="athar-wait-caption">نهيّئ لك حكاية أثر</div>
-  <div class="athar-wait-track" aria-hidden="true"></div>
-</div>
 
 <script>
 (function(){
@@ -816,8 +797,6 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     document.body.classList.remove('athar-intro-active');
     document.documentElement.classList.remove('athar-booting');
     document.documentElement.classList.add('athar-ready');
-    const wait=document.getElementById('athar-wait');
-    if(wait){wait.setAttribute('aria-hidden','true');setTimeout(()=>wait.remove(),700)}
   }
   function dismiss(){
     if(finished)return;
@@ -825,17 +804,23 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     window.AtharIntro?.skip();
     release();
   }
-  function startIfReady(){
-    if(started||finished||!pageReady||!configReady)return;
-    if(reduced.matches){finished=true;release();return}
+  function startIntro(){
+    if(started||finished)return;
+    if(reduced.matches||!window.AtharIntro?.play){finished=true;release();return}
     if(settings?.introEnabled===false&&!forcePreview){finished=true;release();return}
-    if(!window.AtharIntro?.play){finished=true;release();return}
     started=true;
     document.body.classList.add('athar-intro-active');
-    window.AtharIntro.play({duration,fadeIn:true}).catch(()=>{}).finally(()=>{
-      finished=true;
-      release();
-    });
+    try{
+      window.AtharIntro.play({
+        duration,
+        getDuration:()=>duration,
+        ready:()=>pageReady&&configReady,
+        fadeIn:false
+      }).catch(error=>console.warn('Athar intro',error)).finally(()=>{
+        finished=true;
+        release();
+      });
+    }catch(error){finished=true;release()}
   }
   window.__atharLoader={
     dismiss,
@@ -844,9 +829,11 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       configReady=true;
       const selected=Number(settings.introDuration);
       if(durationMap[selected])duration=durationMap[selected];
-      startIfReady();
+      if(settings.introEnabled===false&&!forcePreview)dismiss();
     }
   };
+  // Start drawing immediately; resource preparation runs behind the intro.
+  startIntro();
 
   const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
   function decodeImage(img){
@@ -901,7 +888,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       console.warn('Athar loading continued with available assets',error);
     }
     pageReady=true;
-    startIfReady();
+    configReady=true;
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preparePage,{once:true});
   else preparePage();

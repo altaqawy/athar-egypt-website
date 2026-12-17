@@ -42,7 +42,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .reveal.visible{opacity:1;transform:none}
 .delay-1{transition-delay:.08s}.delay-2{transition-delay:.16s}.delay-3{transition-delay:.24s}.delay-4{transition-delay:.32s}
 .pattern-bg{position:relative}
-.pattern-bg:before{content:'';position:absolute;inset:0;background-image:url('assets/athar-botanical-pattern.svg');background-size:148px 148px;background-repeat:repeat;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.16));pointer-events:none}
+.pattern-bg:before{content:'';position:absolute;inset:0;background-image:url('assets/04-pattern-tile-33pct.svg');background-size:148px 148px;background-repeat:repeat;mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),rgba(0,0,0,.16));pointer-events:none}
 .topbar{height:36px;background:#5A696E;color:#faf0e2;font-size:11px;display:flex;align-items:center;justify-content:center;letter-spacing:.08em}
 .header{position:sticky;top:0;z-index:60;background:rgba(250, 240, 226, .88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(90,105,110, .12)}
 .header-inner{height:92px;display:flex;align-items:center;justify-content:space-between;gap:30px}
@@ -787,10 +787,10 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 
 /* ATHAR identity and botanical depth */
 .footer{background:#5A696E;color:#FFF9ED;position:relative;isolation:isolate}
-.footer:before{content:'';position:absolute;inset:0;background:url('assets/athar-botanical-pattern.svg') repeat;background-size:180px;opacity:.09;pointer-events:none;z-index:-1}
+.footer:before{content:'';position:absolute;inset:0;background:url('assets/04-pattern-tile-33pct.svg') repeat;background-size:180px;opacity:.09;pointer-events:none;z-index:-1}
 .footer-wordmark .brand-wordmark{filter:none;opacity:1}
 #collection{position:relative;isolation:isolate;background:#FFF9ED}
-#collection:before{content:'';position:absolute;inset:0;background:url('assets/athar-botanical-pattern.svg') repeat;background-size:190px;opacity:.24;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000,transparent 75%)}
+#collection:before{content:'';position:absolute;inset:0;background:url('assets/04-pattern-tile-33pct.svg') repeat;background-size:190px;opacity:.24;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000,transparent 75%)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#productsGrid{perspective:1100px}#productsGrid> *{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;transform-origin:center}#productsGrid> *:hover{transform:translateY(-7px) rotateX(3deg) rotateY(-3deg);box-shadow:0 18px 36px #5A696E26}}
 /* Native mobile scroll: decorative scene layers must not capture gestures */
 @media(max-width:860px){
@@ -801,7 +801,10 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
  .halde-photo,.halde-photo img{will-change:auto}
  .museum-sticky,.motif-sticky-stage{touch-action:auto!important}
 }
-.footer{background:#FFF9ED!important;color:#5A696E!important}.footer a,.footer p,.footer h4,.footer-bottom{color:#5A696E!important}.footer-wordmark .brand-wordmark{filter:none!important}.footer:before,#collection:before,.pattern-bg:before{background-image:none!important}
+.footer{background:#FFF9ED!important;color:#5A696E!important}.footer a,.footer p,.footer h4,.footer-bottom{color:#5A696E!important}.footer-wordmark .brand-wordmark{filter:none!important}
+/* Original ATHAR identity tile, supplied with 33% opacity already applied */
+.pattern-bg:before,#collection:before,.footer:before{background-image:url('assets/04-pattern-tile-33pct.svg')!important;background-size:148px 148px;opacity:1!important;mask-image:none!important;pointer-events:none}
+.hero.pattern-bg::before{opacity:1!important}
 </style>
 <script src="assets/athar-intro.js?v=intro-eight-20261217"></script>
 </head>
@@ -900,7 +903,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       const images=[...document.images].filter(img=>img.getAttribute('src')||img.getAttribute('srcset'));
       const jobs=images.map(decodeImage);
       const pattern=new Image();
-      pattern.src='assets/athar-botanical-pattern.svg';
+      pattern.src='assets/04-pattern-tile-33pct.svg';
       jobs.push(typeof pattern.decode==='function'?pattern.decode().catch(()=>{}):new Promise(resolve=>{
         pattern.onload=resolve;pattern.onerror=resolve;setTimeout(resolve,5000);
       }));

@@ -33,6 +33,8 @@ function mount(root, cfg, open) {
     return;
   }
   nav.hidden=count===1;
+  space.classList.toggle('af-static', count===1);
+  if(count===1)space.setAttribute('aria-label','عرض تفاصيل القطعة');
   nav.classList.toggle('af-many',count>4);
   $('.af-total').textContent=number(count);
   // One button per real product, shared by both renderers.
@@ -112,15 +114,16 @@ function mount(root, cfg, open) {
   function warm(){
     if(warmed)return;
     warmed=true;
-    pieces.forEach(({image,product,button,shadow})=>{
+    pieces.forEach(item=>{
+      const {image,product,button,shadow}=item;
       image.addEventListener('error',()=>{
         if(image.hasAttribute('crossorigin')){
           image.removeAttribute('crossorigin');
           image.src=product.image;
         }else{
-          shadow.hidden=true;button.hidden=true;
+          item.broken=true;shadow.hidden=true;button.hidden=true;
         }
-      },{once:true});
+      });
       image.src=product.image;
     });
     enhance();
@@ -140,7 +143,7 @@ function mount(root, cfg, open) {
     size=Math.min(width*(narrow.matches ? .612 : .363),height*(narrow.matches ? .575 : .675));
     stride=width*(narrow.matches ? .46 : .355)*spacing;
     space.style.setProperty('--size',size+'px');
-    renderer?.resize(width,height,lens);
+    if(running)renderer?.resize(width,height,lens);
     wake();
   }
 
@@ -151,8 +154,8 @@ function mount(root, cfg, open) {
     const d=count===1?0:mod(item.index-position+.75,count)-.75;
     const far=Math.max(d,0), near=Math.min(d,0);
     const distance=Math.abs(d);
-    const spread=spacing*(mobile ? .46 : .364);
-    const offset=spread*d/(1+(mobile ? .37 : .218)*far) - (mobile ? .50 : .31)*near*near + (mobile ? .32 : 0)*Math.max(0,far-2)**2;
+    const spread=spacing*(mobile ? .464 : .364);
+    const offset=spread*d/(1+(mobile ? .415 : .218)*far) - (mobile ? .50 : .31)*near*near + (mobile ? .32 : 0)*Math.max(0,far-2)**2;
     const start=mobile?(count===1 ? .5 : .382):.266;
     const sx=start+offset;
     const sy=(mobile?(count===1 ? .5 : .34):.445) +
@@ -181,9 +184,8 @@ function mount(root, cfg, open) {
       item.opacity=0;
       return;
     }
-    const broken=item.image.complete && !item.image.naturalWidth;
-    button.hidden=broken;
-    shadow.hidden=broken || !item.shape;
+    button.hidden=item.broken || false;
+    shadow.hidden=item.broken || !item.shape;
     button.style.opacity=opacity;
     button.style.pointerEvents=opacity<.2?'none':'auto';
     button.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateZ('+roll+'rad) rotateX('+pitch+'rad) rotateY('+yaw+'rad) scale('+dx+','+dy+')';
@@ -263,7 +265,7 @@ function mount(root, cfg, open) {
       if(e.target===space){e.preventDefault();open(pieces[current].product.id)}
       return;
     }
-    const delta={ArrowLeft:1,ArrowRight:-1,Home:-current,End:count-1-current}[e.key];
+    const delta={ArrowLeft:1,ArrowRight:-1,Home:-mod(target,count),End:count-1-mod(target,count)}[e.key];
     if(typeof delta==='number'){e.preventDefault();go(target+delta)}
   });
   space.addEventListener('pointerdown',e=>{
@@ -288,7 +290,7 @@ function mount(root, cfg, open) {
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.moved){
       if(Math.hypot(dx,dy)<7)return;
-      if(Math.abs(dy)>Math.abs(dx)){drag=null;schedule();return}
+      if(Math.abs(dy)>Math.abs(dx)){suppress=true;drag=null;schedule();return}
       drag.moved=suppress=true;
       drag.base=position;
       space.setPointerCapture(e.pointerId);
@@ -310,8 +312,10 @@ function mount(root, cfg, open) {
     space.classList.remove('af-dragging');
     if(!saved.moved){schedule();return}
     const v=e.type==='pointerup'?saved.v*Math.exp(-Math.max(0,e.timeStamp-saved.time)/85):0;
-    const origin=reduced.matches?saved.base-(saved.last-saved.x)/stride:position;
-    go(origin+clamp(v*.16,-1.1,1.1),reduced.matches?0:v*.8);
+    if(reduced.matches){
+      const step=e.type==='pointerup' && Math.abs(saved.x-saved.last)>=22 ? Math.sign(saved.x-saved.last) : 0;
+      go(saved.base+step);
+    }else go(position+clamp(v*.16,-1.1,1.1),v*.8);
   }
   for(const event of ['pointerup','pointercancel','lostpointercapture'])space.addEventListener(event,release);
   space.addEventListener('pointerleave',e=>{
@@ -367,20 +371,24 @@ function mount(root, cfg, open) {
       window.addEventListener(name,cancel,{passive:true,once:true,signal:intent.signal});
     }
     const align=()=>{
-      if(!intent.signal.aborted && location.hash==='#collection')
+      if(!intent.signal.aborted && !document.documentElement.classList.contains('athar-booting') && location.hash==='#collection')
         root.scrollIntoView({block:'start',behavior:'instant'});
     };
+    function settle(){
+      requestAnimationFrame(align);
+      setTimeout(cancel,3500);
+    }
     const ready=new MutationObserver(()=>{
       if(!document.documentElement.classList.contains('athar-booting')){
-        ready.disconnect(); requestAnimationFrame(align);
+        ready.disconnect(); settle();
       }
     });
     if(document.documentElement.classList.contains('athar-booting')){
       ready.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-    }else align();
+    }else settle();
     if(document.readyState!=='complete')window.addEventListener('load',align,{once:true,signal:intent.signal});
     document.fonts?.ready.then(align);
-    setTimeout(cancel,15000);
+    narrow.addEventListener('change',align,{signal:intent.signal});
   }
   updatePlay();
   reduced.addEventListener('change',()=>{

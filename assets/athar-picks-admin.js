@@ -6,6 +6,7 @@ const sliders = Object.keys(limits).map(k=>document.getElementById(k));
 let selection, drag;
 function update(scale){
   scale.previousElementSibling.value = scale.value+'%';
+  scale.setAttribute('aria-valuetext',scale.value+'%');
 }
 function render() {
   selection=edition(catalog.products,catalog.settings);
@@ -30,7 +31,7 @@ function render() {
       '<button type="button" data-change="1">↓</button><button type="button" data-change="0">×</button></div>';
     row.querySelector('img').src=p.image;
     row.querySelector('span').append(p.name);
-    row.querySelector('small').textContent=i===0?'١ · تظهر أولًا':String(i+1);
+    row.querySelector('small').textContent=i===0?'١ · تظهر أولًا':(i+1).toLocaleString('ar-EG');
     const actions=row.querySelectorAll('[data-change]');
     actions[0].disabled=i===0;
     actions[1].disabled=i===ids.length-1;

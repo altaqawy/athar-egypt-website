@@ -54,6 +54,7 @@
 }
 .af-world,.af-shadows,.af-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .af-world{transform-style:preserve-3d}
+.af-space.af-static{cursor:default}
 .af-space:not(.af-ready) :is(.af-world,.af-shadows){visibility:hidden}
 .af-canvas{display:block;visibility:hidden}
 .af-gl .af-canvas{visibility:visible}
@@ -117,7 +118,7 @@
 .athar-edition .af-open{pointer-events:auto;text-align:inherit;display:block;max-width:100%;overflow-wrap:anywhere}
 .af-info .af-desc{font-size:clamp(16px,1.3vw,23px);line-height:1.8;margin:0;max-width:25em;text-wrap:balance;overflow-wrap:anywhere}
 .af-title,.af-desc{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
-.af-title{-webkit-line-clamp:2}
+.af-title{-webkit-line-clamp:2;max-height:2.76em}
 .af-desc{-webkit-line-clamp:3}
 .af-link{
   width:max-content;gap:24px;max-width:100%;
@@ -156,6 +157,8 @@
 @media(max-width:860px){
   #collection.athar-edition{
     --header:67px;
+    /* The mobile site already reserves 80px of scroll padding. */
+    scroll-margin-top:calc(var(--header) - 80px);
     --inset:clamp(18px,6.2vw,48px);
     --height:clamp(298px,min(106vw,52svh),575px);
     height:auto;
@@ -178,6 +181,12 @@
   .af-nav{grid-area:nav;position:static;gap:6px;padding-left:calc(var(--inset) - 13px)}
   .af-count{min-width:1.1em;font-size:17px}
   .af-nav .af-tick{width:clamp(26px,5.2vw,38px)}
+  .af-hint,.af-nav.af-many .af-hint{
+    display:flex;pointer-events:none;
+    position:absolute;top:calc(clamp(22px,4svh,44px) + 44px + var(--height)*.762);
+    left:var(--inset);margin:0;gap:9px;line-height:1.65;
+    font-size:clamp(14px,3.5vw,17px);
+  }
   .af-nav.af-many .af-ticks{display:none}
   .af-nav.af-many .af-total:before{content:'/';margin-right:5px}
   .af-nav.af-many .af-total{display:flex;align-items:center}
@@ -190,6 +199,7 @@
 @media(max-width:365px){
   .af-label:before{display:none}
   .af-nav .af-ticks{display:none}
+  .af-hint svg{width:24px}
   .af-total:before{content:'/';margin-right:4px}
 }
 @media(prefers-reduced-motion:reduce){

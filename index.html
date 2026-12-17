@@ -792,6 +792,15 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 #collection{position:relative;isolation:isolate;background:#FFF9ED}
 #collection:before{content:'';position:absolute;inset:0;background:url('assets/athar-botanical-pattern.svg') repeat;background-size:190px;opacity:.24;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000,transparent 75%)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#productsGrid{perspective:1100px}#productsGrid> *{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;transform-origin:center}#productsGrid> *:hover{transform:translateY(-7px) rotateX(3deg) rotateY(-3deg);box-shadow:0 18px 36px #5A696E26}}
+/* Native mobile scroll: decorative scene layers must not capture gestures */
+@media(max-width:860px){
+ html:not(.athar-booting),html:not(.athar-booting) body:not(.overlay-open):not(.athar-intro-active){overflow:visible!important;overflow-x:clip!important;touch-action:auto!important}
+ .halde-reveal{height:calc(var(--athar-story-height) + var(--athar-story-view) * .48)!important;touch-action:auto!important}
+ .halde-viewport{touch-action:auto!important;pointer-events:none}
+ .halde-viewport *{pointer-events:none!important;touch-action:auto!important}
+ .halde-photo,.halde-photo img{will-change:auto}
+ .museum-sticky,.motif-sticky-stage{touch-action:auto!important}
+}
 </style>
 <script src="assets/athar-intro.js?v=intro-eight-20261217"></script>
 </head>

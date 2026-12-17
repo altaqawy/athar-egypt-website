@@ -1,0 +1,45 @@
+#view-featured .panel-heading p{line-height:2}
+.picks-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,1fr);gap:clamp(18px,3.5vw,58px)}
+.picks-layout>div,.picks-layout select{min-width:0}
+.picks-layout select{
+  background:var(--paper);color:var(--ink);
+  padding:8px 14px;border:1px solid var(--edge);border-radius:12px;
+  max-width:100%;min-height:42px;font:inherit
+}
+.picks-layout .field select{width:100%;font-size:13px}
+.picks-layout .field{margin:16px 0 5px;grid-template-columns:minmax(0,1fr)}
+.picks-count,.picks-layout .field,.picks-sliders label{font-size:13px;font-weight:700}
+.picks-count{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#picksOrder{margin:10px 0 0;list-style:none;padding:0}
+#picksOrder li{
+  display:grid;grid-template-columns:32px 50px minmax(0,1fr) auto;align-items:center;gap:10px;
+  position:relative;padding:10px 0;border-bottom:1px solid var(--edge);
+  background:var(--panel);font-size:13px;
+}
+#picksOrder li.picks-lifted{z-index:1;box-shadow:0 9px 18px #26383d20;background:var(--paper)}
+#picksOrder img{width:50px;height:54px;object-fit:cover;border-radius:8px}
+#picksOrder li span{overflow-wrap:anywhere;line-height:1.65}
+#picksOrder li small{display:block;color:var(--sub);font-size:11px}
+#picksOrder button{
+  display:inline-grid;place-items:center;padding:0;width:32px;height:40px;
+  border:none;background:transparent;color:var(--ink);font-size:18px;border-radius:8px
+}
+#picksOrder button:disabled{opacity:.25;cursor:default}
+#picksOrder button:enabled:hover{background:var(--paper)}
+#picksOrder .picks-grip{touch-action:none;user-select:none;cursor:grab}
+#picksOrder .picks-lifted .picks-grip{cursor:grabbing}
+#picksOrder .picks-target{box-shadow:inset 0 2px var(--gold)}
+#picksOrder .picks-after{box-shadow:inset 0 -2px var(--gold)}
+.picks-sliders{display:grid;gap:15px;margin:22px 0}
+.picks-sliders label{display:grid;grid-template-columns:1fr auto;gap:7px}
+.picks-sliders output{direction:ltr;font-variant-numeric:tabular-nums;color:var(--gold)}
+.picks-sliders input{grid-column:1/-1;width:100%;min-width:0;height:28px;padding:0;margin:0;accent-color:var(--gold);cursor:pointer;direction:ltr}
+.picks-help{font-size:12px;line-height:2;color:var(--gold);background:var(--paper);padding:16px;border-radius:16px}
+.picks-help p{margin:6px 0 14px}
+@media(max-width:1120px){.picks-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){
+  #view-featured .panel{padding:14px}
+  #picksOrder li{grid-template-columns:26px 40px minmax(0,1fr) auto;gap:5px;font-size:12px}
+  #picksOrder img{width:40px;height:46px}
+  #picksOrder button{width:28px}
+}

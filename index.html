@@ -829,6 +829,46 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 @media(max-width:860px){.halde-manifesto{padding:48px 0 38px!important}.halde-manifesto h2{font-size:clamp(25px,6vw,34px)!important;line-height:1.8!important;margin-top:18px!important}.halde-manifesto .container:after{width:32px;height:32px;margin-top:20px}.halde-manifesto:before{background-size:300px;background-position:left -170px center;opacity:.45}#ornament-journey .motif-intro-v7{padding-top:30px!important;padding-bottom:25px!important;min-height:0!important}#ornament-journey .motif-intro-copy h2{font-size:clamp(29px,7vw,40px)!important}#ornament-journey .motif-intro-copy p{font-size:16px!important}}
 </style><style id="athar-merged-journey">#ornament-journey{padding-top:0!important}.motif-merged-title{font-size:clamp(23px,3vw,42px);line-height:1.5;margin:8px 0 14px;color:#5A696E;text-wrap:balance}@media(max-width:860px){#ornament-journey .motif-stage-layout{padding-top:18px!important}.motif-merged-title{font-size:clamp(21px,5.5vw,29px);margin:5px 0 10px}#ornament-journey .motif-stage-copy{gap:5px!important}}</style><style id="athar-remove-intro-final">#ornament-journey .motif-intro-v7,#ornament-journey .motif-intro-copy,#ornament-journey .motif-intro-cue{display:none!important}#ornament-journey{padding-top:0!important;margin-top:0!important}</style>
 <link rel="stylesheet" href="assets/athar-edition.css">
+<style id="athar-editorial-magazine">
+/* Editorial composition: unboxed artwork, ruled running head, asymmetric typography. */
+#collection.athar-edition{--editorial-line:#5A696E55;--inset:clamp(30px,6.4vw,134px);background:linear-gradient(180deg,#FAF0E2 0%,#FFF9ED 15%,#FFF9ED 85%,#FAF0E2 100%);--height:clamp(630px,min(calc(100svh - var(--header)),65vw),1060px)}
+#collection.athar-edition:before{opacity:.24!important}
+.af-heading{top:10%;width:min(37%,670px)}
+.af-kicker{justify-content:space-between;gap:10px;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line);padding:9px 0;margin:0 0 clamp(20px,3vw,48px)}
+.af-label{font-size:clamp(16px,1.35vw,23px);gap:8px;white-space:nowrap}.af-label:before{width:1.4em;height:1.4em}.af-label:after{display:none}
+.af-edition-mark{font-size:clamp(12px,1vw,17px);opacity:.82;white-space:nowrap}
+.af-editorial{margin:0 0 clamp(18px,2.8vw,45px);pointer-events:none}
+.af-editorial-note{display:block;font-size:clamp(13px,1.05vw,18px);opacity:.85;margin-bottom:4px}
+.af-editorial p{font-size:clamp(38px,4.6vw,79px);font-weight:400;line-height:1.15;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.af-editorial p span{opacity:.5}
+.af-info{padding-inline-start:16px;border-inline-start:1px solid var(--editorial-line)}
+.af-info .af-title{font-size:clamp(29px,3vw,55px);line-height:1.35;margin:0 0 8px;text-wrap:pretty}
+.af-info .af-desc{font-size:clamp(15px,1.2vw,20px);line-height:1.85;max-width:29em;text-wrap:pretty}
+.af-link{font-size:clamp(15px,1.2vw,21px);gap:26px;margin-top:24px}
+.af-nav{border-top:1px solid var(--editorial-line);padding-top:7px;bottom:5%;gap:10px}
+@media(max-width:1100px) and (min-width:861px){.af-heading{width:42%}.af-kicker{margin-bottom:20px}.af-editorial{margin-bottom:18px}.af-editorial p{font-size:clamp(36px,4.5vw,52px)}.af-info .af-title{font-size:32px}}
+@media(max-width:860px){
+ #collection.athar-edition{--inset:clamp(22px,6.4vw,52px);--height:clamp(305px,min(106vw,53svh),570px);height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"label" "editorial" "art" "nav" "copy" "link";padding:30px 0 44px!important;row-gap:0}
+ .af-heading{display:contents}
+ .af-kicker{grid-area:label;margin:0 var(--inset);padding:9px 0;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line)}
+ .af-label{font-size:17px}.af-edition-mark{font-size:13px}
+ .af-editorial{grid-area:editorial;margin:18px var(--inset) 0;text-align:right}
+ .af-editorial-note{font-size:13px;line-height:1.5;margin:0 0 3px}
+ .af-editorial p{font-size:clamp(42px,10.8vw,65px);line-height:1.2;margin:0}
+ .af-space{grid-area:art;height:var(--height);margin-top:0}
+ .af-nav{grid-area:nav;position:static;margin:0 var(--inset) 23px;padding:3px 0;justify-content:space-between;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line);gap:7px;min-height:40px}
+ .af-nav .af-tick{width:clamp(19px,5vw,35px);min-width:19px;height:37px}.af-count{font-size:15px}
+ .af-nav .af-play{width:26px;height:37px}.af-play svg{width:13px;height:13px}
+ .af-hint,.af-nav.af-many .af-hint{display:flex;position:static;gap:5px;margin:0;font-size:12px;white-space:nowrap;line-height:1.4}.af-hint svg{width:22px;height:10px}
+ .af-info{grid-area:copy;margin:0 var(--inset);padding:0 13px 0 0;text-align:right;pointer-events:auto;border-inline-start:1px solid var(--editorial-line)}
+ .af-info .af-title{font-size:clamp(30px,8.5vw,48px);line-height:1.35;margin:0 0 8px;text-wrap:pretty}.af-open{margin:0;text-align:right}
+ .af-info .af-desc{font-size:clamp(16px,4vw,20px);line-height:1.85;margin:0;max-width:none;min-height:0;text-wrap:pretty}
+ .af-link{grid-area:link;justify-self:start;margin:22px var(--inset) 0;font-size:17px;gap:26px}
+ #collection.athar-edition:before{inset:38% auto auto -48%;opacity:.2!important}
+}
+@media(max-width:365px){.af-hint{font-size:11px}.af-nav .af-tick{min-width:16px;width:16px}.af-nav{gap:4px}.af-label:before{display:none}}
+.af-empty .af-editorial{display:none}
+</style>
 <script type="module" src="assets/athar-edition.js"></script>
 </head>
 <body>
@@ -1247,7 +1287,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <canvas class="af-canvas" aria-hidden="true"></canvas>
     </div>
     <div class="af-heading">
-      <div class="af-kicker"><span class="af-label">مختارات من أثر</span></div>
+      <div class="af-kicker"><span class="af-label">دفتر أثر</span><span class="af-edition-mark">مختارات المجموعة</span></div>
+      <div class="af-editorial"><span class="af-editorial-note">من روح الزخرفة</span><p>فنّ التفاصيل<span aria-hidden="true">.</span></p></div>
       <div class="af-info" aria-live="polite" aria-atomic="true">
         <h2 class="af-title"><button type="button" class="af-open" aria-haspopup="dialog"></button></h2>
         <p class="af-desc"></p>

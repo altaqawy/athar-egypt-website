@@ -68,6 +68,8 @@ h1,h2,h3,.page-title,.card-title{font-family:var(--serif)}
 ::selection{background:#DCE5E1;color:#26383D}
 
 </style>
+<link rel="stylesheet" href="assets/athar-picks-admin.css">
+<script type="module" src="assets/athar-picks-admin.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -76,6 +78,7 @@ h1,h2,h3,.page-title,.card-title{font-family:var(--serif)}
   <nav class="nav" id="sideNav">
     <button type="button" class="active" data-view="overview">◈ لوحة المعلومات</button>
     <button type="button" data-view="products">◉ إدارة المنتجات</button>
+    <button type="button" data-view="featured">◇ مختارات الرئيسية</button>
     <button type="button" data-view="media">▣ مكتبة الصور</button>
     <button type="button" data-view="content">✎ محتوى الصفحة</button>
     <button type="button" data-view="publish">↥ النشر والنسخ</button>
@@ -103,6 +106,49 @@ h1,h2,h3,.page-title,.card-title{font-family:var(--serif)}
   <section class="view" id="view-products">
     <div class="panel"><div class="panel-heading"><div><h2>المنتجات</h2><p>أضف أو عدّل أو أخفِ القطع، وغيّر الصور والأسعار والتصنيف</p></div><button class="btn primary" id="addProduct" type="button">+ منتج جديد</button></div>
       <div class="search-row"><input id="search" placeholder="ابحث باسم القطعة أو وصفها…" aria-label="البحث في المنتجات"><select id="filterCategory"><option value="all">كل الفئات</option><option value="mirror">المرايا</option><option value="ornament">الزخارف</option><option value="frame">الإطارات</option></select><select id="filterVisible" aria-label="تصفية الحالة"><option value="all">الظاهرة والمخفية</option><option value="visible">المنتجات الظاهرة</option><option value="hidden">المنتجات المخفية</option></select></div><div id="productRows" class="product-table"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-featured">
+    <div class="panel">
+      <div class="panel-heading">
+        <div><h2>مختارات الصفحة الرئيسية</h2>
+          <p>اختاري القطع واسحبيها لترتيب ظهورها في المشهد</p>
+        </div>
+        <a class="btn primary" href="index.html?preview=1#collection" target="_blank" rel="noopener">معاينة المشهد ↗</a>
+      </div>
+      <div class="picks-layout">
+        <div>
+          <div class="picks-count"><label for="picksCount">عدد القطع المعروضة</label><select id="picksCount"></select></div>
+          <ol id="picksOrder" aria-label="ترتيب الظهور"></ol>
+          <p id="picksEmpty" hidden>أضيفي قطعة ظاهرة من إدارة المنتجات أو اختاري قطعة من القائمة أدناه</p>
+          <label class="field" for="picksAdd"><span>إضافة قطعة للمشهد</span>
+            <select id="picksAdd"></select>
+          </label>
+          <small class="admin-muted">الإزالة من هنا تخص الصفحة الرئيسية فقط ولا تغيّر ترتيب المجموعة الكاملة</small>
+        </div>
+        <div>
+          <label class="switch-field"><span><strong>الحركة التلقائية</strong><small>تتوقف عند اختيار تقليل الحركة في الجهاز</small></span>
+            <input type="checkbox" id="homeGlideAuto">
+          </label>
+          <div class="picks-sliders">
+            <label>سرعة الحركة <output for="homeGlideSpeed"></output>
+              <input type="range" step="1" id="homeGlideSpeed">
+            </label>
+            <label>المسافة بين القطع <output for="homeGlideSpacing"></output>
+              <input type="range" step="1" id="homeGlideSpacing">
+            </label>
+            <label>عمق المشهد <output for="homeGlideDepth"></output>
+              <input type="range" step="1" id="homeGlideDepth">
+            </label>
+          </div>
+          <div class="picks-help">
+            <strong id="picksSaved" role="status">كل تعديل يُحفظ في مسودتك على هذا الجهاز</strong>
+            <p>افتحي المعاينة لرؤية الترتيب والحركة ثم صدّري ملف الكتالوج من تبويب النشر والنسخ</p>
+            <button type="button" class="btn" data-view="publish">النشر والنسخ</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -169,9 +215,9 @@ const categories={mirror:'المرايا',ornament:'الزخارف',frame:'ال�
 const validImage=v=>typeof v==='string'&&(/^assets\/[\w.-]+$/.test(v)||/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)||/^https:\/\//.test(v));
 let catalog={version:1,products:[],settings:{}};let published=null;let editorImage='';let timer;
 function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('#toast').classList.remove('show'),2600)}
-function normalize(raw){if(!raw||!Array.isArray(raw.products))throw Error('Invalid catalog');const seen=new Set();return {version:1,settings:{heroTitle:String(raw.settings?.heroTitle??''),heroDescription:String(raw.settings?.heroDescription??''),heroEyebrow:String(raw.settings?.heroEyebrow??''),instagram:String(raw.settings?.instagram??''),introEnabled:raw.settings?.introEnabled!==false,introDuration:[1100,1600,2300].includes(Number(raw.settings?.introDuration))?Number(raw.settings.introDuration):1600},products:raw.products.filter(p=>p&&p.id&&p.name).map(p=>({id:String(p.id).slice(0,60),name:String(p.name).slice(0,120),category:categories[p.category]?p.category:'ornament',sub:String(p.sub??'').slice(0,170),image:validImage(p.image)?p.image:'assets/round-rosette.webp',tag:String(p.tag??'').slice(0,60),desc:String(p.desc??'').slice(0,900),price:String(p.price??'').slice(0,40),visible:p.visible!==false})).filter(p=>!seen.has(p.id)&&seen.add(p.id))}}
+function normalize(raw){if(!raw||!Array.isArray(raw.products))throw Error('Invalid catalog');const seen=new Set();return {version:1,settings:{...raw.settings,heroTitle:String(raw.settings?.heroTitle??''),heroDescription:String(raw.settings?.heroDescription??''),heroEyebrow:String(raw.settings?.heroEyebrow??''),instagram:String(raw.settings?.instagram??''),introEnabled:raw.settings?.introEnabled!==false,introDuration:[1100,1600,2300].includes(Number(raw.settings?.introDuration))?Number(raw.settings.introDuration):1600},products:raw.products.filter(p=>p&&p.id&&p.name).map(p=>({...p,id:String(p.id).slice(0,60),name:String(p.name).slice(0,120),category:categories[p.category]?p.category:'ornament',sub:String(p.sub??'').slice(0,170),image:validImage(p.image)?p.image:'assets/round-rosette.webp',tag:String(p.tag??'').slice(0,60),desc:String(p.desc??'').slice(0,900),price:String(p.price??'').slice(0,40),visible:p.visible!==false})).filter(p=>!seen.has(p.id)&&seen.add(p.id))}}
 function save(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(catalog));return true}catch(e){toast('التخزين المحلي ممتلئ: صدّر نسخة، أو استخدم صورًا أصغر.');return false}}
-function sync(){renderMetrics();renderProducts();renderMedia();fillSettings();renderDraftStatus()}
+function sync(){renderMetrics();renderProducts();renderMedia();fillSettings();renderDraftStatus();document.dispatchEvent(new Event('athar:catalog-sync'))}
 async function init(){try{published=normalize(await (await fetch('catalog.json',{cache:'no-store'})).json());}catch{published={version:1,products:[],settings:{}}}try{const saved=localStorage.getItem(DRAFT_KEY);catalog=saved?normalize(JSON.parse(saved)):structuredClone(published)}catch{catalog=structuredClone(published)}sync()}
 function renderDraftStatus(){
   const el=$('#draftStatus');if(!el)return;
@@ -203,10 +249,10 @@ function openEditor(id=null){const p=catalog.products.find(x=>x.id===id);$('#edi
 function closeEditor(){$('#overlay').classList.remove('show');$('#editor').classList.remove('show');document.body.style.overflow=''}
 $('#addProduct').onclick=()=>openEditor();$('#closeEditor').onclick=closeEditor;$('#cancelEditor').onclick=closeEditor;$('#overlay').onclick=closeEditor;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()});
 $('#pImage').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15e6){toast('اختر صورة JPG أو PNG أو WebP أقل من 15MB');return}try{const bmp=await createImageBitmap(f);const scale=Math.min(1,760/Math.max(bmp.width,bmp.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bmp.width*scale));canvas.height=Math.max(1,Math.round(bmp.height*scale));canvas.getContext('2d').drawImage(bmp,0,0,canvas.width,canvas.height);editorImage=canvas.toDataURL('image/webp',.78);$('#pPreview').src=editorImage;toast('الصورة جاهزة للحفظ')}catch(e){toast('تعذر قراءة الصورة')}};
-$('#productForm').onsubmit=e=>{e.preventDefault();const id=$('#pId').value||'item-'+Date.now().toString(36);const p={id,name:$('#pName').value.trim(),category:$('#pCategory').value,price:$('#pPrice').value.trim(),tag:$('#pTag').value.trim(),sub:$('#pSub').value.trim(),desc:$('#pDesc').value.trim(),visible:$('#pVisible').checked,image:editorImage};if(!p.name)return;const previous=structuredClone(catalog);const index=catalog.products.findIndex(x=>x.id===id);if(index>=0)catalog.products[index]=p;else catalog.products.unshift(p);if(save()){closeEditor();sync();toast('تم حفظ المنتج في المسودة المحلية')}else catalog=previous};
+$('#productForm').onsubmit=e=>{e.preventDefault();const id=$('#pId').value||'item-'+Date.now().toString(36);const p={id,name:$('#pName').value.trim(),category:$('#pCategory').value,price:$('#pPrice').value.trim(),tag:$('#pTag').value.trim(),sub:$('#pSub').value.trim(),desc:$('#pDesc').value.trim(),visible:$('#pVisible').checked,image:editorImage};if(!p.name)return;const previous=structuredClone(catalog);const index=catalog.products.findIndex(x=>x.id===id);if(index>=0)catalog.products[index]={...catalog.products[index],...p};else catalog.products.unshift(p);if(save()){closeEditor();sync();toast('تم حفظ المنتج في المسودة المحلية')}else catalog=previous};
 function fillSettings(){const s=catalog.settings||{};$('#sTitle').value=s.heroTitle||'';$('#sIntro').value=s.heroDescription||'';$('#sEyebrow').value=s.heroEyebrow||'';$('#sInstagram').value=s.instagram||'';$('#sIntroEnabled').checked=s.introEnabled!==false;$('#sIntroDuration').value=String(s.introDuration||1600)}
 $('#previewIntro').onclick=()=>{window.open('index.html?preview=1&introPreview=1','_blank','noopener')};
-$('#settingsForm').onsubmit=e=>{e.preventDefault();const url=$('#sInstagram').value.trim();if(url&&!/^https:\/\/(www\.)?instagram\.com\//i.test(url)){toast('استخدم رابط Instagram صحيحًا');return}catalog.settings={heroTitle:$('#sTitle').value.trim(),heroDescription:$('#sIntro').value.trim(),heroEyebrow:$('#sEyebrow').value.trim(),instagram:url,introEnabled:$('#sIntroEnabled').checked,introDuration:Number($('#sIntroDuration').value)};if(save()){renderDraftStatus();toast('تم حفظ محتوى الصفحة وإعدادات الافتتاح محليًا')} };
+$('#settingsForm').onsubmit=e=>{e.preventDefault();const url=$('#sInstagram').value.trim();if(url&&!/^https:\/\/(www\.)?instagram\.com\//i.test(url)){toast('استخدم رابط Instagram صحيحًا');return}catalog.settings={...catalog.settings,heroTitle:$('#sTitle').value.trim(),heroDescription:$('#sIntro').value.trim(),heroEyebrow:$('#sEyebrow').value.trim(),instagram:url,introEnabled:$('#sIntroEnabled').checked,introDuration:Number($('#sIntroDuration').value)};if(save()){renderDraftStatus();toast('تم حفظ محتوى الصفحة وإعدادات الافتتاح محليًا')} };
 function exportFile(){const contents=JSON.stringify(catalog,null,2);const blob=new Blob([contents],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='catalog.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('تم تجهيز ملف catalog.json للنشر')}
 $('#exportCatalog').onclick=exportFile;$('#downloadTop').onclick=exportFile;
 $('#importCatalog').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(file.size>9e6){toast('الملف كبير جدًا');return}try{const loaded=normalize(JSON.parse(await file.text()));const backup=structuredClone(catalog);catalog=loaded;if(!save()){catalog=backup;return}sync();toast('تم استيراد المسودة بنجاح')}catch{toast('الملف غير صالح أو غير متوافق')}e.target.value=''};

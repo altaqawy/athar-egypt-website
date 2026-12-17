@@ -54,6 +54,7 @@
 }
 .af-world,.af-shadows,.af-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .af-world{transform-style:preserve-3d}
+.af-space:not(.af-ready) :is(.af-world,.af-shadows){visibility:hidden}
 .af-canvas{display:block;visibility:hidden}
 .af-gl .af-canvas{visibility:visible}
 .af-gl .af-face{visibility:hidden}
@@ -114,7 +115,7 @@
   margin:0 0 .19em;
 }
 .athar-edition .af-open{pointer-events:auto;text-align:inherit;display:block;max-width:100%;overflow-wrap:anywhere}
-.af-info .af-desc{font-size:clamp(16px,1.3vw,23px);line-height:1.8;margin:0;max-width:25em;text-wrap:pretty;overflow-wrap:anywhere}
+.af-info .af-desc{font-size:clamp(16px,1.3vw,23px);line-height:1.8;margin:0;max-width:25em;text-wrap:balance;overflow-wrap:anywhere}
 .af-title,.af-desc{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 .af-title{-webkit-line-clamp:2}
 .af-desc{-webkit-line-clamp:3}
@@ -156,7 +157,7 @@
   #collection.athar-edition{
     --header:67px;
     --inset:clamp(18px,6.2vw,48px);
-    --height:clamp(298px,min(100vw,50svh),575px);
+    --height:clamp(298px,min(106vw,52svh),575px);
     height:auto;
     padding:clamp(22px,4svh,44px) 0 clamp(44px,7svh,74px)!important;
     display:grid;
@@ -170,8 +171,8 @@
   .af-label{font-size:16px;gap:9px}
   .af-label:after{display:none}
   .af-info{grid-area:copy;text-align:center;pointer-events:auto;padding:0 var(--inset)}
-  .af-info .af-title{font-size:clamp(32px,7.7vw,52px);line-height:1.38;margin:0 0 4px}
-  .af-info .af-desc{font-size:clamp(16px,3.85vw,20px);line-height:1.72;margin:0 auto;min-height:3.44em;text-wrap:balance}
+  .af-info .af-title{font-size:clamp(34px,8.6vw,52px);line-height:1.38;margin:0 0 4px}
+  .af-info .af-desc{font-size:clamp(17px,4.2vw,20px);line-height:1.72;margin:0 auto;min-height:3.44em;text-wrap:balance}
   .af-open{margin:auto}
   .af-link{grid-area:link;justify-self:center;font-size:18px;margin-top:20px}
   .af-nav{grid-area:nav;position:static;gap:6px;padding-left:calc(var(--inset) - 13px)}

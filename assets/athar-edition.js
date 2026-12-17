@@ -45,6 +45,7 @@ function mount(root, cfg, open) {
     button.setAttribute('aria-label','تفاصيل '+product.name);
     button.setAttribute('aria-haspopup','dialog');
     button.tabIndex=-1;
+    if(shape)image.crossOrigin='anonymous';
     image.alt=product.name;
     image.decoding='async';
     image.draggable=false;
@@ -113,7 +114,12 @@ function mount(root, cfg, open) {
     warmed=true;
     pieces.forEach(({image,product,button,shadow})=>{
       image.addEventListener('error',()=>{
-        shadow.hidden=true;button.hidden=true;
+        if(image.hasAttribute('crossorigin')){
+          image.removeAttribute('crossorigin');
+          image.src=product.image;
+        }else{
+          shadow.hidden=true;button.hidden=true;
+        }
       },{once:true});
       image.src=product.image;
     });
@@ -131,8 +137,8 @@ function mount(root, cfg, open) {
     if(!width || !height) return;
     lens=Math.max(width*1.32,height*1.65);
     world.style.perspective=lens+'px';
-    size=Math.min(width*(narrow.matches?.677:.363),height*(narrow.matches?.72:.675));
-    stride=width*(narrow.matches?.50:.355)*spacing;
+    size=Math.min(width*(narrow.matches ? .612 : .363),height*(narrow.matches ? .575 : .675));
+    stride=width*(narrow.matches ? .46 : .355)*spacing;
     space.style.setProperty('--size',size+'px');
     renderer?.resize(width,height,lens);
     wake();
@@ -145,19 +151,19 @@ function mount(root, cfg, open) {
     const d=count===1?0:mod(item.index-position+.75,count)-.75;
     const far=Math.max(d,0), near=Math.min(d,0);
     const distance=Math.abs(d);
-    const spread=spacing*(mobile?.515:.364);
-    const offset=spread*d/(1+.218*far) - (mobile?.4:.31)*near*near;
-    const start=mobile?(count===1?.5:.36):.266;
+    const spread=spacing*(mobile ? .46 : .364);
+    const offset=spread*d/(1+(mobile ? .37 : .218)*far) - (mobile ? .50 : .31)*near*near + (mobile ? .32 : 0)*Math.max(0,far-2)**2;
+    const start=mobile?(count===1 ? .5 : .382):.266;
     const sx=start+offset;
-    const sy=(mobile?(count===1?.5:.40):.445) +
-      (mobile?.295:.205)*d/(1+.185*far) - .09*near*near;
-    const inv=1+depth*(.315*far+.105*near);
+    const sy=(mobile?(count===1 ? .5 : .34):.445) +
+      (mobile ? .45 : .205)*d/(1+(mobile ? .37 : .185)*far) - .09*near*near;
+    const inv=1+depth*((mobile ? .428+.058*far : .315)*far+.105*near);
     const scale=1/(1+.125*far-.1*near);
     const motion=clamp(velocity/5,-1,1);
     const focus=1/(1+distance*1.75);
     const f=far/(1+.45*far);
-    const yaw=(12+8*f+27*near+px*8*focus+motion*8)*radians;
-    const pitch=(-7+f*1.4-py*7*focus-motion*3)*radians;
+    const yaw=(16+10*f+30*near+px*10*focus+motion*12)*radians;
+    const pitch=(-8+f*1.4-py*7*focus-motion*3)*radians;
     const roll=(4+f*3+near*17+px*1.4+motion*3)*radians;
     const aspect=item.shape?.ratio||1;
     const x=(sx-.5)*width*inv + px*size*.035*focus;
@@ -193,6 +199,7 @@ function mount(root, cfg, open) {
   function draw(){
     caption(mod(Math.round(position),count));
     pieces.forEach(pose);
+    if(!space.classList.contains('af-ready'))space.classList.add('af-ready');
     if(renderer && !reduced.matches){
       renderer.draw(sorted.sort((a,b)=>a.z-b.z));
       space.classList.add('af-gl');
@@ -350,6 +357,30 @@ function mount(root, cfg, open) {
     if(first && !reduced.matches && count>1)position=-.245;
     first=false;
     warm();measure();enhance();wake();
+  }
+  // Deep links should land below the sticky navigation once the intro and
+  // responsive layout settle. Don't pull back a visitor who already scrolled.
+  if(location.hash==='#collection'){
+    const intent=new AbortController();
+    const cancel=()=>intent.abort();
+    for(const name of ['pointerdown','keydown','wheel','touchstart']){
+      window.addEventListener(name,cancel,{passive:true,once:true,signal:intent.signal});
+    }
+    const align=()=>{
+      if(!intent.signal.aborted && location.hash==='#collection')
+        root.scrollIntoView({block:'start',behavior:'instant'});
+    };
+    const ready=new MutationObserver(()=>{
+      if(!document.documentElement.classList.contains('athar-booting')){
+        ready.disconnect(); requestAnimationFrame(align);
+      }
+    });
+    if(document.documentElement.classList.contains('athar-booting')){
+      ready.observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    }else align();
+    if(document.readyState!=='complete')window.addEventListener('load',align,{once:true,signal:intent.signal});
+    document.fonts?.ready.then(align);
+    setTimeout(cancel,15000);
   }
   updatePlay();
   reduced.addEventListener('change',()=>{

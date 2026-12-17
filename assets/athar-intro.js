@@ -162,7 +162,7 @@
      const dt=Math.min(100,Math.max(0,now-last));last=now;
      const canReveal=ready();
      if(skipRequested&&canReveal){end();return}
-     const next=Math.min(canReveal?1:holdPoint,pos+dt/(currentMs*(slow?2.7:1)));
+     const next=Math.min(canReveal?1:holdPoint,pos+dt/((slow?8000:currentMs)));
      if(next>=1){end();return}
      if(next!==pos){
        pos=next;

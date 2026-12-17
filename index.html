@@ -781,8 +781,9 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
  .motif-stage-copy .eyebrow{font-size:11px!important}
 }
 
+.footer-wordmark .brand-wordmark{filter:brightness(0) saturate(100%) invert(96%) sepia(12%) saturate(480%) hue-rotate(315deg) brightness(106%) contrast(101%)}
 </style>
-<script src="assets/athar-intro.js?v=single-intro-20261216"></script>
+<script src="assets/athar-intro.js?v=intro-eight-20261217"></script>
 </head>
 <body>
 
@@ -814,7 +815,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       window.AtharIntro.play({
         duration,
         getDuration:()=>duration,
-        ready:()=>pageReady&&configReady,
+        ready:()=>true,
         fadeIn:false
       }).catch(error=>console.warn('Athar intro',error)).finally(()=>{
         finished=true;

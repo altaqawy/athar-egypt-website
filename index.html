@@ -806,7 +806,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .pattern-bg:before,#collection:before,.footer:before{background-image:url('assets/04-pattern-tile-33pct.svg')!important;background-size:148px 148px;opacity:1!important;mask-image:none!important;pointer-events:none}
 .hero.pattern-bg::before{opacity:1!important}
 </style>
-<script src="assets/athar-intro.js?v=intro-eight-20261217"></script>
+<script src="assets/athar-intro.js?v=intro-clean-20261217"></script>
 <style id="athar-pattern-refinement">
 .pattern-bg:before{opacity:.38!important;background-size:190px 190px!important;mask-image:linear-gradient(90deg,#000 0%,transparent 24%,transparent 76%,#000 100%)!important}
 .hero.pattern-bg::before{background-repeat:no-repeat!important;background-size:clamp(240px,38vw,520px)!important;background-position:left -110px top 0!important;opacity:.65!important;mask-image:linear-gradient(90deg,#000,transparent 62%)!important}
@@ -859,6 +859,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
         duration,
         getDuration:()=>duration,
         ready:()=>true,
+        controls:false,
+        slow:false,
         fadeIn:false
       }).catch(error=>console.warn('Athar intro',error)).finally(()=>{
         finished=true;

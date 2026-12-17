@@ -676,7 +676,8 @@ body:not(.overlay-open):not(.athar-intro-active){overflow:visible;overflow-x:cli
  .motif-stage-copy h3{font-size:26px}
 }
 @media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
- .halde-viewport,.motif-sticky-stage{touch-action:pan-x pinch-zoom}
+ .halde-viewport,.museum-sticky,.motif-sticky-stage{touch-action:pan-y pinch-zoom}
+ .halde-photo,.halde-photo img{touch-action:pan-y pinch-zoom;-webkit-user-drag:none}
 }
 @media(prefers-reduced-motion:reduce){
  .halde-reveal,.scroll-museum,.motif-scroll-track{height:auto!important;min-height:0!important}

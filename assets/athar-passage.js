@@ -6,7 +6,7 @@
   const $ = selector => root.querySelector(selector);
   const stage = $('.ap-stage'), intro = $('.ap-intro'), ending = $('.ap-ending');
   const view = $('.ap-view'), meter = $('.ap-meter'), counter = $('.ap-meter b');
-  const chapter = $('.ap-meter span'), trace = $('.ap-trace');
+  const chapter = $('.ap-meter span'), trace = $('.ap-trace'), arches = $('.ap-arches');
   const prints = [...root.querySelectorAll('.ap-gallery li')].map((el, index) => ({
     el, caption:el.querySelector('span'), side:index%2 ? 1 : -1,
     ratio:index===5 || index===7 ? 1 : 1.25
@@ -31,9 +31,9 @@
 
   function draw(p){
     const phone=portrait.matches;
-    const start=1-ease(.018,.118,p);
+    const start=1-ease(.008,.065,p);
     const finish=ease(.908,.968,p);
-    const across=phone ? .5 : mix(.373,.5,ease(.01,.20,p));
+    const across=phone ? .5 : mix(.373,.5,ease(.05,.20,p));
     const x=w*across;
     const y=mix(eye,h*.455,ease(.02,.20,p));
     const camera=p*depth;
@@ -52,7 +52,12 @@
     const box=[midY-halfH,w-x-halfW,h-midY-halfH,x-halfW].map(v=>Math.max(0,v).toFixed(2)+'px');
     view.style.clipPath='inset('+box.join(' ')+')';
     view.style.setProperty('--ap-vignette',ease(.78,.95,p));
-    view.style.opacity=.61+.39*ease(.48,.88,p);
+    view.style.opacity=.74+.26*ease(.48,.88,p);
+    // Keep the sunlit arch (70% across the photo) in the opening until
+    // the frame expands. The text stays fixed in the full-width view.
+    const zoom=1.32;
+    const shift=(across-.5-.20*zoom)*(1-expand);
+    arches.style.transform='translateX('+(shift*100)+'%) scale('+mix(zoom,1,expand)+')';
 
     prints.forEach(({el,caption,side,ratio},index)=>{
       const z=1+(index-camera)*.665;
@@ -117,7 +122,7 @@
     root.classList.toggle('ap-moving',!reduce.matches);
     if(reduce.matches){
       cancelAnimationFrame(frame);frame=0;
-      [intro,ending,view,trace,...prints.flatMap(p=>[p.el,p.el.firstElementChild,p.caption])]
+      [intro,ending,view,arches,trace,...prints.flatMap(p=>[p.el,p.el.firstElementChild,p.caption])]
         .forEach(node=>node.removeAttribute('style'));
       intro.inert=ending.inert=false;
       return;

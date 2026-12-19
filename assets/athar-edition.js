@@ -19,7 +19,9 @@ function mount(root, cfg, open) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 860px)');
   let width=0, height=0, size=0, lens=0, stride=0;
-  let position=0, target=0, velocity=0, current=-1;
+  // A null target means the track is free (autoplay, paused or under a finger).
+  // Only a release or a deliberate navigation requests a snap.
+  let position=0, target=null, velocity=0, current=-1;
   let px=0, py=0, aimX=0, aimY=0, drag=null, suppress=false;
   let frame=0, last=0, timer=0, wheelStop=0, running=false, inView=false;
   let auto=cfg.homeGlideAuto, hover=false, first=true, warmed=false;
@@ -65,7 +67,7 @@ function mount(root, cfg, open) {
     world.append(button); $('.af-shadows').append(shadow);
     tick.className='af-tick';
     tick.setAttribute('aria-label','عرض '+product.name);
-    tick.addEventListener('click',()=>go(target+shortest(index-target)));
+    tick.addEventListener('click',()=>select(index));
     $('.af-ticks').append(tick);
     button.addEventListener('click',e=>{
       if((suppress && e.detail) || drag?.moved) return;
@@ -76,6 +78,7 @@ function mount(root, cfg, open) {
   const sorted=pieces.slice();
   title.onclick=()=>open(cfg.items[current].id);
   const shortest = d => mod(d+count/2,count)-count/2;
+  const select = index => go(position + shortest(index-position));
   function caption(i){
     const prev=current;
     if(i===prev)return;
@@ -100,7 +103,7 @@ function mount(root, cfg, open) {
     loading=true;
     try{
       const [{makeRelief}]=await Promise.all([
-        import('./athar-relief.js'), ...pieces.map(p=>p.image.decode())
+        import('./athar-relief.js?v=helix1'), ...pieces.map(p=>p.image.decode())
       ]);
       if(!running || reduced.matches)return;
       renderer=makeRelief(canvas,pieces);
@@ -138,64 +141,69 @@ function mount(root, cfg, open) {
   function measure(){
     width=space.clientWidth; height=space.clientHeight;
     if(!width || !height) return;
-    lens=Math.max(width*1.32,height*1.65);
+    // Scale the lens with the artwork so the perspective is consistent on phones.
+    // Reserve room for the rising and falling rims even at maximum depth.
+    const maxHeightRatio=.54-.102*Math.max(0,depth-1);
+    size=Math.min(width*(narrow.matches ? .55 : .435),height*maxHeightRatio);
+    lens=size*3.05;
+    stride=size*.755*spacing;
     world.style.perspective=lens+'px';
-    size=Math.min(width*(narrow.matches ? .612 : .363),height*(narrow.matches ? .575 : .675));
-    stride=width*(narrow.matches ? .46 : .355)*spacing;
     space.style.setProperty('--size',size+'px');
     if(running)renderer?.resize(width,height,lens);
     wake();
   }
 
-  // Project a single physical track with compressed spacing at the vanishing
-  // point. The near end curves out past the lens while the far end recedes.
+  // Each neighbour is a quarter-turn apart on a horizontal helix. The same
+  // world coordinates drive the WebGL reliefs, CSS fallback and hit targets.
   function pose(item) {
-    const mobile=narrow.matches;
-    const d=count===1?0:mod(item.index-position+.75,count)-.75;
-    const far=Math.max(d,0), near=Math.min(d,0);
+    const d=count===1 ? 0 : shortest(item.index-position);
     const distance=Math.abs(d);
-    const spread=spacing*(mobile ? .464 : .364);
-    const offset=spread*d/(1+(mobile ? .415 : .218)*far) - (mobile ? .50 : .31)*near*near + (mobile ? .32 : 0)*Math.max(0,far-2)**2;
-    const start=mobile?(count===1 ? .5 : .382):.266;
-    const sx=start+offset;
-    const sy=(mobile?(count===1 ? .5 : .34):.445) +
-      (mobile ? .45 : .205)*d/(1+(mobile ? .37 : .185)*far) - .09*near*near;
-    const inv=1+depth*((mobile ? .428+.058*far : .315)*far+.105*near);
-    const scale=1/(1+.125*far-.1*near);
-    const motion=clamp(velocity/5,-1,1);
-    const focus=1/(1+distance*1.75);
-    const f=far/(1+.45*far);
-    const yaw=(16+10*f+30*near+px*10*focus+motion*12)*radians;
-    const pitch=(-8+f*1.4-py*7*focus-motion*3)*radians;
-    const roll=(4+f*3+near*17+px*1.4+motion*3)*radians;
-    const aspect=item.shape?.ratio||1;
-    const x=(sx-.5)*width*inv + px*size*.035*focus;
-    const y=(sy-.5)*height*inv + py*size*.027*focus;
-    const z=(1-inv)*lens;
-    const dx=scale*Math.min(aspect,1), dy=scale/Math.max(aspect,1);
-    const opacity=count===1?1:
-      ease((d+.75)/.28)*ease((Math.min(count-.75,3.33)-d)/.245)*(1-.087*far);
-    const beam=-.32+px*.55+py*.2+Math.sin(d*Math.PI)*.46+motion*.14;
-    Object.assign(item,{x,y,z,yaw,pitch,roll,width:size*dx,height:size*dy,
-      opacity,beam,speed:Math.abs(motion),shade:1.02-.025*far});
+    const edge=Math.min(2.45,count/2);
+    const fade=count===1 ? 1 : ease((edge-distance)/.32);
     const {button,shadow,face}=item;
-    if(opacity<.002 || sx>1.6){
+    if(item.broken || fade<.002){
       button.hidden=shadow.hidden=true;
       item.opacity=0;
+      item.z=-Infinity;
       return;
     }
-    button.hidden=item.broken || false;
-    shadow.hidden=item.broken || !item.shape;
+    const turn=d*Math.PI/2;
+    const wave=Math.sin(turn), front=Math.cos(turn);
+    const focus=ease(1-distance/1.46);
+    const relief=.55+.45*depth;
+    const motion=clamp(velocity/5,-1,1);
+    const x=d*stride+px*size*.024*focus;
+    const y=size*((.04*front-.345*wave)*relief+py*.02*focus);
+    const z=size*.47*front*relief;
+    const inv=1-z/lens;
+    const yaw=(29*front+px*6*focus+motion*5)*radians;
+    const pitch=(5*wave-py*5*focus-motion*3)*radians;
+    const roll=(-11*wave+px*2*focus+motion*3)*radians;
+    const scale=.68+.32*focus;
+    const aspect=item.shape?.ratio||1;
+    const dx=scale*Math.min(aspect,1), dy=scale/Math.max(aspect,1);
+    const opacity=fade*(.44+.56*focus);
+    const blur=Math.max(0,distance-.55);
+    const beam=-.23+px*.46+py*.19+wave*.58+motion*.14;
+    Object.assign(item,{x,y,z,yaw,pitch,roll,width:size*dx,height:size*dy,
+      opacity,beam,blur,speed:Math.abs(motion),shade:.92+.10*focus});
+
+    button.hidden=false;
+    shadow.hidden=!item.shape;
     button.style.opacity=opacity;
     button.style.pointerEvents=opacity<.2?'none':'auto';
+    button.style.zIndex=String(Math.round(1000+z));
     button.style.transform='translate3d('+x+'px,'+y+'px,'+z+'px) rotateZ('+roll+'rad) rotateX('+pitch+'rad) rotateY('+yaw+'rad) scale('+dx+','+dy+')';
-    if(!renderer)face.style.setProperty('--shine',beam*114+'%');
+    if(!renderer || reduced.matches){
+      face.style.setProperty('--shine',beam*114+'%');
+      face.style.filter=blur>.01 ? 'blur('+blur+'px)' : 'none';
+    }
     if(!shadow.hidden){
-      const cast=size*(.06+.021*focus)/inv;
+      const cast=size*(.042+.046*focus)/inv;
       const left=width*.5+x/inv+cast*.46, top=height*.5+y/inv+cast;
       shadow.style.transform='translate3d('+left+'px,'+top+'px,0) rotate('+roll+'rad) scale('+
         (dx/inv*(Math.cos(yaw)-Math.sin(yaw)*x/(inv*lens))*.97)+','+dy*.96/inv+')';
-      shadow.style.opacity=(.19+.075*focus)*opacity;
+      shadow.style.opacity=(.17+.095*focus)*opacity;
     }
   }
   function draw(){
@@ -214,16 +222,16 @@ function mount(root, cfg, open) {
     play.title=auto?'إيقاف الحركة التلقائية':'تشغيل الحركة التلقائية';
     info.setAttribute('aria-live',auto&&!reduced.matches?'off':'polite');
   }
-  function schedule(){
-    clearTimeout(timer);
-    if(count<2 || !running || !auto || reduced.matches || drag || hover || wheelStop ||
-       root.matches(':focus-within') && document.activeElement!==play) return;
-    timer=setTimeout(()=>go(target+1),Math.max(4300,6800/speed));
+  function canGlide(){
+    return count>1 && auto && !reduced.matches && !drag && !hover && !wheelStop && !timer &&
+      !(document.activeElement!==play && root.contains(document.activeElement) &&
+        document.activeElement.matches(':focus-visible'));
   }
   function go(next, v=0){
-    target=count===1?0:Math.round(next);
+    target=count===1 ? 0 : Math.round(next);
     velocity=v;
     clearTimeout(timer);
+    timer=0;
     wake();
   }
   function wake(){
@@ -232,45 +240,61 @@ function mount(root, cfg, open) {
   function tick(now){
     frame=0;
     if(!running)return;
-    const dt=last?clamp((now-last)/1000,.001,.05):1/60;
+    const dt=last ? clamp((now-last)/1000,.001,.065) : 1/60;
     last=now;
     if(reduced.matches){
-      position=target;velocity=px=py=0;
+      position=target ?? Math.round(position);
+      target=null;
+      velocity=px=py=0;
     }else{
       px+=(aimX-px)*(1-Math.exp(-dt*8));
       py+=(aimY-py)*(1-Math.exp(-dt*8));
-      if(!drag?.moved && !wheelStop){
-        // Substep a damped spring; gravity-free release velocity is measured
-        // in products per second, independent of the screen refresh rate.
-        const omega=7.6*speed, steps=Math.ceil(dt*140), step=dt/steps;
+      if(target!==null && !drag && !wheelStop){
+        // Integrate the release spring in small steps even on slower phones.
+        const omega=8.5*speed, steps=Math.ceil(dt*140), step=dt/steps;
         for(let i=0;i<steps;i++){
-          velocity+=((target-position)*omega*omega-1.76*omega*velocity)*step;
+          velocity+=((target-position)*omega*omega-1.8*omega*velocity)*step;
           position+=velocity*step;
         }
+        if(Math.abs(target-position)<.0002 && Math.abs(velocity)<.002){
+          position=mod(target,count);
+          target=null;
+          velocity=0;
+          if(auto)timer=setTimeout(()=>{timer=0;wake()},1250);
+        }
+      }else if(target===null && canGlide()){
+        // Slow down at each caption without stopping or jumping between products.
+        position=mod(position+dt*speed*(.078+.19*Math.sin(Math.PI*position)**2),count);
       }
     }
-    const moving=Math.abs(target-position)>.0002 || Math.abs(velocity)>.002;
-    const parallax=Math.abs(aimX-px)+Math.abs(aimY-py)>.001;
-    if(!moving && !drag?.moved && !wheelStop){
-      position=target=mod(target,count);velocity=0;
-    }
     draw();
-    if((moving && !drag?.moved && !wheelStop) || parallax)wake();
-    else{last=0;schedule()}
+    const parallax=Math.abs(aimX-px)+Math.abs(aimY-py)>.001;
+    if(parallax || (target!==null && !drag && !wheelStop) || canGlide())wake();
+    else last=0;
   }
 
-  play.onclick=()=>{auto=!auto;updatePlay();schedule()};
+  play.onclick=()=>{
+    auto=!auto;
+    clearTimeout(timer);timer=0;
+    updatePlay();wake();
+  };
   space.addEventListener('keydown',e=>{
     if(e.key==='Enter'||e.key===' '){
       if(e.target===space){e.preventDefault();open(pieces[current].product.id)}
       return;
     }
-    const delta={ArrowLeft:1,ArrowRight:-1,Home:-mod(target,count),End:count-1-mod(target,count)}[e.key];
-    if(typeof delta==='number'){e.preventDefault();go(target+delta)}
+    if(count<2 || drag)return;
+    const base=target ?? Math.round(position);
+    if(e.key==='ArrowLeft')go(base+1);
+    else if(e.key==='ArrowRight')go(base-1);
+    else if(e.key==='Home')select(0);
+    else if(e.key==='End')select(count-1);
+    else return;
+    e.preventDefault();
   });
   space.addEventListener('pointerdown',e=>{
     if(count<2 || !e.isPrimary || e.button!==0)return;
-    clearTimeout(timer);
+    clearTimeout(timer);timer=0;
     clearTimeout(wheelStop);wheelStop=0;
     suppress=false;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,v:0,moved:false};
@@ -290,9 +314,10 @@ function mount(root, cfg, open) {
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.moved){
       if(Math.hypot(dx,dy)<7)return;
-      if(Math.abs(dy)>Math.abs(dx)){suppress=true;drag=null;schedule();return}
+      if(Math.abs(dy)>Math.abs(dx)){suppress=true;drag=null;wake();return}
       drag.moved=suppress=true;
       drag.base=position;
+      target=null;
       space.setPointerCapture(e.pointerId);
       space.classList.add('af-dragging');
     }
@@ -301,16 +326,19 @@ function mount(root, cfg, open) {
     drag.v=drag.v*.45+instant*.55;
     drag.last=e.clientX;drag.time=e.timeStamp;
     if(reduced.matches)return;
-    position=target=drag.base-dx/stride;
+    position=drag.base-dx/stride;
     velocity=drag.v;
     wake();
   });
   function release(e){
     if(!drag || e.pointerId!==drag.id)return;
+    // Touch capture transfers from a product to the stage on the first drag.
+    // Ignore the child's bubbling loss while the stage still owns the gesture.
+    if(e.type==='lostpointercapture' && e.target!==space && space.hasPointerCapture(e.pointerId))return;
     const saved=drag;
     drag=null;
     space.classList.remove('af-dragging');
-    if(!saved.moved){schedule();return}
+    if(!saved.moved){wake();return}
     const v=e.type==='pointerup'?saved.v*Math.exp(-Math.max(0,e.timeStamp-saved.time)/85):0;
     if(reduced.matches){
       const step=e.type==='pointerup' && Math.abs(saved.x-saved.last)>=22 ? Math.sign(saved.x-saved.last) : 0;
@@ -326,24 +354,24 @@ function mount(root, cfg, open) {
   // Only deliberate horizontal trackpad motion belongs to the scene.
   space.addEventListener('wheel',e=>{
     if(count<2 || !running || drag || e.ctrlKey || Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.35)return;
-    e.preventDefault();clearTimeout(timer);
+    e.preventDefault();clearTimeout(timer);timer=0;
     const delta=e.deltaX*(e.deltaMode===1?16:e.deltaMode===2?width:1);
     if(reduced.matches){
-      if(!wheelStop)go(target+Math.sign(delta));
+      if(!wheelStop)go(Math.round(position)+Math.sign(delta));
     }else{
-      target=position+=delta/stride;velocity=0;wake();
+      target=null;position+=delta/stride;velocity=0;wake();
     }
     clearTimeout(wheelStop);
-    wheelStop=setTimeout(()=>{wheelStop=0;go(position)},135);
+    wheelStop=setTimeout(()=>{wheelStop=0;if(!reduced.matches)go(position)},135);
   },{passive:false});
-  root.addEventListener('focusin',()=>clearTimeout(timer));
-  root.addEventListener('focusout',()=>queueMicrotask(schedule));
+  root.addEventListener('focusin',wake);
+  root.addEventListener('focusout',()=>queueMicrotask(wake));
   root.addEventListener('pointerover',e=>{
     if(e.pointerType!=='mouse')return;
-    hover=!!e.target.closest('.af-piece,.af-link,.af-open,.af-tick');
-    if(hover)clearTimeout(timer);else schedule();
+    hover=!!e.target.closest('.af-open,.af-link,.af-tick');
+    wake();
   });
-  root.addEventListener('pointerleave',()=>{hover=false;schedule()});
+  root.addEventListener('pointerleave',()=>{hover=false;wake()});
 
   function visibility(){
     const active=inView && !document.hidden && !document.body.classList.contains('overlay-open')
@@ -352,13 +380,14 @@ function mount(root, cfg, open) {
     running=active;
     if(!running){
       cancelAnimationFrame(frame);frame=last=0;
-      clearTimeout(timer);clearTimeout(wheelStop);wheelStop=0;
-      target=Math.round(target);drag=null;aimX=aimY=0;hover=false;
+      if(drag?.moved || wheelStop)target=Math.round(position);
+      clearTimeout(timer);clearTimeout(wheelStop);timer=wheelStop=0;
+      drag=null;aimX=aimY=0;hover=false;
       space.classList.remove('af-dragging');
       info.getAnimations().forEach(a=>a.cancel());
       return;
     }
-    if(first && !reduced.matches && count>1)position=-.245;
+    if(first && !reduced.matches && count>1){position=-.32;target=0}
     first=false;
     warm();measure();enhance();wake();
   }
@@ -393,8 +422,8 @@ function mount(root, cfg, open) {
   updatePlay();
   reduced.addEventListener('change',()=>{
     aimX=aimY=0;
-    target=Math.round(target);
-    if(reduced.matches){space.classList.remove('af-gl');clearTimeout(timer)}
+    target=Math.round(position);
+    if(reduced.matches){space.classList.remove('af-gl');clearTimeout(timer);timer=0}
     else enhance();
     updatePlay();wake();
   });

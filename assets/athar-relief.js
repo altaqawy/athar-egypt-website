@@ -25,17 +25,18 @@ void main(){
 const frag = `#version 300 es
 precision highp float;
 uniform sampler2D photo;
-uniform vec3 light;
+uniform vec4 light;
 uniform float alpha;
 in vec2 sampleAt;
 in vec2 face;
 in vec2 edge;
 out vec4 outColor;
 void main(){
-  vec3 color = texture(photo, sampleAt).rgb;
+  // Use the existing mip chain for softer detail on the rear of the helix.
+  vec3 color = texture(photo, sampleAt, light.w).rgb;
   // Raking light follows the raised detail of the actual photograph.
   // The sweep is tied to yaw; it never loops over a stationary object.
-  float relief = dot(color-textureOffset(photo,sampleAt,ivec2(1,1)).rgb, vec3(.24,.55,.21));
+  float relief = dot(color-textureOffset(photo,sampleAt,ivec2(1,1)).rgb, vec3(.24,.55,.21)) * max(0., 1.-light.w);
   float beam = face.x + .51 * face.y - light.x;
   float sheen = exp(-beam*beam*21.) + .28*exp(-pow(abs(beam+.32),2.)*150.);
   float spec = sheen * (.072 + .17*light.y) * smoothstep(.18,.92,color.r);
@@ -141,7 +142,7 @@ export function makeRelief(canvas, pieces) {
         gl.uniform3f(by,-height*sz*cx,height*cz*cx,height*sx);
         gl.uniform3f(bz,width*(cz*sy+sz*sx*cy),width*(sz*sy-cz*sx*cy),width*cx*cy);
         gl.uniform3f(anchor,x,y,z);
-        gl.uniform3f(light,beam,speed,shade);
+        gl.uniform4f(light,beam,speed,shade,item.blur ?? 0);
         gl.uniform1f(alpha,opacity);
         gl.bindVertexArray(mesh.vao);
         gl.bindTexture(gl.TEXTURE_2D,mesh.texture);

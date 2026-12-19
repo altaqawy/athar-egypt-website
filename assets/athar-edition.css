@@ -53,7 +53,20 @@
   cursor:grab;
 }
 .af-world,.af-shadows,.af-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.af-world{transform-style:preserve-3d}
+/* Let the depth ordering follow the centre of each object, just like the
+   relief renderer. Adjacent faces must never slice through one another. */
+.af-world{transform-style:flat}
+@media(min-width:861px){
+  .af-space{
+    inset:5% 43% 17% 0;
+    overflow:hidden;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 91%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 6%,#000 91%,transparent);
+  }
+}
+@media(min-width:861px) and (max-width:1100px){
+  .af-space{right:48%}
+}
 .af-space.af-static{cursor:default}
 .af-space:not(.af-ready) :is(.af-world,.af-shadows){visibility:hidden}
 .af-canvas{display:block;visibility:hidden}
@@ -168,7 +181,7 @@
     grid-template-columns:1fr auto;align-items:center;
   }
   #collection.athar-edition:before{width:110vw;inset:31% auto auto -48%;opacity:.52!important}
-  .af-space{position:relative;grid-area:art;height:var(--height);min-width:0}
+  .af-space{position:relative;grid-area:art;height:var(--height);min-width:0;overflow:hidden}
   .af-heading{display:contents}
   .af-kicker{grid-area:label;margin:0 var(--inset) 0 0}
   .af-label{font-size:16px;gap:9px}

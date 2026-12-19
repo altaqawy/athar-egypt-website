@@ -23,3 +23,20 @@
 ## عناصر الزخرفة الشفافة — تصميم توضيحي
 
 - `assets/motif-history-cutout.webp` و `assets/motif-gold-cutout.webp`: صور شفافة مُولَّدة/مُعالجة بصريًا استنادًا إلى مراجع المستخدم للزخرفة البنفسجية والقطعة الذهبية. لا تُعرض كصور فوتوغرافية توثيقية أو تصوير دقيق للمنتج النهائي.
+
+## ممرّ أثر | جامع أحمد بن طولون، القاهرة
+
+تظهر هذه الصور بوصفها أمثلة على الزخارف في العمارة الإسلامية. لا ننسب الزهرة المعروضة أو أي منتج بعينه إلى الجامع. [بيانات الأثر على موقع وزارة السياحة والآثار](https://egymonuments.gov.eg/monuments/ahmad-ibn-tulun-mosque/).
+
+نُسخ الصور في `assets/passage/` محوّلة إلى WebP، مع اقتصاص متجاوب وإضاءة متغيّرة أثناء العرض. جميع الصور الست والنسخ المعدّة منها متاحة بموجب [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+| الملف | المصوّر | الصورة على ويكيميديا كومنز |
+|---|---|---|
+| hall.webp | Sphotography13 | [Hanging Lamps and Arches Inside Ahmad Ibn Tulun Mosque](https://commons.wikimedia.org/wiki/File:Hanging_Lamps_and_Arches_Inside_Ahmad_Ibn_Tulun_Mosque.jpg) |
+| court.webp | Sphotography13 | [Central Dome and Arcades of Ahmad Ibn Tulun Mosque](https://commons.wikimedia.org/wiki/File:Central_Dome_and_Arcades_of_Ahmad_Ibn_Tulun_Mosque.jpg) |
+| lattice.webp | R Prazeres | [Ibn Tulun Mosque window DSCF3571](https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_window_DSCF3571.jpg) |
+| frieze.webp | R Prazeres | [Ibn Tulun Mosque arch stucco DSCF3626](https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_arch_stucco_DSCF3626.jpg) |
+| stucco.webp | R Prazeres | [Ibn Tulun Mosque arch stucco DSCF3666](https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_arch_stucco_DSCF3666.jpg) |
+| arc.webp | Michal Huniewicz | [Arches of the Ibn Tulun Mosque in Cairo](https://commons.wikimedia.org/wiki/File:Arches_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg) |
+
+رسم الزهرة في الممر دراسة هندسية توضيحية للتماثل الثماني. صورتا الزخرفة والقطعة الذهبية من مراجع أثر المذكورة أعلاه.

@@ -870,6 +870,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .af-empty .af-editorial{display:none}
 </style>
 <script type="module" src="assets/athar-edition.js?v=helix1"></script>
+<link rel="stylesheet" href="assets/athar-passage.css?v=1">
+<script defer src="assets/athar-passage.js?v=1"></script>
 </head>
 <body>
 
@@ -995,6 +997,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <a href="#home">الرئيسية</a>
       <a href="#heritage">الهوية</a>
       <a href="products.html">المجموعة</a>
+      <a href="#hallway">ممرّ أثر</a>
       <a href="#craft">رحلة القطعة</a>
       <a href="#contact">تواصل</a>
     </nav>
@@ -1122,6 +1125,93 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <div class="architecture-stamp reveal delay-2" aria-hidden="true"><img src="assets/logo-transparent.png" alt=""><span>دوائر · تفاصيل · حكايات</span></div>
     </div>
   </div>
+</section>
+
+<section id="hallway" class="athar-passage" aria-labelledby="passage-title" data-native-scroll>
+  <div class="ap-stage">
+    <div class="ap-intro">
+      <span class="ap-eyeline">ممرّ أثر</span>
+      <h2 id="passage-title">كيف نُكمل نقشًا<br>محا الزمنُ بعضَه؟</h2>
+      <p>بين عقود المساجد ونوافذها، تبحث مصمّمة «أثر» عن زخرفة نادرة. أحيانًا تكفي بتلة واحدة لتدلّها على شكل الزهرة كلّها.</p>
+      <div class="ap-links">
+        <a href="#passage-study">تتبّع الرسم <span aria-hidden="true">↓</span></a>
+        <a href="#passage-end">انتقل إلى نهاية الممرّ</a>
+      </div>
+    </div>
+    <ol class="ap-gallery" aria-label="من تأمّل الزخارف إلى إعادة رسمها">
+      <li>
+        <img loading="lazy" decoding="async" src="assets/passage/hall.webp" alt="مصابيح تتدلّى على امتداد الرواق بين العقود المضاءة">
+        <span>رواق الجامع <small>القاهرة</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/passage/court.webp" alt="قبة الفوّارة في صحن جامع أحمد بن طولون">
+        <span>صحن الجامع <small>الضوء والظلّ</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/passage/lattice.webp" alt="نجوم متداخلة في نافذة جصّية مفرّغة">
+        <span>نافذة من الجصّ <small>نجوم متداخلة</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/passage/frieze.webp" alt="أوراق نباتية منحوتة على باطن عِقد">
+        <span>ورقة تتكرّر <small>زخارف نباتية</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/passage/stucco.webp" alt="وحدات هندسية متكرّرة على أحد العقود">
+        <span>إيقاع الخطوط <small>زخارف هندسية</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/ornament-historic-motif.webp" alt="زخرفة بنفسجية من مراجع أثر فقدت أجزاءً من لونها ونقشها">
+        <span>ما بقي من الزهرة <small>من مراجع أثر</small></span>
+      </li>
+      <li class="ap-study">
+        <svg class="ap-paper" viewBox="-132 -165 264 330" role="img" aria-label="رسم توضيحي لزهرة ثمانية تكتمل بتلاتها الناقصة بتكرار الجزء السليم">
+          <defs>
+            <g id="ap-petal" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <path pathLength="1" d="M-34-82 Q-30-111 0-116 Q30-111 34-82 M-33-80 Q-30-104 0-109 Q30-104 33-80 M0-8 Q-22-36-22-68 Q-22-85 0-101 Q22-85 22-68 Q22-36 0-8Z"/>
+              <path pathLength="1" d="M0-38 Q-6-52-16-52 Q-11-60-17-67 Q-7-67-9-77 Q-2-73 0-84 Q2-73 9-77 Q7-67 17-67 Q11-60 16-52 Q6-52 0-38Z M0-50 Q-18-63 0-70 Q18-63 0-50Z M-13-26 L0-42 L13-26 M-31-77 Q-27-43-6-29 M31-77 Q27-43 6-29"/>
+              <circle cx="0" cy="-61" r="3.8" pathLength="1"/>
+            </g>
+          </defs>
+          <g stroke="currentColor" opacity=".38" fill="none" stroke-width=".55">
+            <circle r="116"/><circle r="88"/><circle r="61"/><circle r="39"/>
+            <path d="M0-144V144M-128 0H128M-91-91 91 91M-91 91 91-91"/>
+            <rect x="-62" y="-62" width="124" height="124" transform="rotate(22.5)"/>
+            <rect x="-62" y="-62" width="124" height="124" transform="rotate(-22.5)"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1.3">
+            <use href="#ap-petal"/><use href="#ap-petal" transform="rotate(45)"/>
+            <use href="#ap-petal" transform="rotate(90)"/><use href="#ap-petal" transform="rotate(135)"/>
+            <use href="#ap-petal" transform="rotate(180)"/>
+          </g>
+          <g class="ap-trace" stroke="#9c4a24" stroke-width="1.5" stroke-dasharray="1">
+            <use href="#ap-petal" transform="rotate(225)"/><use href="#ap-petal" transform="rotate(270)"/>
+            <use href="#ap-petal" transform="rotate(315)"/>
+          </g>
+        </svg>
+        <span>نرسم ما غاب <small>دراسة لزهرة ثمانية</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/ornament-golden-work.webp" alt="البتلات الثماني في قطعة ذهبية من أثر">
+        <span>تكتمل البتلات <small>قطعة من أثر</small></span>
+      </li>
+      <li>
+        <img loading="lazy" decoding="async" src="assets/mirror-gold.webp" alt="أوراق صغيرة تتكرّر حول مرآة الضوء الذهبي">
+        <span>نقشٌ حول مرآة <small>من مجموعة أثر</small></span>
+      </li>
+    </ol>
+    <div class="ap-view">
+      <img class="ap-arches" src="assets/passage/arc.webp" alt="الضوء يكشف تفاصيل الزخارف الجصّية على عقود جامع أحمد بن طولون في القاهرة" loading="lazy" decoding="async">
+      <div class="ap-ending">
+        <span class="ap-eyeline">من أماكن الإلهام · القاهرة</span>
+        <h3>جامع أحمد بن طولون</h3>
+        <p>في باطن عِقدٍ تنبت أوراق، وفي آخر تتشابك نجوم. من تفاصيل كهذه تبدأ الحكاية، وعلى الورق تستعيد الزخرفة ما فقدته قبل أن تسكن قطعةً جديدة.</p>
+        <a href="#ornament-journey">شاهد تحوّل الزخرفة <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="ap-meter" aria-hidden="true"><span>أروقة القاهرة</span><i></i><b>٠١</b></div>
+  </div>
+  <span class="ap-anchor" id="passage-study" aria-hidden="true"></span>
+  <span class="ap-anchor" id="passage-end" aria-hidden="true"></span>
 </section>
 
 <section id="ornament-journey" class="motif-story motif-story-v7" aria-label="من الزخرفة الأصلية إلى القطعة">
@@ -1372,6 +1462,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <div>
         <h4>المحتوى</h4>
         <div class="footer-links">
+          <a href="#hallway">ممرّ أثر</a>
           <a href="#craft">رحلة القطعة</a>
           <a href="#contact">تواصل</a>
           <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">إنستجرام</a>
@@ -1389,6 +1480,20 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     </div>
   </div>
 <p class="photo-credits" style="margin:14px 0 0;color:#5a696e;font-size:10px;line-height:2">صور المعابد والزخارف للإلهام البصري وليست توثيقًا لمصدر صناعة المنتجات. الصور: <a href="https://unsplash.com/photos/ancient-egyptian-temple-columns-with-intricate-hieroglyphic-carvings-N_2I-Gae5oM" target="_blank" rel="noopener">Philipp Renner</a>، <a href="https://unsplash.com/photos/a-large-building-that-has-a-lot-of-carvings-on-it-8IQgp-l6r8E" target="_blank" rel="noopener">Martijn Vonk</a>، <a href="https://unsplash.com/photos/the-columns-of-the-temple-are-decorated-with-egyptian-writing-e6PQHDHmQSw" target="_blank" rel="noopener">Jordi Orts Segalés</a>، <a href="https://unsplash.com/photos/intricate-geometric-patterns-in-islamic-architectural-design-hRg3qblheoU" target="_blank" rel="noopener">NYPL / Unsplash</a>.</p>
+<details class="ap-credits">
+  <summary>مصادر صور ممرّ أثر</summary>
+  <p>صور جامع أحمد بن طولون من ويكيميديا كومنز. صوّر
+    <a href="https://commons.wikimedia.org/wiki/File:Hanging_Lamps_and_Arches_Inside_Ahmad_Ibn_Tulun_Mosque.jpg">Sphotography13 الرواق</a>
+    و<a href="https://commons.wikimedia.org/wiki/File:Central_Dome_and_Arcades_of_Ahmad_Ibn_Tulun_Mosque.jpg">الصحن</a>،
+    وصوّر R Prazeres
+    <a href="https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_window_DSCF3571.jpg">النافذة</a>
+    و<a href="https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_arch_stucco_DSCF3626.jpg">النقش النباتي</a>
+    و<a href="https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_arch_stucco_DSCF3666.jpg">النقش الهندسي</a>.
+    صورة <a href="https://commons.wikimedia.org/wiki/File:Arches_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg">العقود الختامية بعدسة Michal Huniewicz</a>.
+    حُوّلت الصور إلى WebP وتُعرض باقتصاص متجاوب بموجب ترخيص <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  <p>صور الجامع مثال للإلهام من العمارة الإسلامية. الزهرة من مراجع أثر، والرسم يوضّح طريقة استكمال النقش.</p>
+</details>
+
 </footer>
 
 <div id="overlay" class="overlay" aria-hidden="true"></div>
@@ -1423,6 +1528,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
   <a href="#home">الرئيسية</a>
   <a href="#ornament-journey">الهوية</a>
   <a href="products.html">المجموعة</a>
+  <a href="#hallway">ممرّ أثر</a>
   <a href="#craft">رحلة القطعة</a>
   <a href="#contact">تواصل</a>
 </div>

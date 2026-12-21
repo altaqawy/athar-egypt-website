@@ -32,7 +32,7 @@
   function draw(p){
     const phone=portrait.matches;
     const start=1-ease(.008,.065,p);
-    const finish=ease(.908,.968,p);
+    const finish=ease(.935,.975,p);
     const across=phone ? .5 : mix(.373,.5,ease(.05,.20,p));
     const x=w*across;
     const y=mix(eye,h*.455,ease(.02,.20,p));
@@ -41,23 +41,16 @@
     setText(intro,start);
     setText(ending,finish);
 
-    // Approach the small opening between the walls, then reveal the full
-    // photograph. Keep the original photo undistorted at every aspect ratio.
+    // Let the last print clear before moving the distant photograph forward.
     const opening=endW/(1+Math.max(0,.86-p)*7);
     const lane=phone ? unit*.64+opening*.24 : unit*1.12;
-    const expand=ease(.827,.963,p);
-    const halfW=mix(opening*.5,w*.5,expand);
-    const halfH=mix(opening*.625,h*.5,expand);
-    const midY=mix(y,h*.5,expand);
-    const box=[midY-halfH,w-x-halfW,h-midY-halfH,x-halfW].map(v=>Math.max(0,v).toFixed(2)+'px');
-    view.style.clipPath='inset('+box.join(' ')+')';
-    view.style.setProperty('--ap-vignette',ease(.78,.95,p));
-    view.style.opacity=.74+.26*ease(.48,.88,p);
-    // Keep the sunlit arch (70% across the photo) in the opening until
-    // the frame expands. The text stays fixed in the full-width view.
-    const zoom=1.32;
-    const shift=(across-.5-.20*zoom)*(1-expand);
-    arches.style.transform='translateX('+(shift*100)+'%) scale('+mix(zoom,1,expand)+')';
+    const expand=ease(.825,.957,p);
+    const small=(phone ? .32 : .17)*mix(.32,1,ease(.2,.805,p));
+    const scale=mix(small,1,expand);
+    const dx=(x-w/2)*(1-expand), dy=(y-h/2)*(1-expand);
+    arches.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')';
+    view.style.setProperty('--ap-vignette',ease(.93,.96,p));
+    view.style.opacity=.72+.28*ease(.48,.795,p);
 
     prints.forEach(({el,caption,side,ratio},index)=>{
       const z=1+(index-camera)*.665;
@@ -76,7 +69,7 @@
       el.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+scale+')';
       const photo=el.firstElementChild;
       photo.style.transform='perspective('+(unit*2.65)+'px) rotateY('+(-side*11)+'deg)';
-      photo.style.filter='brightness('+(.28+.72*focus)+') blur('+((1-focus)*3.6)+'px)';
+      photo.style.filter='brightness('+(.57+.43*focus)+') blur('+((1-focus)*3.6)+'px)';
       caption.style.opacity=ease(.6,.89,z)*(1-ease(1.1,1.57,z));
     });
 

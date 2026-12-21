@@ -8,6 +8,27 @@
   const view = $('.ap-view'), meter = $('.ap-meter'), counter = $('.ap-meter b');
   const chapter = $('.ap-meter span'), trace = $('.ap-trace'), arches = $('.ap-arches');
   const room = $('.ap-room');
+  // Compare the two finishes without moving the camera or reloading the page.
+  const tones = $('.ap-tones');
+  if(tones){
+    const syncTone = () => {
+      const tone = new URLSearchParams(location.search).get('hallway') === 'black' ? 'black' : 'athar';
+      root.dataset.tone = tone;
+      tones.querySelector('input[value="'+tone+'"]').checked = true;
+    };
+    syncTone();
+    tones.hidden = false;
+    tones.addEventListener('change', event => {
+      const tone = event.target.value;
+      root.dataset.tone = tone;
+      const url = new URL(location.href);
+      url.searchParams.set('hallway', tone);
+      if(!['#passage-study','#passage-end'].includes(url.hash)) url.hash = 'hallway';
+      history.replaceState(history.state, '', url);
+    });
+    window.addEventListener('popstate', syncTone);
+    window.addEventListener('pageshow', syncTone);
+  }
   const prints = [...root.querySelectorAll('.ap-gallery li')].map((el, index) => ({
     el, caption:el.querySelector('span'), side:index%2 ? 1 : -1,
     ratio:index===5 || index===7 ? 1 : 1.25

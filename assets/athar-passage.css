@@ -4,6 +4,9 @@
   --ap-dim:#FAF0E2;
   --ap-gold:#F0DFCD;
   --ap-bg:#5A696E;
+  --ap-shadow:#38484d;
+  --ap-fade:#5a696eed;
+  --ap-fade-mobile:#5a696efa;
   --ap-space:clamp(24px,5.6vw,120px);
   --ap-vh:var(--athar-story-height);
   --ap-length:calc(var(--athar-story-view)*6.3);
@@ -46,7 +49,7 @@
 .ap-paper{background:linear-gradient(122deg,#f4e5c5,#dec7a0);color:#3b4752}
 .ap-view{position:relative;min-height:var(--ap-vh);isolation:isolate;overflow:hidden}
 .ap-arches{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 48%;z-index:-2}
-.ap-view:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#5A696E,transparent 64%),linear-gradient(70deg,#5A696Eed,transparent 64%)}
+.ap-view:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--ap-bg),transparent 64%),linear-gradient(70deg,var(--ap-fade),transparent 64%)}
 .ap-ending{position:absolute;bottom:9%;left:var(--ap-space);width:min(47%,840px);text-shadow:0 2px 12px var(--ap-bg)}
 .ap-ending p{color:var(--ap-paper)}
 .ap-meter,.ap-anchor{display:none}
@@ -65,7 +68,7 @@
   .athar-passage p{margin-top:.68em;font-size:clamp(16px,4.25vw,20px);line-height:1.7}
   .ap-eyeline{margin-bottom:.55em;font-size:14px}
   .athar-passage a{margin-top:.7em;font-size:15px}
-  .ap-view:before{background:linear-gradient(0deg,#5A696E 0%,#5A696Efa 30%,transparent 79%)}
+  .ap-view:before{background:linear-gradient(0deg,var(--ap-bg) 0%,var(--ap-fade-mobile) 30%,transparent 79%)}
 }
 @media(max-width:380px){.ap-links{gap:14px}.athar-passage a{font-size:14px}}
 
@@ -148,6 +151,70 @@
   opacity:var(--ap-shade,1)
 }
 
+/* Client preview. Only the corridor surfaces and the closing scrim change. */
+.athar-passage[data-tone="black"]{
+  --ap-bg:#080706;
+  --ap-shadow:#000;
+  --ap-fade:#080706ed;
+  --ap-fade-mobile:#080706fa
+}
+.athar-passage[data-tone="black"] .ap-far{
+  background:
+    linear-gradient(90deg,#070604,transparent 23% 77%,#070604),
+    radial-gradient(ellipse at 50% 30%,#261e16,#0e0c09);
+  box-shadow:inset 0 0 110px #0009
+}
+.athar-passage[data-tone="black"] .ap-wall{
+  background:
+    linear-gradient(180deg,#08070699,transparent 25% 76%,#06050496),
+    radial-gradient(ellipse 18% 57% at 0% 74%,#f0dfcda3,transparent 90%),
+    linear-gradient(90deg,#443a31,#100e0c 17%,#0b0a09 54%,#080706)
+}
+.athar-passage[data-tone="black"] .ap-wall::before{opacity:.105}
+.athar-passage[data-tone="black"] .ap-far::before{opacity:.27}
+.athar-passage[data-tone="black"] .ap-ceiling{
+  background:radial-gradient(ellipse 68% 21% at top,#f0dfcd38,transparent),#0d0c0b
+}
+.athar-passage[data-tone="black"] .ap-floor{
+  background:
+    linear-gradient(90deg,#070604bb,transparent 21% 79%,#070604bb),
+    radial-gradient(ellipse 46% 16% at top,#fff9edf5,transparent),
+    linear-gradient(180deg,#877c70,#221d18 15%,#0b0a09 37%,#070605)
+}
+.athar-passage[data-tone="black"] .ap-floor::before{mask-image:linear-gradient(#fff,transparent 36%)}
+.athar-passage[data-tone="black"] .ap-jamb{background:#15110d;box-shadow:0 0 40px #fff9ed26,0 0 4px #000}
+.athar-passage[data-tone="black"] .ap-jamb::before{
+  background:linear-gradient(90deg,#100e0cc9,transparent 5% 95%,#100e0cc9),
+    linear-gradient(#100e0c80,transparent 3% 94%,#fff9ed9c 95%,#100e0c91)
+}
+.ap-moving[data-tone="black"] .ap-stage::after{
+  background:radial-gradient(ellipse at center,transparent 17%,#0005 75%,#0009)
+}
+.ap-tones:not([hidden]){
+  position:sticky;top:calc(var(--athar-pin-top) + 12px);z-index:5;
+  display:flex;width:max-content;min-width:0;margin:0 14px 0 auto;
+  padding:3px;gap:2px;border:1px solid #fff9ed88;border-radius:30px;
+  background:#fff9edf5;color:#354349;box-shadow:0 2px 14px #0807061f
+}
+.ap-moving .ap-tones{position:absolute;top:clamp(10px,2svh,24px);right:clamp(12px,3vw,44px);margin:0}
+.ap-tones label{position:relative;-webkit-tap-highlight-color:transparent;--chip:#5a696e}
+.ap-tones label:last-child{--chip:#080706}
+.ap-tones input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ap-tones span{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:15px;line-height:1.5;min-height:38px;min-width:76px;border-radius:24px
+}
+.ap-tones span::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--chip)}
+.ap-tones :checked+span{background:var(--chip);color:var(--ap-paper)}
+.ap-tones :checked+span::before{
+  width:9px;height:5px;border:solid currentColor;border-width:0 0 1.5px 1.5px;
+  border-radius:0;background:transparent;transform:translateY(-1px) rotate(-45deg)
+}
+.ap-tones :focus-visible+span{outline:2px solid #bd8538;outline-offset:1px}
+@media(max-width:480px){
+  .ap-tones span{font-size:14px;min-width:66px;gap:5px}
+}
+
 /* Only pin when the motion controller is ready. The browser keeps native scrolling. */
 .athar-passage.ap-moving{height:calc(var(--ap-length) + var(--ap-vh))}
 .ap-moving .ap-stage{
@@ -157,7 +224,7 @@
 }
 .ap-moving .ap-intro{
   position:absolute;bottom:12%;right:var(--ap-space);width:min(33%,660px);
-  z-index:4;padding:0;text-shadow:0 2px 12px #38484d80
+  z-index:4;padding:0;text-shadow:0 2px 12px color-mix(in srgb,var(--ap-shadow) 50%,transparent)
 }
 .ap-moving .ap-gallery{
   position:absolute;inset:0;display:block;margin:0;
@@ -169,7 +236,7 @@
 }
 .ap-moving .ap-gallery li>span{
   position:absolute;top:100%;right:0;white-space:nowrap;
-  font-size:clamp(15px,1.16vw,21px);text-shadow:0 1px 5px #38484d,0 0 10px #38484d
+  font-size:clamp(15px,1.16vw,21px);text-shadow:0 1px 5px var(--ap-shadow),0 0 10px var(--ap-shadow)
 }
 .ap-moving .ap-gallery :is(img,.ap-paper){
   -webkit-box-reflect:below 4.4rem linear-gradient(transparent 60%,rgb(90 105 110 / .12))
@@ -179,7 +246,7 @@
 .ap-moving .ap-meter{
   display:flex;align-items:center;gap:14px;
   position:absolute;bottom:5%;right:var(--ap-space);left:var(--ap-space);z-index:3;
-  pointer-events:none;text-shadow:0 1px 4px #38484d;color:var(--ap-dim);font-size:clamp(14px,1.2vw,20px);line-height:1.4
+  pointer-events:none;text-shadow:0 1px 4px var(--ap-shadow);color:var(--ap-dim);font-size:clamp(14px,1.2vw,20px);line-height:1.4
 }
 .ap-meter i{height:1px;position:relative;flex:1;background:#fff5dc38}
 .ap-meter i:before{content:"";position:absolute;inset:0;background:var(--ap-gold);transform-origin:right;transform:scaleX(var(--ap-progress,0))}

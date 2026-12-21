@@ -7,6 +7,7 @@
   const stage = $('.ap-stage'), intro = $('.ap-intro'), ending = $('.ap-ending');
   const view = $('.ap-view'), meter = $('.ap-meter'), counter = $('.ap-meter b');
   const chapter = $('.ap-meter span'), trace = $('.ap-trace'), arches = $('.ap-arches');
+  const room = $('.ap-room');
   const prints = [...root.querySelectorAll('.ap-gallery li')].map((el, index) => ({
     el, caption:el.querySelector('span'), side:index%2 ? 1 : -1,
     ratio:index===5 || index===7 ? 1 : 1.25
@@ -20,7 +21,7 @@
     return t*t*(3-2*t);
   };
   const num = n => String(n).padStart(2,'0').replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-  let w,h,pin,travel,unit,eye,depth,active=false,frame=0,previous=0,progress=null;
+  let w,h,pin,travel,unit,firstSize,eye,depth,active=false,frame=0,previous=0,progress=null;
 
   function setText(node,alpha){
     node.style.opacity=alpha;
@@ -29,53 +30,82 @@
     node.inert=alpha<.55;
   }
 
+  // Project the walls and the opening from the same camera. The floor
+  // intersects the end wall 250 units below the camera, just under the sill.
+  function drawRoom(p,x,y){
+    const span=Math.min(w,h);
+    const approach=ease(.752,.94,p);
+    const distant=span*.16/(1-.6*p);
+    const full=Math.max(w,h*.8)*1.01;
+    const door=distant*Math.pow(full/distant,approach);
+    const focal=span*.86;
+    const cameraZ=focal*(1-400/door);
+    const horizon=mix(y,h*.5+door*.075,ease(.84,.94,p));
+    room.hidden=approach===1;
+    if(!room.hidden){
+      room.style.setProperty('--ap-camera',
+        'translate('+x+'px,'+horizon+'px) perspective('+focal+'px) translateZ('+cameraZ+'px)');
+    }
+    // The jamb's clear opening runs from -280 to +220 in wall coordinates.
+    const top=Math.max(0,horizon-.70*door);
+    const bottom=Math.max(0,h-horizon-.55*door);
+    const left=Math.max(0,x-.5*door);
+    const right=Math.max(0,w-x-.5*door);
+    view.style.clipPath=approach===1 ? 'none' :
+      'inset('+[top,right,bottom,left].map(n=>n.toFixed(2)+'px').join(' ')+')';
+
+    // Track the centre of the *visible* opening, even when it passes the
+    // screen edges. Pan from the right-hand arch to the full photograph.
+    const cover=Math.max(1-(left+right)/w,1-(top+bottom)/h);
+    const scale=.20+.80*cover;
+    const pan=Math.min(w*.21*scale,(w*scale-w+left+right)*.49);
+    const dx=(left-right)/2-pan*ease(.8,1.5,w/h);
+    const dy=(top-bottom)/2;
+    arches.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')';
+    view.style.setProperty('--ap-vignette',ease(.954,.989,p));
+    stage.style.setProperty('--ap-shade',1-ease(.80,.94,p));
+    view.style.opacity=.29+.71*ease(.57,.795,p);
+  }
+
   function draw(p){
     const phone=portrait.matches;
-    const start=1-ease(.008,.065,p);
-    const finish=ease(.935,.975,p);
-    const across=phone ? .5 : mix(.373,.5,ease(.05,.20,p));
-    const x=w*across;
-    const y=mix(eye,h*.455,ease(.02,.20,p));
+    const enter=ease(.014,.117,p);
     const camera=p*depth;
-    const endW=Math.min(w*.62,h*.60);
-    setText(intro,start);
-    setText(ending,finish);
-
-    // Let the last print clear before moving the distant photograph forward.
-    const opening=endW/(1+Math.max(0,.86-p)*7);
-    const lane=phone ? unit*.64+opening*.24 : unit*1.12;
-    const expand=ease(.825,.957,p);
-    const small=(phone ? .32 : .17)*mix(.32,1,ease(.2,.805,p));
-    const scale=mix(small,1,expand);
-    const dx=(x-w/2)*(1-expand), dy=(y-h/2)*(1-expand);
-    arches.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+scale+')';
-    view.style.setProperty('--ap-vignette',ease(.93,.96,p));
-    view.style.opacity=.72+.28*ease(.48,.795,p);
+    const x=w*(phone ? .5 : mix(.354,.5,enter));
+    const y=mix(eye,h*(phone ? .407 : .45),enter);
+    setText(intro,1-ease(.004,.064,p));
+    setText(ending,ease(.957,.993,p));
+    drawRoom(p,x,y);
 
     prints.forEach(({el,caption,side,ratio},index)=>{
-      const z=1+(index-camera)*.665;
-      const scale=1/Math.max(.12,z);
-      const width=unit*scale, height=width*ratio;
-      const cx=x+side*lane*scale;
-      const cy=y+((index%4===1 || index%4===2) ? -.16 : .055)*width;
+      const z=1+(index-camera)*.72;
+      const scale=1/Math.max(.2,z);
+      const size=phone ? mix(firstSize,unit,enter) : unit;
+      const width=size*scale, height=width*ratio;
+      // On narrow screens one print passes in front of the next. It moves
+      // to the side of the lens only when reaching the foreground.
+      const lane=phone ? mix(.50,.16,enter)+.15*ease(1,1.8,z) : mix(.68,.77,enter);
+      const sweep=ease(1.29,2.54,scale);
+      const cx=x+side*(width*lane+w*.72*sweep);
+      const cy=y+((index%4===1 || index%4===2) ? -.16 : .11*enter)*width;
       const left=cx-width/2, top=cy-height/2;
-      const visible=z>.13 && z<5.1 && left<w+8 && left+width>-8 && p<.87;
+      const visible=z>.31 && z<4.5 && left<w+8 && left+width>-8 && p<.795;
       el.style.visibility=visible?'visible':'hidden';
       if(!visible)return;
-      const focus=1-ease(1.04,2.6,z);
-      const opacity=ease(.16,.58,z)*(1-ease(3.7,5.1,z))*(1-ease(.76,.85,p));
+      const focus=1-ease(1.03,2.6,z);
+      const opacity=ease(.31,.54,z)*(1-ease(3.2,4.5,z))*(1-ease(.736,.795,p));
       el.style.opacity=opacity;
       el.style.zIndex=prints.length-index;
-      el.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+scale+')';
+      el.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+(width/unit)+')';
       const photo=el.firstElementChild;
       photo.style.transform='perspective('+(unit*2.65)+'px) rotateY('+(-side*11)+'deg)';
-      photo.style.filter='brightness('+(.57+.43*focus)+') blur('+((1-focus)*3.6)+'px)';
-      caption.style.opacity=ease(.6,.89,z)*(1-ease(1.1,1.57,z));
+      photo.style.filter='brightness('+(.48+.52*focus-.30*ease(1.08,1.85,scale))+') blur('+((1-focus)*1.65)+'px)';
+      caption.style.opacity=ease(.67,.91,z)*(1-ease(1.1,1.48,z));
     });
 
-    trace.style.strokeDashoffset=1-ease(.455,.547,p);
-    meter.style.opacity=ease(.088,.17,p)*(1-ease(.78,.87,p));
-    meter.style.setProperty('--ap-progress',clamp(p/.84));
+    trace.style.strokeDashoffset=1-ease(.438,.52,p);
+    meter.style.opacity=ease(.088,.17,p)*(1-ease(.702,.769,p));
+    meter.style.setProperty('--ap-progress',clamp(p/.73));
     const i=Math.min(prints.length-1,Math.round(camera));
     const label=i<2?'أروقة القاهرة':i<5?'بين العقود والنوافذ':i===5?'نبحث عمّا بقي من النقش':i===6?'نكرّر البتلة لنُكمل الزهرة':'من مجموعة أثر';
     if(chapter.textContent!==label)chapter.textContent=label;
@@ -104,9 +134,10 @@
     pin=parseFloat(getComputedStyle(stage).top)||0;
     travel=Math.max(1,root.offsetHeight-h);
     const phone=portrait.matches;
-    eye=phone ? Math.min(h*.30,Math.max(1,intro.offsetTop)*.47) : h*.44;
-    unit=phone ? Math.min(w*.393,eye*1.25) : Math.min(w*.218,h*.41);
-    depth=(prints.length-.05)/.804;
+    eye=phone ? Math.max(46,Math.min(h*.30,(intro.offsetTop-58)*.495)) : h*.44;
+    unit=phone ? Math.min(w*.60,h*.418) : Math.min(w*.228,h*.43);
+    firstSize=Math.min(w*.446,eye*1.31);
+    depth=(prints.length-.1)/.77;
     stage.style.setProperty('--ap-width',unit+'px');
     progress=null;
     wake();
@@ -115,7 +146,8 @@
     root.classList.toggle('ap-moving',!reduce.matches);
     if(reduce.matches){
       cancelAnimationFrame(frame);frame=0;
-      [intro,ending,view,arches,trace,...prints.flatMap(p=>[p.el,p.el.firstElementChild,p.caption])]
+      stage.style.removeProperty('--ap-shade');
+      [intro,ending,view,arches,trace,meter,...prints.flatMap(p=>[p.el,p.el.firstElementChild,p.caption])]
         .forEach(node=>node.removeAttribute('style'));
       intro.inert=ending.inert=false;
       return;

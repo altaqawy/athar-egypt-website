@@ -3,10 +3,10 @@
   --ap-paper:#FFF9ED;
   --ap-dim:#FAF0E2;
   --ap-gold:#F0DFCD;
-  --ap-bg: #5A696E;
+  --ap-bg:#5A696E;
   --ap-space:clamp(24px,5.6vw,120px);
   --ap-vh:var(--athar-story-height);
-  --ap-length:calc(var(--athar-story-view)*5.5);
+  --ap-length:calc(var(--athar-story-view)*6.3);
   --ap-margin:var(--athar-pin-top);
   order:5;position:relative;isolation:isolate;flex:none;
   width:100%;min-width:0;direction:rtl;
@@ -57,7 +57,7 @@
   .header .nav{gap:14px;font-size:14px}
 }
 @media(max-width:860px){
-  .athar-passage{--ap-margin:calc(var(--athar-pin-top) - 80px);--ap-length:calc(var(--athar-story-view)*4.35)}
+  .athar-passage{--ap-margin:calc(var(--athar-pin-top) - 80px);--ap-length:calc(var(--athar-story-view)*5.6)}
   .ap-ending{width:auto;inset:auto var(--ap-space) 8%}
   .ap-gallery{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}
   .athar-passage h2{font-size:clamp(32px,min(10.5vw,6.1svh),56px)}
@@ -69,6 +69,85 @@
 }
 @media(max-width:380px){.ap-links{gap:14px}.athar-passage a{font-size:14px}}
 
+/* The camera projects five planes from one vanishing point. In local space
+   the opening is 400 x 500, with a short stone threshold below its sill. */
+.ap-room{display:none}
+.ap-moving .ap-room:not([hidden]){
+  display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  direction:ltr;z-index:0;background:var(--ap-bg)
+}
+.ap-room>div{position:absolute;top:0;left:0;transform-origin:0 0}
+.ap-far{
+  width:680px;height:880px;
+  transform:var(--ap-camera) translate(-340px,-630px);
+  background:
+    linear-gradient(90deg,#5a696e99,transparent 14% 86%,#5a696e99),
+    radial-gradient(ellipse 62% 75% at 50% 70%,#f0dfcd14,transparent 80%),
+    linear-gradient(#526166,#39494e);
+  box-shadow:inset 0 0 110px #324045b3
+}
+.ap-far::before{
+  content:"";position:absolute;inset:0;
+  background:url('./04-pattern-tile-33pct.svg') center 51px / 240px no-repeat;
+  opacity:.42
+}
+.ap-jamb{
+  position:absolute;left:120px;top:340px;width:440px;height:540px;
+  box-sizing:border-box;border:20px solid #e1d5c5;border-top:10px solid #c8c1b5;
+  border-bottom:30px solid #b8b5ac;
+  background:linear-gradient(#3e4e53,#536268);
+  box-shadow:0 0 40px #fff9ed36,0 0 4px #364549
+}
+.ap-jamb::before{
+  content:"";position:absolute;inset:-10px -20px -30px;
+  background:
+    linear-gradient(90deg,#49575cca,transparent 5% 95%,#49575cca),
+    linear-gradient(0deg,#48575c66,transparent 10%),
+    linear-gradient(#5a696e8c,transparent 2.5% 94%,#fff9ed9c 95%,transparent)
+}
+.ap-wall{
+  width:2400px;height:880px;
+  background:
+    linear-gradient(180deg,#324146ac,transparent 25% 76%,#34444890),
+    radial-gradient(ellipse 20% 55% at 0% 74%,#faf0e2af,transparent 89%),
+    linear-gradient(90deg,#748083,#425156 21%,#5a696e 55%,#435258)
+}
+.ap-wall::before{
+  content:"";position:absolute;inset:0;
+  background:url('./04-pattern-tile-33pct.svg') 0 center / 310px;
+  opacity:.20;
+  mask-image:linear-gradient(180deg,transparent 3%,#fff 35% 55%,transparent 92%)
+}
+.ap-west{transform:var(--ap-camera) translate(-340px,-630px) rotateY(-90deg)}
+.ap-east{transform:var(--ap-camera) translate(340px,-630px) rotateY(-90deg)}
+.ap-ceiling,.ap-floor{width:680px;height:2400px}
+.ap-ceiling{
+  transform:var(--ap-camera) translate(-340px,-630px) rotateX(90deg);
+  background:
+    radial-gradient(ellipse 65% 21% at top,#f0dfcd52,transparent),
+    linear-gradient(90deg,#48575c,#5a696e 30% 70%,#48575c)
+}
+.ap-floor{
+  transform:var(--ap-camera) translate(-340px,250px) rotateX(90deg);
+  background:
+    linear-gradient(90deg,#344449cc,transparent 20% 80%,#344449cc),
+    radial-gradient(ellipse 47% 20% at top,#fff9edf2,transparent),
+    linear-gradient(180deg,#a4a69f 0%,#5a696e 16%,#46565c 40%,#35454a);
+}
+.ap-floor::before{
+  content:"";position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 222px,#42515761 224px,#fff9ed26 225px,transparent 226px),
+    repeating-linear-gradient(180deg,transparent 0 166px,#42515761 168px,#fff9ed26 169px,transparent 170px);
+  background-position:1px 0,0 0;
+  mask-image:linear-gradient(#fff,transparent 74%)
+}
+.ap-moving .ap-stage::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 17%,#35454b57 75%,#3443499c);
+  opacity:var(--ap-shade,1)
+}
+
 /* Only pin when the motion controller is ready. The browser keeps native scrolling. */
 .athar-passage.ap-moving{height:calc(var(--ap-length) + var(--ap-vh))}
 .ap-moving .ap-stage{
@@ -78,7 +157,7 @@
 }
 .ap-moving .ap-intro{
   position:absolute;bottom:12%;right:var(--ap-space);width:min(33%,660px);
-  z-index:4;padding:0
+  z-index:4;padding:0;text-shadow:0 2px 12px #38484d80
 }
 .ap-moving .ap-gallery{
   position:absolute;inset:0;display:block;margin:0;
@@ -90,24 +169,24 @@
 }
 .ap-moving .ap-gallery li>span{
   position:absolute;top:100%;right:0;white-space:nowrap;
-  font-size:clamp(15px,1.16vw,21px);text-shadow:0 1px 4px var(--ap-bg)
+  font-size:clamp(15px,1.16vw,21px);text-shadow:0 1px 5px #38484d,0 0 10px #38484d
 }
 .ap-moving .ap-gallery :is(img,.ap-paper){
-  -webkit-box-reflect:below 4.8rem linear-gradient(transparent 60%,rgb(90 105 110 / .11))
+  -webkit-box-reflect:below 4.4rem linear-gradient(transparent 60%,rgb(90 105 110 / .12))
 }
 .ap-moving .ap-view{position:absolute;inset:0;min-height:0;z-index:1}
 .ap-moving .ap-view:before{opacity:var(--ap-vignette,0)}
 .ap-moving .ap-meter{
   display:flex;align-items:center;gap:14px;
   position:absolute;bottom:5%;right:var(--ap-space);left:var(--ap-space);z-index:3;
-  pointer-events:none;color:var(--ap-dim);font-size:clamp(14px,1.2vw,20px);line-height:1.4
+  pointer-events:none;text-shadow:0 1px 4px #38484d;color:var(--ap-dim);font-size:clamp(14px,1.2vw,20px);line-height:1.4
 }
 .ap-meter i{height:1px;position:relative;flex:1;background:#fff5dc38}
 .ap-meter i:before{content:"";position:absolute;inset:0;background:var(--ap-gold);transform-origin:right;transform:scaleX(var(--ap-progress,0))}
 .ap-meter b{font-weight:400;min-width:2em;text-align:left}
 .ap-moving .ap-anchor{display:block;position:absolute;scroll-margin-top:var(--ap-margin);right:0;width:1px;height:1px;pointer-events:none}
-#passage-study{top:calc(var(--ap-length)*.54)}
-#passage-end{top:calc(var(--ap-length)*.975)}
+#passage-study{top:calc(var(--ap-length)*.52)}
+#passage-end{top:calc(var(--ap-length)*.994)}
 @media(max-width:860px) and (orientation:portrait){
   .ap-moving .ap-intro{width:auto;inset:auto var(--ap-space) 7%}
   .ap-moving .ap-intro p{max-width:27em}

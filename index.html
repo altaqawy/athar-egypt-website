@@ -107,22 +107,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .feature-icon{width:48px;height:48px;border-radius:16px;background:#faf0e2;display:grid;place-items:center;margin-bottom:18px;color:#5a696e;font-size:20px}
 .feature-card h3{margin:0 0 10px;font-size:19px;font-family:var(--serif);font-weight:700}
 .feature-card p{margin:0;color:#5a696e;line-height:2.2;font-size:13px}
-.curated-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:24px}
-.curated-large,.curated-small{display:grid;gap:24px}
-.curated-large{grid-template-rows:1.2fr .8fr}
-.curated-small{grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
-.story-card,.image-card,.textural-card{background:var(--card);border:1px solid rgba(90, 105, 110, .18);border-radius:30px;overflow:hidden;box-shadow:var(--shadow);position:relative}
-.image-card img,.textural-card img{height:100%}
-.image-card .overlay-copy,.textural-card .overlay-copy{position:absolute;left:20px;right:20px;bottom:20px;z-index:2;color:#fff9ed}
-.image-card .overlay-copy small,.textural-card .overlay-copy small{display:block;font-size:10px;letter-spacing:.18em;margin-bottom:8px;opacity:.9}
-.image-card .overlay-copy h3,.textural-card .overlay-copy h3{margin:0;font:400 34px/1.24 var(--serif)}
-.image-card:after,.textural-card:after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(90,105,110, .56),transparent 55%)}
-.story-card{padding:34px;display:flex;flex-direction:column;justify-content:center}
-.story-card .eyebrow{margin-bottom:16px}
-.story-card h3{margin:0 0 14px;font:400 42px/1.28 var(--serif)}
-.story-card p{margin:0 0 18px;color:#5a696e;line-height:2.3;font-size:14px}
-.motif-ribbon{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.motif-ribbon div{padding:14px 12px;border-radius:18px;background:#faf0e2;border:1px solid rgba(90, 105, 110, .16);font-size:11px;color:#5A696E;text-align:center}
 .craft-section{background:linear-gradient(180deg,#5A696E,#5A696E);color:#faf0e2;position:relative;overflow:hidden}
 .craft-section:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 25%, rgba(90, 105, 110, .18), transparent 30%),radial-gradient(circle at 92% 72%, rgba(90, 105, 110, .12), transparent 30%)}
 .craft-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px;align-items:start;position:relative;z-index:1}
@@ -157,13 +141,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .product-sub{display:block;color:#5a696e;font-size:11px;line-height:1.9}
 .product-price{font-size:11px;color:#5a696e;white-space:nowrap;padding-top:6px}
 .product-details-link{cursor:pointer}
-.inspiration-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch}
-.quote-card,.inspiration-card{background:var(--card);border:1px solid rgba(90, 105, 110, .18);border-radius:32px;box-shadow:var(--shadow);overflow:hidden}
-.quote-card{padding:36px;display:flex;flex-direction:column;justify-content:center;position:relative}
-.quote-card:before{content:'';position:absolute;inset:14px;border:1px solid rgba(90, 105, 110, .16);border-radius:22px;pointer-events:none}
-.quote-card .mark{width:74px;margin-bottom:18px;opacity:.9}
-.quote-card h3{margin:0 0 16px;font:400 38px/1.4 var(--serif)}
-.quote-card p{margin:0;color:#5a696e;line-height:2.35;font-size:14px}
+.inspiration-card{background:var(--card);border:1px solid rgba(90, 105, 110, .18);border-radius:32px;box-shadow:var(--shadow);overflow:hidden}
 .inspiration-card{display:grid;grid-template-columns:1fr 1fr;min-height:440px}
 .inspiration-card img{height:100%}
 .inspiration-copy{padding:34px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#faf0e2,#faf0e2)}
@@ -171,11 +149,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .inspiration-copy p{margin:0;color:#5a696e;line-height:2.25;font-size:14px}
 .inspiration-copy ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .inspiration-copy li{padding:12px 14px;border-radius:16px;background:#faf0e2;color:#5A696E;font-size:12px}
-.cta-panel{padding:0 0 105px}
-.cta-box{background:linear-gradient(135deg,#5A696E,#5A696E);color:#faf0e2;border-radius:34px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.cta-box:after{content:'';position:absolute;left:-70px;bottom:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(184, 198, 195, .15),transparent 72%)}
-.cta-box h2{margin:8px 0 10px;font:400 clamp(36px,4vw,62px)/1.2 var(--serif)}
-.cta-box p{margin:0;color:#F0DFCD;line-height:2.2;font-size:14px;max-width:560px}
 .footer{padding:68px 0 28px;background:#5A696E;color:#faf0e2}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:38px}
 .footer-brand .brand-symbol{background:rgba(255, 249, 237, .03);border-color:rgba(255, 249, 237, .08)}
@@ -183,6 +156,8 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .footer p,.footer a{color:#F0DFCD;font-size:12px;line-height:2.3}
 .footer a:hover{color:#fff9ed}
 .footer-links{display:grid;gap:8px}
+@media(min-width:861px){.footer-links a[href$="#ornament-journey"]{display:none}}
+@media(max-width:860px){.footer-links a[href$="#heritage"]{display:none}}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(255, 249, 237, .08);padding-top:20px;color:#5a696e;font-size:11px}
 .overlay{position:fixed;inset:0;background:rgba(90,105,110, .5);opacity:0;pointer-events:none;transition:.25s;z-index:80}.overlay.active{opacity:1;pointer-events:auto}
 .drawer{position:fixed;left:0;top:0;height:100vh;width:min(410px,100vw);background:#faf0e2;transform:translateX(-100%);transition:transform .32s cubic-bezier(.22,.84,.26,.99);z-index:90;display:flex;flex-direction:column;box-shadow:30px 0 60px rgba(90,105,110, .12)}
@@ -200,7 +175,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 @keyframes floatNote{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (max-width:1180px){
   .container{width:min(1320px,calc(100% - 44px))}
-  .hero-grid,.curated-layout,.craft-grid,.inspiration-grid{grid-template-columns:1fr}
+  .hero-grid,.craft-grid{grid-template-columns:1fr}
   .hero-visual{grid-template-columns:1fr 1fr}
   .collection-wrap{grid-template-columns:1fr}
   .filter-panel{position:relative;top:0}
@@ -212,10 +187,10 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .nav{display:none}
   .mobile-menu{display:inline-flex}
   .hero{padding-top:18px}.hero-copy{padding:28px 24px 26px}.hero-logo{width:92px;border-radius:24px}
-  .hero-logo-panel{gap:14px}.hero-copy h1{font-size:48px}.hero-copy p{font-size:13px}.hero-meta,.feature-grid,.curated-small,.footer-grid{grid-template-columns:1fr}
+  .hero-logo-panel{gap:14px}.hero-copy h1{font-size:48px}.hero-copy p{font-size:13px}.hero-meta,.feature-grid,.footer-grid{grid-template-columns:1fr}
   .hero-visual{grid-template-columns:1fr}.hero-main-card{min-height:440px}.hero-side-stack{grid-template-columns:1fr 1fr;grid-template-rows:none}.hero-side-card{min-height:210px}
   .section{padding:82px 0}.section-head{flex-direction:column;align-items:flex-start}.section-head h2{font-size:42px}
-  .products-grid,.inspiration-card{grid-template-columns:1fr}.inspiration-card{display:block}.cta-box{grid-template-columns:1fr;padding:34px 24px}
+  .products-grid,.inspiration-card{grid-template-columns:1fr}.inspiration-card{display:block}
   .product-dialog{grid-template-columns:1fr;max-height:88vh;overflow:auto}.product-dialog img{max-height:42vh}
   .mobile-nav{display:grid;gap:10px;position:fixed;top:0;right:0;width:min(340px,100vw);height:100vh;background:#faf0e2;transform:translateX(100%);transition:transform .28s;z-index:91;padding:88px 22px 24px;box-shadow:-26px 0 50px rgba(90,105,110, .12)}
   .mobile-nav.active{transform:translateX(0)}
@@ -226,7 +201,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .container{width:calc(100% - 28px)}
   .topbar{padding:0 14px;text-align:center;line-height:1.4;height:auto;min-height:36px}
   .brand-text strong{font-size:24px}.brand-text span{letter-spacing:.18em}.brand-symbol{width:48px;height:48px;padding:8px;border-radius:15px}
-  .hero-copy h1{font-size:42px}.story-card h3,.inspiration-copy h3,.quote-card h3{font-size:34px}.feature-card,.story-card,.quote-card,.filter-panel,.cta-box,.hero-copy{border-radius:24px}
+  .hero-copy h1{font-size:42px}.inspiration-copy h3{font-size:34px}.feature-card,.filter-panel,.hero-copy{border-radius:24px}
   .solid-btn,.outline-btn{width:100%}.hero-actions{flex-direction:column;align-items:stretch}.hero-meta{gap:10px}.meta-card{padding:14px}
   .products-grid{grid-template-columns:1fr}.drawer{width:100vw}.footer-bottom{flex-direction:column;align-items:flex-start}
 }
@@ -250,7 +225,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .orbit-decor span:nth-child(2){inset:16px;animation-duration:14s;animation-direction:reverse;border-style:dashed;opacity:.8}
 .orbit-decor span:nth-child(3){inset:38px;border-color:rgba(90, 105, 110, .55);animation-duration:10s}
 .orbit-frame:before{content:'';position:absolute;left:-30px;bottom:22px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle, rgba(90, 105, 110, .18), transparent 68%);z-index:3;animation:pulseCircle 5s ease-in-out infinite}
-.quote-card .standalone-wordmark{width:66px;height:auto;display:block}
 .footer-wordmark .brand-wordmark{width:84px;filter:none}
 @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes pulseCircle{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.08);opacity:1}}
@@ -371,52 +345,8 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .motif-before,.motif-after{bottom:8%;font-weight:700}
 @media(min-width:861px) and (max-width:1180px){.hero-grid{grid-template-columns:1fr 1fr}.hero-visual{grid-template-columns:1fr .5fr}.hero-main-card{min-height:520px}.hero-side-card{min-height:252px}.hero-copy h1{font-size:clamp(42px,4.7vw,62px)}}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-visual{grid-template-columns:1fr .55fr}.hero-main-card{min-height:480px}.hero-side-stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.hero-side-card{min-height:230px}.section{padding:68px 0}.museum-sticky{height:100svh}}
-@media(max-width:600px){.hero{padding-top:10px}.container{width:calc(100% - 28px)}.header-inner{display:flex;gap:8px;height:70px}.header .nav-actions{gap:6px}.header .ghost-btn{width:40px;height:40px}.hero-visual{grid-template-columns:1fr 1fr;gap:8px}.hero-main-card{min-height:270px;grid-column:1/3}.hero-side-stack{grid-column:1/3;grid-template-columns:1fr 1fr;grid-template-rows:170px;gap:8px}.hero-side-card{min-height:170px}.hero-copy h1{font-size:clamp(35px,9.5vw,48px)!important;line-height:1.36}.hero-meta{gap:12px}.hero-copy,.hero-copy.reveal{padding:18px 2px 26px}.museum-sticky{min-height:540px}.museum-heading h2{font-size:clamp(34px,10vw,45px)}.museum-object{width:72vw;top:54%}.museum-note{bottom:5%;right:5%;left:5%}.museum-note h3{font-size:24px}.motif-view{width:100%;aspect-ratio:1}.motif-view-label{padding:6px 9px;font-size:10px}.motif-key{gap:12px}.section-head h2{font-size:clamp(32px,9vw,44px)}.product-dialog{width:calc(100% - 16px)}.dialog-info{padding:24px}.cta-box{padding:30px 20px}.feature-grid{gap:14px}.architecture-card figcaption{right:18px;left:18px}.architecture-card figcaption strong{font-size:29px}}
+@media(max-width:600px){.hero{padding-top:10px}.container{width:calc(100% - 28px)}.header-inner{display:flex;gap:8px;height:70px}.header .nav-actions{gap:6px}.header .ghost-btn{width:40px;height:40px}.hero-visual{grid-template-columns:1fr 1fr;gap:8px}.hero-main-card{min-height:270px;grid-column:1/3}.hero-side-stack{grid-column:1/3;grid-template-columns:1fr 1fr;grid-template-rows:170px;gap:8px}.hero-side-card{min-height:170px}.hero-copy h1{font-size:clamp(35px,9.5vw,48px)!important;line-height:1.36}.hero-meta{gap:12px}.hero-copy,.hero-copy.reveal{padding:18px 2px 26px}.museum-sticky{min-height:540px}.museum-heading h2{font-size:clamp(34px,10vw,45px)}.museum-object{width:72vw;top:54%}.museum-note{bottom:5%;right:5%;left:5%}.museum-note h3{font-size:24px}.motif-view{width:100%;aspect-ratio:1}.motif-view-label{padding:6px 9px;font-size:10px}.motif-key{gap:12px}.section-head h2{font-size:clamp(32px,9vw,44px)}.product-dialog{width:calc(100% - 16px)}.dialog-info{padding:24px}.feature-grid{gap:14px}.architecture-card figcaption{right:18px;left:18px}.architecture-card figcaption strong{font-size:29px}}
 @media(max-width:360px){.brand-minimal .brand-wordmark{width:55px}.hero-copy h1{font-size:34px!important}.museum-heading h2{font-size:33px}.museum-note p{font-size:10px}.hero-side-stack{grid-template-rows:145px}.hero-side-card{min-height:145px}}
-
-
-/* A custom scroll-expansion inspired by Halde's motion language (original implementation). */
-.halde-reveal{height:215svh;position:relative;background:#faf0e2;isolation:isolate}
-.halde-viewport{--expand:0;--fx-progress:0;position:sticky;top:0;height:100svh;min-height:530px;overflow:hidden;background:radial-gradient(circle at 50% 51%,#faf0e2,#faf0e2);isolation:isolate}
-.halde-viewport::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:calc(1 - var(--expand));background-image:radial-gradient(#5a696e40 .7px,transparent .8px);background-size:22px 22px}
-.halde-photo{position:absolute;inset:0;z-index:2;overflow:hidden;clip-path:inset(calc((1 - var(--expand)) * 22%) calc((1 - var(--expand)) * 30%) round calc((1 - var(--expand)) * 80px));background:linear-gradient(145deg,#5A696E,#5A696E);will-change:clip-path}
-.halde-photo img{height:100%;width:100%;object-fit:cover;object-position:center 47%;transform:scale(calc(1.22 - var(--expand) * .22)) translate3d(0,calc((.5 - var(--fx-progress)) * 32px),0);will-change:transform}
-.halde-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(90,105,110, .38),rgba(90,105,110, .12) 46%,rgba(90,105,110, .42));pointer-events:none}
-.halde-kicker{position:absolute;top:max(112px,14%);right:8%;z-index:5;font-size:12px;color:#5A696E;letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid rgba(90, 105, 110, .35);opacity:calc(1 - var(--expand));transform:translateY(calc(var(--expand) * -30px))}
-.halde-title{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:5;pointer-events:none;margin:0;color:#fff9ed;text-align:center;text-shadow:0 7px 36px rgba(90,105,110, .6);font:400 clamp(54px,7.4vw,130px)/1.05 var(--serif)}
-.halde-title span{display:block;transition:none;will-change:transform}
-.halde-title-first{transform:translateX(calc(var(--expand) * 18vw)) translateY(calc(var(--expand) * -6vh))}
-.halde-title-second{transform:translateX(calc(var(--expand) * -18vw)) translateY(calc(var(--expand) * 6vh));color:#F0DFCD}
-.halde-caption{position:absolute;z-index:5;right:8%;bottom:7%;max-width:360px;padding-right:16px;border-right:1px solid #F0DFCD;color:#faf0e2;opacity:clamp(0,calc((var(--expand) - .5) * 3),1);transform:translateY(calc((1 - var(--expand)) * 22px));pointer-events:none}
-.halde-caption b{font:400 26px var(--serif)}
-.halde-caption p{font:12px/2 var(--sans);margin:5px 0 0}
-.halde-sequence{position:absolute;z-index:5;bottom:7%;left:8%;color:#faf0e2;font-size:12px;letter-spacing:.2em;opacity:clamp(0,calc((var(--expand) - .4) * 3),1)}
-.halde-scroll-mark{position:absolute;z-index:5;bottom:6%;left:50%;transform:translateX(-50%);color:#5A696E;font-size:11px;opacity:calc(1 - var(--expand));letter-spacing:.03em}
-.halde-manifesto{background:#faf0e2;text-align:center;padding:115px 0 125px}
-.halde-manifesto .eyebrow{justify-content:center}
-.halde-manifesto h2{max-width:1100px;margin:26px auto 0;font:400 clamp(36px,4.9vw,72px)/1.65 var(--serif);color:#F0DFCD;letter-spacing:-.01em}
-.halde-manifesto h2 .word{color:#F0DFCD;transition:color .2s linear;white-space:pre-wrap}
-.halde-manifesto h2 .word.lit{color:#5A696E}
-.halde-manifesto h2 .word.lit.accent-word{color:#5a696e}
-@media(max-width:860px){
- .halde-reveal{height:175svh}.halde-viewport{min-height:500px}
- .halde-photo{clip-path:inset(calc((1 - var(--expand)) * 28%) calc((1 - var(--expand)) * 13%) round calc((1 - var(--expand)) * 46px))}
- .halde-title{font-size:clamp(48px,9vw,83px)}
- .halde-title-first{transform:translateX(calc(var(--expand) * 10vw)) translateY(calc(var(--expand) * -13vh))}
- .halde-title-second{transform:translateX(calc(var(--expand) * -10vw)) translateY(calc(var(--expand) * 13vh))}
- .halde-caption{right:6%;bottom:11%;max-width:290px}.halde-sequence{left:6%;bottom:5%}.halde-kicker{right:7%;top:14%}
-}
-@media(max-width:560px){
- .halde-reveal{height:165svh}.halde-title{font-size:clamp(37px,10.2vw,59px);line-height:1.17}
- .halde-caption{max-width:210px;right:5%;bottom:12%}.halde-caption b{font-size:19px}.halde-caption p{font-size:10px}
- .halde-sequence{bottom:5%;font-size:10px}.halde-scroll-mark{bottom:10%}.halde-manifesto{padding:74px 0 87px}
- .halde-manifesto h2{font-size:clamp(31px,8vw,44px);line-height:1.8}
-}
-@media(prefers-reduced-motion:reduce){
- .halde-reveal{height:90svh!important;min-height:560px}.halde-viewport{--expand:1!important;--fx-progress:1!important;position:relative;height:100%;min-height:560px}
- .halde-photo{clip-path:none!important}.halde-photo img{transform:none!important}.halde-kicker,.halde-scroll-mark{opacity:0}
- .halde-caption,.halde-sequence{opacity:1!important}.halde-title span{transform:none!important}.halde-manifesto h2 .word{color:#5A696E!important}
-}
 
 
 /* V6 — Mobile editorial art direction, not a scaled-down desktop page.
@@ -440,16 +370,10 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .container{width:calc(100% - 38px)!important}
   main#home{display:flex;flex-direction:column}
   main#home>.hero{order:1}
-  main#home>#collection{order:2}
-  main#home>.halde-reveal{order:3}
-  main#home>.halde-manifesto{order:4}
   main#home>#ornament-journey{order:5}
   main#home>.craft-section{order:7}
-  main#home>#contact{order:10}
   main#home>.feature-belt{display:none!important}
   main#home>#museum,main#home>.architectural-gallery{display:none!important}
-  main#home>.section:not(#collection):not(#ornament-journey):not(.feature-belt):not(.craft-section){order:6}
-  main#home>.section:not(#collection):not(#ornament-journey):not(.feature-belt):not(.craft-section):has(.inspiration-grid){order:8}
   .hero{padding:14px 0 28px!important;background:#faf0e2!important}
   .hero.pattern-bg:before{opacity:.12!important}
   .hero-grid{display:flex!important;flex-direction:column;gap:20px!important}
@@ -477,10 +401,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .section-head p{font-size:12px;line-height:1.9;max-width:480px}
   .section-head .eyebrow{font-size:10px}
   /* Store discovery first: a compact horizontal filter instead of a giant panel. */
-  #collection{padding-top:25px!important}
-  #collection .collection-wrap{display:block}
-  #collection .filter-panel{top:auto;position:relative;padding:0!important;border:0;background:none;box-shadow:none;border-radius:0;margin:0 0 14px}
-  #collection .filter-panel>h3,#collection .filter-panel>p,#collection .filter-panel>div[style]{display:none!important}
   #categoryTabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0;padding:0 0 3px;scroll-snap-type:x proximity}
   #categoryTabs::-webkit-scrollbar{display:none}
   #categoryTabs .chip-btn{flex:0 0 auto;display:inline-flex;width:auto;min-height:37px;padding:0 15px;gap:9px;border-radius:100px;font-size:11px;white-space:nowrap;scroll-snap-align:start}
@@ -498,15 +418,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   #productsGrid .product-title{font-size:15px;line-height:1.4;margin-bottom:3px}
   #productsGrid .product-sub{font-size:10px;line-height:1.55;min-height:27px}
   #productsGrid .product-price{display:block;white-space:normal;font-size:10px;padding-top:5px}
-  /* Keep the dramatic Halde reveal, but reduce scroll mileage on phones. */
-  .halde-reveal{height:138svh!important}
-  .halde-viewport{min-height:0;height:100svh}
-  .halde-kicker{top:12%;font-size:10px}
-  .halde-photo{clip-path:inset(calc((1 - var(--expand)) * 24%) calc((1 - var(--expand)) * 10%) round calc((1 - var(--expand)) * 26px))}
-  .halde-title{font-size:clamp(40px,10vw,62px)!important}
-  .halde-caption{max-width:240px}
-  .halde-manifesto{padding:52px 0 62px!important}
-  .halde-manifesto h2{font-size:clamp(30px,7.5vw,42px);line-height:1.65}
   /* Ornament view keeps the circular motion but prioritizes the image. */
   .motif-story{padding:50px 0!important}
   .motif-text{padding:0!important}
@@ -515,21 +426,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .motif-key{margin:14px 0;gap:14px}
   .motif-hint{display:none}
   .motif-view{width:100%;max-width:470px}
-  /* Curated editorial images: only two secondary items on a phone. */
-  .curated-layout{gap:14px}
-  .curated-large{grid-template-rows:auto auto;gap:14px}
-  .curated-large .image-card{min-height:315px!important}
-  .curated-small{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px;grid-auto-rows:200px}
-  .curated-small .textural-card{min-height:0!important;border-radius:16px}
-  .curated-small .textural-card:nth-child(n+3){display:none}
-  .curated-small .overlay-copy h3{font-size:22px}
-  .curated-small .overlay-copy{right:11px;left:11px;bottom:12px}
-  .story-card{padding:23px!important}
-  .story-card h3{font-size:32px!important}
-  .story-card p{font-size:12px;line-height:2}
-  .motif-ribbon{grid-template-columns:1fr 1fr;gap:7px}
-  .motif-ribbon div{font-size:10px;padding:10px 7px}
-  .motif-ribbon div:last-child{display:none}
   .craft-section{padding:55px 0!important}
   .craft-intro h2{font-size:39px!important}
   .craft-intro p{font-size:12px}
@@ -537,15 +433,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .step-num{width:42px;height:42px;font-size:17px}
   .step h3{margin:0 0 5px;font-size:17px}
   .step p{font-size:11px;line-height:1.8}
-  .inspiration-grid{display:block}
-  .quote-card{padding:27px;border-radius:21px}
-  .quote-card h3{font-size:32px!important}
-  .quote-card p{font-size:12px}
-  .inspiration-card{display:none!important}
-  .cta-panel{padding:0 0 60px!important}
-  .cta-box{padding:28px 22px!important;border-radius:21px}
-  .cta-box h2{font-size:37px}
-  .cta-box p{font-size:12px}
+  main#home>.inspiration-section{display:none!important}
   .footer{padding:46px 0 18px}
   .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding-bottom:25px}
   .footer-grid>.footer-brand{grid-column:1 / -1}
@@ -651,13 +539,11 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 @media(max-width:860px){:root{--athar-pin-top:67px}}
 html{overflow-x:clip}
 body:not(.overlay-open):not(.athar-intro-active){overflow:visible;overflow-x:clip}
-#home,.motif-story-v7,.halde-reveal,.scroll-museum,.motif-scroll-track{overflow:visible!important}
-.halde-reveal{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.15)!important;min-height:0!important}
+#home,.motif-story-v7,.scroll-museum,.motif-scroll-track{overflow:visible!important}
 .scroll-museum{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.35)!important;min-height:0!important}
 .motif-scroll-track{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.95)!important;min-height:0!important}
-.halde-viewport,.museum-sticky,.motif-sticky-stage{position:sticky;top:var(--athar-pin-top);height:var(--athar-story-height);min-height:0!important;overflow:hidden}
+.museum-sticky,.motif-sticky-stage{position:sticky;top:var(--athar-pin-top);height:var(--athar-story-height);min-height:0!important;overflow:hidden}
 @media(max-width:860px){
- .halde-reveal{height:calc(var(--athar-story-height) + var(--athar-story-view) * .95)!important}
  .scroll-museum{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.05)!important}
  .motif-scroll-track{height:calc(var(--athar-story-height) + var(--athar-story-view) * 1.5)!important}
  .motif-stage-layout{height:100%;padding-top:10px;padding-bottom:28px;gap:8px;justify-content:center}
@@ -665,7 +551,6 @@ body:not(.overlay-open):not(.athar-intro-active){overflow:visible;overflow-x:cli
  .motif-stage-copy p{min-height:0;margin:4px 0 0}
  .motif-artwork{width:min(100%,calc(var(--athar-story-height) * .53),470px);height:auto;max-height:none;flex:0 0 auto}
  .motif-stage-footer{bottom:9px}
- .halde-kicker{top:9%}
  .museum-heading{top:6%}
  .museum-note{bottom:4%}
  .museum-object{width:min(70vw,calc(var(--athar-story-height) * .55));top:51%}
@@ -676,12 +561,11 @@ body:not(.overlay-open):not(.athar-intro-active){overflow:visible;overflow-x:cli
  .motif-stage-copy h3{font-size:26px}
 }
 @media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){
- .halde-viewport,.museum-sticky,.motif-sticky-stage{touch-action:pan-y pinch-zoom}
- .halde-photo,.halde-photo img{touch-action:pan-y pinch-zoom;-webkit-user-drag:none}
+ .museum-sticky,.motif-sticky-stage{touch-action:pan-y pinch-zoom}
 }
 @media(prefers-reduced-motion:reduce){
- .halde-reveal,.scroll-museum,.motif-scroll-track{height:auto!important;min-height:0!important}
- .halde-viewport,.museum-sticky,.motif-sticky-stage{position:relative!important;top:auto;height:var(--athar-story-height);min-height:0!important;touch-action:auto}
+ .scroll-museum,.motif-scroll-track{height:auto!important;min-height:0!important}
+ .museum-sticky,.motif-sticky-stage{position:relative!important;top:auto;height:var(--athar-story-height);min-height:0!important;touch-action:auto}
  .motif-stage-layout{min-height:0}
 }
 
@@ -712,7 +596,7 @@ body.athar-intro-active{overflow:hidden}
  --sans:var(--athar-font);
 }
 body,body *:not(svg):not(svg *){font-family:var(--athar-font)!important;font-synthesis:none}
-body :is(h1,h2,h3,h4,.eyebrow,.museum-kicker,.halde-kicker,.halde-caption b,.product-title,.brand-text strong,.architecture-card figcaption strong,.hero-mobile-photo-caption strong){letter-spacing:normal}
+body :is(h1,h2,h3,h4,.eyebrow,.museum-kicker,.product-title,.brand-text strong,.architecture-card figcaption strong,.hero-mobile-photo-caption strong){letter-spacing:normal}
 .hero-copy h1,.section-head h2,.motif-stage-copy h3{line-height:1.35}
 @media(max-width:860px){.hero-copy h1{line-height:1.35!important}.motif-stage-copy h3{line-height:1.3}}
 
@@ -730,7 +614,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .topbar{font-size:13px;line-height:1.5;padding:4px 12px;height:auto;min-height:36px;text-align:center}
 .solid-btn,.outline-btn,.chip-btn{font-size:15px;line-height:1.5}
 .eyebrow,.hero-copy .eyebrow,.section-head .eyebrow,.motif-stage-copy .eyebrow{font-size:13px!important;line-height:1.5;letter-spacing:normal}
-.hero-copy p,.section-head p,.story-card p,.filter-panel p,.feature-card p,.inspiration-copy p,.quote-card p,.cta-box p,.dialog-info p,.motif-intro-copy p,.motif-text p,.step p{font-size:15px;line-height:1.85}
+.hero-copy p,.section-head p,.filter-panel p,.feature-card p,.inspiration-copy p,.dialog-info p,.motif-intro-copy p,.motif-text p,.step p{font-size:15px;line-height:1.85}
 .hero-meta .meta-card strong{font-size:15px;line-height:1.5}
 .hero-meta .meta-card span{font-size:13px;line-height:1.75}
 .product-title{font-size:19px;line-height:1.5}
@@ -738,17 +622,14 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .quick-add{font-size:14px}
 .footer h4,.drawer-item h4{font-size:17px}
 .footer p,.footer a,.footer-bottom,.drawer-item p,.notice,.toast{font-size:14px;line-height:1.75}
-.museum-heading p,.museum-note p,.museum-note a,.halde-caption p{font-size:14px;line-height:1.6}
-.halde-caption b{font-size:23px;line-height:1.5}
-.architecture-card figcaption span,.halde-kicker,.halde-sequence,.museum-kicker,.museum-note>span{font-size:13px;line-height:1.5}
+.museum-heading p,.museum-note p,.museum-note a{font-size:14px;line-height:1.6}
+.architecture-card figcaption span,.museum-kicker,.museum-note>span{font-size:13px;line-height:1.5}
 .motif-stage-copy p{font-size:15px;line-height:1.65}
 .motif-stage-footer{font-size:13px;line-height:1.5}
 
 
 .hero-copy h1{font-size:clamp(40px,4vw,60px);line-height:1.55}
 .section-head h2{font-size:clamp(32px,3.6vw,54px);line-height:1.5}
-.halde-title{font-size:clamp(44px,5.6vw,98px);line-height:1.4}
-.halde-manifesto h2{font-size:clamp(28px,3.75vw,55px);line-height:1.85}
 .museum-heading h2{font-size:clamp(34px,4.8vw,78px);line-height:1.5}
 .motif-stage-copy h3{font-size:clamp(32px,3.5vw,54px);line-height:1.5}
 .motif-intro-copy h2,.motif-text h2{font-size:clamp(32px,4.2vw,62px);line-height:1.5}
@@ -759,7 +640,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
  .hero-actions>.solid-btn,.hero-actions>.outline-btn{font-size:14px!important;line-height:1.5!important}
  .solid-btn,.outline-btn{font-size:14px}
  .mobile-nav a{font-size:18px;line-height:1.6}
- .section-head p,.story-card p,.step p,.feature-card p,.motif-intro-copy p,.motif-text p{font-size:14px;line-height:1.75}
+ .section-head p,.step p,.feature-card p,.motif-intro-copy p,.motif-text p{font-size:14px;line-height:1.75}
  .hero-meta .meta-card strong{font-size:14px}
  .hero-meta .meta-card span{font-size:12px}
  #categoryTabs .chip-btn{font-size:13px;line-height:1.5}
@@ -767,18 +648,15 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
  #productsGrid .product-title{font-size:16px;line-height:1.5}
  #productsGrid .product-sub,#productsGrid .product-price,#productsGrid .product-badge{font-size:12px;line-height:1.5}
  #productsGrid .quick-add{font-size:12px;line-height:1.4}
- .museum-heading p,.museum-note p,.museum-note a,.halde-caption p{font-size:12px;line-height:1.55}
- .halde-caption b{font-size:19px;line-height:1.5}
+ .museum-heading p,.museum-note p,.museum-note a{font-size:12px;line-height:1.55}
  .motif-stage-copy p{font-size:13px;line-height:1.55;min-height:0}
  .motif-stage-footer{font-size:11px;line-height:1.5}
  .hero-mobile-photo-caption span{font-size:12px}
- .halde-title{font-size:clamp(30px,7.5vw,48px)!important;line-height:1.5}
- .halde-manifesto h2{font-size:clamp(24px,5.8vw,34px);line-height:1.9}
  .museum-heading h2{font-size:clamp(27px,6.7vw,43px);line-height:1.45}
  .motif-stage-copy h3{font-size:clamp(24px,6vw,32px);line-height:1.5}
 }
 @media(max-width:860px) and (max-height:580px){
- .motif-stage-copy p,.museum-heading p,.museum-note p,.halde-caption p{font-size:11px;line-height:1.45}
+ .motif-stage-copy p,.museum-heading p,.museum-note p{font-size:11px;line-height:1.45}
  .motif-stage-copy .eyebrow{font-size:11px!important}
 }
 
@@ -789,89 +667,33 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .footer{background:#5A696E;color:#FFF9ED;position:relative;isolation:isolate}
 .footer:before{content:'';position:absolute;inset:0;background:url('assets/04-pattern-tile-33pct.svg') repeat;background-size:180px;opacity:.09;pointer-events:none;z-index:-1}
 .footer-wordmark .brand-wordmark{filter:none;opacity:1}
-#collection{position:relative;isolation:isolate;background:#FFF9ED}
-#collection:before{content:'';position:absolute;inset:0;background:url('assets/04-pattern-tile-33pct.svg') repeat;background-size:190px;opacity:.24;z-index:-1;pointer-events:none;mask-image:linear-gradient(#000,transparent 75%)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#productsGrid{perspective:1100px}#productsGrid> *{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s;transform-origin:center}#productsGrid> *:hover{transform:translateY(-7px) rotateX(3deg) rotateY(-3deg);box-shadow:0 18px 36px #5A696E26}}
 /* Native mobile scroll: decorative scene layers must not capture gestures */
 @media(max-width:860px){
  html:not(.athar-booting),html:not(.athar-booting) body:not(.overlay-open):not(.athar-intro-active){overflow:visible!important;overflow-x:clip!important;touch-action:auto!important}
- .halde-reveal{height:calc(var(--athar-story-height) + var(--athar-story-view) * .48)!important;touch-action:auto!important}
- .halde-viewport{touch-action:auto!important;pointer-events:none}
- .halde-viewport *{pointer-events:none!important;touch-action:auto!important}
- .halde-photo,.halde-photo img{will-change:auto}
  .museum-sticky,.motif-sticky-stage{touch-action:auto!important}
 }
 .footer{background:#FFF9ED!important;color:#5A696E!important}.footer a,.footer p,.footer h4,.footer-bottom{color:#5A696E!important}.footer-wordmark .brand-wordmark{filter:none!important}
 /* Original ATHAR identity tile, supplied with 33% opacity already applied */
-.pattern-bg:before,#collection:before,.footer:before{background-image:url('assets/04-pattern-tile-33pct.svg')!important;background-size:148px 148px;opacity:1!important;mask-image:none!important;pointer-events:none}
+.pattern-bg:before,.footer:before{background-image:url('assets/04-pattern-tile-33pct.svg')!important;background-size:148px 148px;opacity:1!important;mask-image:none!important;pointer-events:none}
 .hero.pattern-bg::before{opacity:1!important}
 </style>
 <script src="assets/athar-intro.js?v=intro-clean-20261217"></script>
 <style id="athar-pattern-refinement">
 .pattern-bg:before{opacity:.38!important;background-size:190px 190px!important;mask-image:linear-gradient(90deg,#000 0%,transparent 24%,transparent 76%,#000 100%)!important}
 .hero.pattern-bg::before{background-repeat:no-repeat!important;background-size:clamp(240px,38vw,520px)!important;background-position:left -110px top 0!important;opacity:.65!important;mask-image:linear-gradient(90deg,#000,transparent 62%)!important}
-#collection:before{background-image:none!important}
 .footer:before{background-repeat:no-repeat!important;background-size:clamp(260px,42vw,560px)!important;background-position:left -95px bottom -85px!important;opacity:.7!important;mask-image:linear-gradient(90deg,#000,transparent 78%)!important}
 .footer-wordmark .brand-wordmark{filter:none!important}
 @media(max-width:860px){.hero.pattern-bg::before{background-size:280px!important;background-position:left -150px top -30px!important;opacity:.48!important;mask-image:linear-gradient(90deg,#000,transparent 50%)!important}.footer:before{background-size:300px!important;background-position:left -130px bottom -80px!important;opacity:.55!important}.pattern-bg:before{background-size:140px!important}}
 </style>
 <style id="athar-editorial-refinement">
-.halde-manifesto{position:relative;isolation:isolate;overflow:hidden;padding:clamp(65px,9vw,130px) 0!important;min-height:0!important;background:#FFF9ED!important}
-.halde-manifesto:before{content:'';position:absolute;inset:0;z-index:-1;background:url('assets/04-pattern-tile-33pct.svg') no-repeat left -110px center / clamp(300px,48vw,650px);opacity:.55;pointer-events:none;mask-image:linear-gradient(90deg,#000,transparent 75%)}
-.halde-manifesto .container{position:relative;max-width:980px;text-align:center}
-.halde-manifesto .container:after{content:'';display:block;width:44px;height:44px;margin:28px auto 0;background:url('assets/logo-transparent.png') center/contain no-repeat;opacity:.65}
-.halde-manifesto h2{max-width:850px;margin:24px auto 0!important;font-size:clamp(29px,4.5vw,58px)!important;line-height:1.85!important;text-wrap:balance}
 #ornament-journey .motif-intro-v7{position:relative;isolation:isolate;min-height:0!important;padding-top:clamp(40px,6vw,85px)!important;padding-bottom:clamp(35px,5vw,70px)!important;gap:22px!important}
 #ornament-journey .motif-intro-copy{position:relative;border-inline-start:1px solid #D8C5B0;padding-inline-start:clamp(16px,3vw,42px)}
 #ornament-journey .motif-intro-copy h2{font-size:clamp(32px,5vw,65px)!important;line-height:1.5!important;text-wrap:balance;margin:16px 0!important}
 #ornament-journey .motif-intro-copy h2 em{font-style:normal;display:inline;color:#5A696E}
 #ornament-journey .motif-intro-copy p{line-height:1.9!important;max-width:650px}
-@media(max-width:860px){.halde-manifesto{padding:48px 0 38px!important}.halde-manifesto h2{font-size:clamp(25px,6vw,34px)!important;line-height:1.8!important;margin-top:18px!important}.halde-manifesto .container:after{width:32px;height:32px;margin-top:20px}.halde-manifesto:before{background-size:300px;background-position:left -170px center;opacity:.45}#ornament-journey .motif-intro-v7{padding-top:30px!important;padding-bottom:25px!important;min-height:0!important}#ornament-journey .motif-intro-copy h2{font-size:clamp(29px,7vw,40px)!important}#ornament-journey .motif-intro-copy p{font-size:16px!important}}
+@media(max-width:860px){#ornament-journey .motif-intro-v7{padding-top:30px!important;padding-bottom:25px!important;min-height:0!important}#ornament-journey .motif-intro-copy h2{font-size:clamp(29px,7vw,40px)!important}#ornament-journey .motif-intro-copy p{font-size:16px!important}}
 </style><style id="athar-merged-journey">#ornament-journey{padding-top:0!important}.motif-merged-title{font-size:clamp(23px,3vw,42px);line-height:1.5;margin:8px 0 14px;color:#5A696E;text-wrap:balance}@media(max-width:860px){#ornament-journey .motif-stage-layout{padding-top:18px!important}.motif-merged-title{font-size:clamp(21px,5.5vw,29px);margin:5px 0 10px}#ornament-journey .motif-stage-copy{gap:5px!important}}</style><style id="athar-remove-intro-final">#ornament-journey .motif-intro-v7,#ornament-journey .motif-intro-copy,#ornament-journey .motif-intro-cue{display:none!important}#ornament-journey{padding-top:0!important;margin-top:0!important}</style>
-<link rel="stylesheet" href="assets/athar-edition.css?v=helix1">
-<style id="athar-editorial-magazine">
-/* Editorial composition: unboxed artwork, ruled running head, asymmetric typography. */
-#collection.athar-edition{--editorial-line:#5A696E55;--inset:clamp(30px,6.4vw,134px);background:linear-gradient(180deg,#FAF0E2 0%,#FFF9ED 15%,#FFF9ED 85%,#FAF0E2 100%);--height:clamp(630px,min(calc(100svh - var(--header)),65vw),1060px)}
-#collection.athar-edition:before{opacity:.24!important}
-.af-heading{top:10%;width:min(37%,670px)}
-.af-kicker{justify-content:space-between;gap:10px;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line);padding:9px 0;margin:0 0 clamp(20px,3vw,48px)}
-.af-label{font-size:clamp(16px,1.35vw,23px);gap:8px;white-space:nowrap}.af-label:before{width:1.4em;height:1.4em}.af-label:after{display:none}
-.af-edition-mark{font-size:clamp(12px,1vw,17px);opacity:.82;white-space:nowrap}
-.af-editorial{margin:0 0 clamp(18px,2.8vw,45px);pointer-events:none}
-.af-editorial-note{display:block;font-size:clamp(13px,1.05vw,18px);opacity:.85;margin-bottom:4px}
-.af-editorial p{font-size:clamp(38px,4.6vw,79px);font-weight:400;line-height:1.15;letter-spacing:-.025em;margin:0;text-wrap:balance}
-.af-editorial p span{opacity:.5}
-.af-info{padding-inline-start:16px;border-inline-start:1px solid var(--editorial-line)}
-.af-info .af-title{font-size:clamp(29px,3vw,55px);line-height:1.35;margin:0 0 8px;text-wrap:pretty}
-.af-info .af-desc{font-size:clamp(15px,1.2vw,20px);line-height:1.85;max-width:29em;text-wrap:pretty}
-.af-link{font-size:clamp(15px,1.2vw,21px);gap:26px;margin-top:24px}
-.af-nav{border-top:1px solid var(--editorial-line);padding-top:7px;bottom:5%;gap:10px}
-@media(max-width:1100px) and (min-width:861px){.af-heading{width:42%}.af-kicker{margin-bottom:20px}.af-editorial{margin-bottom:18px}.af-editorial p{font-size:clamp(36px,4.5vw,52px)}.af-info .af-title{font-size:32px}}
-@media(max-width:860px){
- #collection.athar-edition{--inset:clamp(22px,6.4vw,52px);--height:clamp(305px,min(106vw,53svh),570px);height:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"label" "editorial" "art" "nav" "copy" "link";padding:30px 0 44px!important;row-gap:0}
- .af-heading{display:contents}
- .af-kicker{grid-area:label;margin:0 var(--inset);padding:9px 0;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line)}
- .af-label{font-size:17px}.af-edition-mark{font-size:13px}
- .af-editorial{grid-area:editorial;margin:18px var(--inset) 0;text-align:right}
- .af-editorial-note{font-size:13px;line-height:1.5;margin:0 0 3px}
- .af-editorial p{font-size:clamp(42px,10.8vw,65px);line-height:1.2;margin:0}
- .af-space{grid-area:art;height:var(--height);margin-top:0}
- .af-nav{grid-area:nav;position:static;margin:0 var(--inset) 23px;padding:3px 0;justify-content:space-between;border-top:1px solid var(--editorial-line);border-bottom:1px solid var(--editorial-line);gap:7px;min-height:40px}
- .af-nav .af-tick{width:clamp(19px,5vw,35px);min-width:19px;height:37px}.af-count{font-size:15px}
- .af-nav .af-play{width:26px;height:37px}.af-play svg{width:13px;height:13px}
- .af-hint,.af-nav.af-many .af-hint{display:flex;position:static;gap:5px;margin:0;font-size:12px;white-space:nowrap;line-height:1.4}.af-hint svg{width:22px;height:10px}
- .af-info{grid-area:copy;margin:0 var(--inset);padding:0 13px 0 0;text-align:right;pointer-events:auto;border-inline-start:1px solid var(--editorial-line)}
- .af-info .af-title{font-size:clamp(30px,8.5vw,48px);line-height:1.35;margin:0 0 8px;text-wrap:pretty}.af-open{margin:0;text-align:right}
- .af-info .af-desc{font-size:clamp(16px,4vw,20px);line-height:1.85;margin:0;max-width:none;min-height:0;text-wrap:pretty}
- .af-link{grid-area:link;justify-self:start;margin:22px var(--inset) 0;font-size:17px;gap:26px}
- #collection.athar-edition:before{inset:38% auto auto -48%;opacity:.2!important}
-}
-@media(max-width:365px){.af-hint{font-size:11px}.af-nav .af-tick{min-width:16px;width:16px}.af-nav{gap:4px}.af-label:before{display:none}}
-.af-empty .af-editorial{display:none}
-</style>
-<script type="module" src="assets/athar-edition.js?v=helix1"></script>
-<link rel="stylesheet" href="assets/athar-passage.css?v=3">
-<script defer src="assets/athar-passage.js?v=3"></script>
 </head>
 <body>
 
@@ -997,9 +819,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <a href="#home">الرئيسية</a>
       <a href="#heritage">الهوية</a>
       <a href="products.html">المجموعة</a>
-      <a href="#hallway">ممرّ أثر</a>
       <a href="#craft">رحلة القطعة</a>
-      <a href="#contact">تواصل</a>
+      <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">تواصل</a>
     </nav>
     <div class="nav-actions">
       <button id="openCart" class="ghost-btn" aria-label="قائمة الاستفسار">
@@ -1054,28 +875,6 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       </div>
     </div>
   </section>
-
-
-
-<!-- Scroll-expand photo, split title and progressively revealed words: original animation for Athar. -->
-<section class="halde-reveal" id="scroll-reveal" data-scroll-sequence="architecture-to-piece" aria-label="مشهد بصري يتسع مع التمرير">
-  <div class="halde-viewport" data-halde-viewport>
-    <div class="halde-photo">
-      <img src="https://images.unsplash.com/photo-1781133548263-05abf3087dcc?auto=format&amp;fit=crop&amp;w=1800&amp;q=82" alt="أعمدة معبد مصري تتسع صورته مع التمرير" loading="lazy" onerror="this.style.opacity='0'">
-    </div>
-    <span class="halde-kicker">من تفاصيل المعمار إلى روح القطعة</span>
-    <h2 class="halde-title"><span class="halde-title-first">حكايةٌ</span><span class="halde-title-second">تُروى بالنقش.</span></h2>
-    <div class="halde-caption"><b>الجمال لا يختفي… بل يتجدد.</b><p>تستعيد قطع أثر روح الزخارف القديمة، وتقدمها بلغة تليق بمساحات اليوم.</p></div>
-    <div class="halde-sequence" aria-hidden="true">01 / 03</div>
-    <span class="halde-scroll-mark" aria-hidden="true">مرِّر لاكتشاف الحكاية ↓</span>
-  </div>
-</section>
-<section class="halde-manifesto" data-word-manifesto aria-label="بيان أثر">
-  <div class="container">
-    <span class="eyebrow">فلسفة أثر</span>
-    <h2 data-lightup-text>ليست الزخرفة مجرد رسمٍ نراه، بل ذكرى تعيش في التفاصيل، وشكلٌ من الجمال نعيد اكتشافه في كل يوم.</h2>
-  </div>
-</section>
 <section id="museum" class="scroll-museum" aria-label="رحلة بصرية بين المعابد والزخارف">
   <div class="museum-sticky">
     <div class="museum-backdrop">
@@ -1125,93 +924,6 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <div class="architecture-stamp reveal delay-2" aria-hidden="true"><img src="assets/logo-transparent.png" alt=""><span>دوائر · تفاصيل · حكايات</span></div>
     </div>
   </div>
-</section>
-
-<section id="hallway" class="athar-passage" aria-labelledby="passage-title" data-native-scroll>
-  <div class="ap-stage">
-    <div class="ap-intro">
-      <span class="ap-eyeline">ممرّ أثر</span>
-      <h2 id="passage-title">كيف نُكمل نقشًا <br>محا الزمنُ بعضَه؟</h2>
-      <p>بين عقود المساجد ونوافذها، تبحث مصمّمة «أثر» عن زخرفة نادرة. أحيانًا تكفي بتلة واحدة لتدلّها على شكل الزهرة كلّها.</p>
-      <div class="ap-links">
-        <a href="#passage-study">تتبّع الرسم <span aria-hidden="true">↓</span></a>
-        <a href="#passage-end">انتقل إلى نهاية الممرّ</a>
-      </div>
-    </div>
-    <ol class="ap-gallery" aria-label="من تأمّل الزخارف إلى إعادة رسمها">
-      <li>
-        <img loading="lazy" decoding="async" src="assets/passage/hall.webp" alt="مصابيح تتدلّى على امتداد الرواق بين العقود المضاءة">
-        <span>رواق الجامع <small>القاهرة</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/passage/court.webp" alt="قبة الفوّارة في صحن جامع أحمد بن طولون">
-        <span>صحن الجامع <small>الضوء والظلّ</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/passage/lattice.webp" alt="نجوم متداخلة في نافذة جصّية مفرّغة">
-        <span>نافذة من الجصّ <small>نجوم متداخلة</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/passage/frieze.webp" alt="أوراق نباتية منحوتة على باطن عِقد">
-        <span>ورقة تتكرّر <small>زخارف نباتية</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/passage/stucco.webp" alt="وحدات هندسية متكرّرة على أحد العقود">
-        <span>إيقاع الخطوط <small>زخارف هندسية</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/ornament-historic-motif.webp" alt="زخرفة بنفسجية من مراجع أثر فقدت أجزاءً من لونها ونقشها">
-        <span>ما بقي من الزهرة <small>من مراجع أثر</small></span>
-      </li>
-      <li class="ap-study">
-        <svg class="ap-paper" viewBox="-132 -165 264 330" role="img" aria-label="رسم توضيحي لزهرة ثمانية تكتمل بتلاتها الناقصة بتكرار الجزء السليم">
-          <defs>
-            <g id="ap-petal" fill="none" stroke-linejoin="round" stroke-linecap="round">
-              <path pathLength="1" d="M-34-82 Q-30-111 0-116 Q30-111 34-82 M-33-80 Q-30-104 0-109 Q30-104 33-80 M0-8 Q-22-36-22-68 Q-22-85 0-101 Q22-85 22-68 Q22-36 0-8Z"/>
-              <path pathLength="1" d="M0-38 Q-6-52-16-52 Q-11-60-17-67 Q-7-67-9-77 Q-2-73 0-84 Q2-73 9-77 Q7-67 17-67 Q11-60 16-52 Q6-52 0-38Z M0-50 Q-18-63 0-70 Q18-63 0-50Z M-13-26 L0-42 L13-26 M-31-77 Q-27-43-6-29 M31-77 Q27-43 6-29"/>
-              <circle cx="0" cy="-61" r="3.8" pathLength="1"/>
-            </g>
-          </defs>
-          <g stroke="currentColor" opacity=".38" fill="none" stroke-width=".55">
-            <circle r="116"/><circle r="88"/><circle r="61"/><circle r="39"/>
-            <path d="M0-144V144M-128 0H128M-91-91 91 91M-91 91 91-91"/>
-            <rect x="-62" y="-62" width="124" height="124" transform="rotate(22.5)"/>
-            <rect x="-62" y="-62" width="124" height="124" transform="rotate(-22.5)"/>
-          </g>
-          <g stroke="currentColor" stroke-width="1.3">
-            <use href="#ap-petal"/><use href="#ap-petal" transform="rotate(45)"/>
-            <use href="#ap-petal" transform="rotate(90)"/><use href="#ap-petal" transform="rotate(135)"/>
-            <use href="#ap-petal" transform="rotate(180)"/>
-          </g>
-          <g class="ap-trace" stroke="#9c4a24" stroke-width="1.5" stroke-dasharray="1">
-            <use href="#ap-petal" transform="rotate(225)"/><use href="#ap-petal" transform="rotate(270)"/>
-            <use href="#ap-petal" transform="rotate(315)"/>
-          </g>
-        </svg>
-        <span>نرسم ما غاب <small>دراسة لزهرة ثمانية</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/ornament-golden-work.webp" alt="البتلات الثماني في قطعة ذهبية من أثر">
-        <span>تكتمل البتلات <small>قطعة من أثر</small></span>
-      </li>
-      <li>
-        <img loading="lazy" decoding="async" src="assets/mirror-gold.webp" alt="أوراق صغيرة تتكرّر حول مرآة الضوء الذهبي">
-        <span>نقشٌ حول مرآة <small>من مجموعة أثر</small></span>
-      </li>
-    </ol>
-    <div class="ap-view">
-      <img class="ap-arches" src="assets/passage/arc.webp" alt="الضوء يكشف تفاصيل الزخارف الجصّية على عقود جامع أحمد بن طولون في القاهرة" loading="lazy" decoding="async">
-      <div class="ap-ending">
-        <span class="ap-eyeline">من أماكن الإلهام · القاهرة</span>
-        <h3>جامع أحمد بن طولون</h3>
-        <p>في باطن عِقدٍ تنبت أوراق، وفي آخر تتشابك نجوم. من تفاصيل كهذه تبدأ الحكاية، وعلى الورق تستعيد الزخرفة ما فقدته قبل أن تسكن قطعةً جديدة.</p>
-        <a href="#ornament-journey">شاهد تحوّل الزخرفة <span aria-hidden="true">↓</span></a>
-      </div>
-    </div>
-    <div class="ap-meter" aria-hidden="true"><span>أروقة القاهرة</span><i></i><b>٠١</b></div>
-  </div>
-  <span class="ap-anchor" id="passage-study" aria-hidden="true"></span>
-  <span class="ap-anchor" id="passage-end" aria-hidden="true"></span>
 </section>
 
 <section id="ornament-journey" class="motif-story motif-story-v7" aria-label="من الزخرفة الأصلية إلى القطعة">
@@ -1272,69 +984,6 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <div>
-          <span class="eyebrow">مختارات محرّرة</span>
-          <h2>صورة العلامة من خلال القطع.</h2>
-        </div>
-        <p>صور وتفاصيل متناغمة تكشف جمال كل قطعة من مسافة، ثم تدعوك للاقتراب من زخارفها.</p>
-      </div>
-      <div class="curated-layout">
-        <div class="curated-large">
-          <article class="image-card reveal delay-1" style="min-height:540px">
-            <img src="assets/mirror-white.webp" alt="مرآة أثر بزخارف متعددة">
-            <div class="overlay-copy">
-              <small>سلسلة المرايا</small>
-              <h3>مرآة تحضر كقطعة ديكور وكأثر بصري.</h3>
-            </div>
-          </article>
-          <article class="story-card reveal delay-2">
-            <span class="eyebrow">القصة خلف الشكل</span>
-            <h3>القطعة لا تبدأ من المنتج… بل من الزخرفة.</h3>
-            <p>مصادر الإلهام في أثر تمتد من الميداليات الهندسية والنجوم الثمانية وتكوينات الأرابيسك التي صنعت حضورًا بصريًا خالدًا في العمارة والفنون الإسلامية.</p>
-            <div class="motif-ribbon">
-              <div>مستوحاة من الزخرفة</div>
-              <div>مهيأة للبيت الحديث</div>
-              <div>مناسبة للإهداء</div>
-            </div>
-          </article>
-        </div>
-        <div class="curated-small">
-          <article class="textural-card reveal delay-2" style="min-height:258px">
-            <img src="assets/round-rosette.webp" alt="وردة زخرفية دائرية">
-            <div class="overlay-copy">
-              <small>زخرفة</small>
-              <h3>تناظر يلفت النظر.</h3>
-            </div>
-          </article>
-          <article class="textural-card reveal delay-3" style="min-height:258px">
-            <img src="assets/mirror-blue.webp" alt="مرآة إطار أزرق">
-            <div class="overlay-copy">
-              <small>مرآة</small>
-              <h3>لون عميق ولمعة هادئة.</h3>
-            </div>
-          </article>
-          <article class="textural-card reveal delay-3" style="min-height:258px">
-            <img src="assets/star-crimson.webp" alt="نجمة زخرفية حمراء">
-            <div class="overlay-copy">
-              <small>تفصيلة</small>
-              <h3>نقش حاد ودفء بصري.</h3>
-            </div>
-          </article>
-          <article class="textural-card reveal delay-4" style="min-height:258px">
-            <img src="assets/flower-small.webp" alt="وردة زخرفية من أثر">
-            <div class="overlay-copy">
-              <small>قطعة صغيرة</small>
-              <h3>قطعة صغيرة… حضورها كبير.</h3>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="craft" class="section craft-section">
     <div class="container craft-grid">
       <div class="craft-intro reveal">
@@ -1370,74 +1019,21 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     </div>
   </section>
 
-  <section id="collection" class="section athar-edition" aria-label="مختارات من أثر">
-    <div class="af-space" role="group" aria-label="اسحب لتصفّح القطع أو استخدم السهمين ثم اضغط لعرض التفاصيل" tabindex="0">
-      <div class="af-shadows" aria-hidden="true"></div>
-      <div class="af-world"></div>
-      <canvas class="af-canvas" aria-hidden="true"></canvas>
-    </div>
-    <div class="af-heading">
-      <div class="af-kicker"><span class="af-label">دفتر أثر</span><span class="af-edition-mark">مختارات المجموعة</span></div>
-      <div class="af-editorial"><span class="af-editorial-note">من روح الزخرفة</span><p>فنّ التفاصيل<span aria-hidden="true">.</span></p></div>
-      <div class="af-info" aria-live="polite" aria-atomic="true">
-        <h2 class="af-title"><button type="button" class="af-open" aria-haspopup="dialog"></button></h2>
-        <p class="af-desc"></p>
-      </div>
-      <a class="af-link" href="products.html">اكتشف المجموعة كاملة
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M20 4 5 19m0-12v12h12"/></svg>
-      </a>
-    </div>
-    <div class="af-nav" role="group" aria-label="التحكم في عرض القطع">
-      <button class="af-play" type="button" aria-pressed="true" aria-label="الحركة التلقائية" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path class="af-stop" d="M5 3h3v14H5zm7 0h3v14h-3z"/><path class="af-start" d="m5 2 12 8-12 8z"/></svg>
-      </button>
-      <span class="af-count af-current" aria-hidden="true"></span>
-      <div class="af-ticks"></div>
-      <span class="af-count af-total" aria-hidden="true"></span>
-      <span class="af-hint" aria-hidden="true"><svg viewBox="0 0 36 14" fill="none" stroke="currentColor"><path d="M1 7h34m-5-5 5 5-5 5M6 2 1 7l5 5"/></svg>اسحب للتصفّح</span>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:24px">
+  <section class="section inspiration-section" style="padding-top:24px">
     <div class="container">
-      <div class="inspiration-grid">
-        <article class="quote-card reveal">
-          <img class="mark standalone-wordmark" src="assets/logo-transparent.png" alt="أثر">
-          <h3>هناك كثيرٌ من الحكايات عبر الزمن… وما يزال هناك المزيد منها ليُروى.</h3>
-          <p>
-            أثر ليست مجرد تسمية؛ بل وعد بصري بأن كل قطعة تحتفظ بجزء من ذاكرة الفن، وتعيده إلى الحياة داخل البيت المعاصر في صورة أهدأ، وأقرب، وأكثر دفئًا.
-          </p>
-        </article>
-        <article class="inspiration-card reveal delay-1">
-          <img src="assets/star-tile.webp" alt="قطعة زخرفية مستوحاة من الميداليات الهندسية">
-          <div class="inspiration-copy">
-            <span class="eyebrow">مصادر الإلهام</span>
-            <h3>تصميم يصلح للتراث… ويصلح أن يعيش اليوم.</h3>
-            <p>من المعابد المصرية إلى فنون العمارة الإسلامية، تتنوع صفحات التاريخ وتبقى التفاصيل الجميلة مصدر إلهام دائم.</p>
-            <ul>
-              <li>نقوش هندسية مستلهمة من تاريخ الفنون.</li>
-              <li>دوائر متناظرة وتكرارات هندسية فريدة.</li>
-              <li>ذهبٌ وأزرق وألوان تحمل دفء الحكاية.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="cta-panel">
-    <div class="container">
-      <div class="cta-box reveal">
-        <div>
-          <span class="eyebrow" style="color:#b8c6c3">تواصل / استفسار</span>
-          <h2>هل لديك قطعة أعجبتك؟</h2>
-          <p>أضفها إلى قائمة الاستفسار، ثم انسخ الرسالة الجاهزة وتواصل مع أثر عبر إنستجرام لمعرفة السعر والتوفر والتفاصيل.</p>
+      <article class="inspiration-card reveal delay-1">
+        <img src="assets/star-tile.webp" alt="قطعة زخرفية مستوحاة من الميداليات الهندسية">
+        <div class="inspiration-copy">
+          <span class="eyebrow">مصادر الإلهام</span>
+          <h3>تصميم يصلح للتراث… ويصلح أن يعيش اليوم.</h3>
+          <p>من المعابد المصرية إلى فنون العمارة الإسلامية، تتنوع صفحات التاريخ وتبقى التفاصيل الجميلة مصدر إلهام دائم.</p>
+          <ul>
+            <li>نقوش هندسية مستلهمة من تاريخ الفنون.</li>
+            <li>دوائر متناظرة وتكرارات هندسية فريدة.</li>
+            <li>ذهبٌ وأزرق وألوان تحمل دفء الحكاية.</li>
+          </ul>
         </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <button id="ctaCart" class="solid-btn">افتح قائمة الاستفسار</button>
-          <a class="outline-btn" style="color:#faf0e2;border-color:rgba(255, 249, 237, .18);background:rgba(255, 249, 237, .04)" href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">زيارة إنستجرام ↗</a>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 </main>
@@ -1456,16 +1052,15 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
         <div class="footer-links">
           <a href="#home">الرئيسية</a>
           <a href="#heritage">الهوية</a>
+          <a href="#ornament-journey">الهوية</a>
           <a href="products.html">المجموعة</a>
         </div>
       </div>
       <div>
         <h4>المحتوى</h4>
         <div class="footer-links">
-          <a href="#hallway">ممرّ أثر</a>
           <a href="#craft">رحلة القطعة</a>
-          <a href="#contact">تواصل</a>
-          <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">إنستجرام</a>
+          <a id="contact" href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">إنستجرام</a>
           <a href="admin.html" title="لوحة إدارة العرض التجريبية">لوحة التحكم</a>
         </div>
       </div>
@@ -1480,20 +1075,6 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     </div>
   </div>
 <p class="photo-credits" style="margin:14px 0 0;color:#5a696e;font-size:10px;line-height:2">صور المعابد والزخارف للإلهام البصري وليست توثيقًا لمصدر صناعة المنتجات. الصور: <a href="https://unsplash.com/photos/ancient-egyptian-temple-columns-with-intricate-hieroglyphic-carvings-N_2I-Gae5oM" target="_blank" rel="noopener">Philipp Renner</a>، <a href="https://unsplash.com/photos/a-large-building-that-has-a-lot-of-carvings-on-it-8IQgp-l6r8E" target="_blank" rel="noopener">Martijn Vonk</a>، <a href="https://unsplash.com/photos/the-columns-of-the-temple-are-decorated-with-egyptian-writing-e6PQHDHmQSw" target="_blank" rel="noopener">Jordi Orts Segalés</a>، <a href="https://unsplash.com/photos/intricate-geometric-patterns-in-islamic-architectural-design-hRg3qblheoU" target="_blank" rel="noopener">NYPL / Unsplash</a>.</p>
-<details class="ap-credits">
-  <summary>مصادر صور ممرّ أثر</summary>
-  <p>صور جامع أحمد بن طولون من ويكيميديا كومنز. صوّر
-    <a href="https://commons.wikimedia.org/wiki/File:Hanging_Lamps_and_Arches_Inside_Ahmad_Ibn_Tulun_Mosque.jpg">Sphotography13 الرواق</a>
-    و<a href="https://commons.wikimedia.org/wiki/File:Central_Dome_and_Arcades_of_Ahmad_Ibn_Tulun_Mosque.jpg">الصحن</a>،
-    وصوّر R Prazeres
-    <a href="https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_window_DSCF3571.jpg">النافذة</a>
-    و<a href="https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_arch_stucco_DSCF3626.jpg">النقش النباتي</a>
-    و<a href="https://commons.wikimedia.org/wiki/File:Ibn_Tulun_Mosque_arch_stucco_DSCF3666.jpg">النقش الهندسي</a>.
-    صورة <a href="https://commons.wikimedia.org/wiki/File:Arches_of_the_Ibn_Tulun_Mosque_in_Cairo.jpg">العقود الختامية بعدسة Michal Huniewicz</a>.
-    حُوّلت الصور إلى WebP وتُعرض باقتصاص متجاوب بموجب ترخيص <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
-  <p>صور الجامع مثال للإلهام من العمارة الإسلامية. الزهرة من مراجع أثر، والرسم يوضّح طريقة استكمال النقش.</p>
-</details>
-
 </footer>
 
 <div id="overlay" class="overlay" aria-hidden="true"></div>
@@ -1528,9 +1109,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
   <a href="#home">الرئيسية</a>
   <a href="#ornament-journey">الهوية</a>
   <a href="products.html">المجموعة</a>
-  <a href="#hallway">ممرّ أثر</a>
   <a href="#craft">رحلة القطعة</a>
-  <a href="#contact">تواصل</a>
+  <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">تواصل</a>
 </div>
 <div id="toast" class="toast" role="status"></div>
 
@@ -1563,7 +1143,7 @@ function closeAll(){closeCart(false);closeDialog(false);toggleOverlay(false)}
 $('#categoryTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]'); if(!b) return; filter=b.dataset.filter; document.querySelectorAll('.chip-btn').forEach(x=>x.classList.toggle('active',x===b)); renderProducts()})
 $('#productsGrid')?.addEventListener('click',e=>{const fav=e.target.closest('[data-fav]'), add=e.target.closest('[data-add]'), det=e.target.closest('[data-detail]'); if(fav){const id=fav.dataset.fav; favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem('athar.favorites.v1',JSON.stringify([...favorites]))}catch(e){} renderProducts(); showToast(favorites.has(id)?'تمت الإضافة للمفضلة':'أُزيلت من المفضلة')} else if(add) addToCart(add.dataset.add); else if(det) showDialog(det.dataset.detail);})
 $('#productsGrid')?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-detail]')){e.preventDefault();showDialog(e.target.dataset.detail)}})
-$('#openCart').onclick=showCart; $('#ctaCart').onclick=showCart; $('#closeCart').onclick=()=>closeCart(); $('#closeDialog').onclick=()=>closeDialog(); $('#overlay').onclick=()=>{closeAll();closeMenu()};
+$('#openCart').onclick=showCart; $('#closeCart').onclick=()=>closeCart(); $('#closeDialog').onclick=()=>closeDialog(); $('#overlay').onclick=()=>{closeAll();closeMenu()};
 $('#dialogAdd').onclick=()=>{addToCart(selected.id); showCart()}
 $('#cartItems').addEventListener('click',e=>{const plus=e.target.closest('[data-plus]'), minus=e.target.closest('[data-minus]'); if(plus) cart[plus.dataset.plus]++; if(minus){cart[minus.dataset.minus]--; if(cart[minus.dataset.minus]<=0) delete cart[minus.dataset.minus]} renderCart()})
 $('#copyInquiry').onclick=async()=>{const entries=Object.entries(cart); if(!entries.length){showToast('أضف قطعة واحدة على الأقل'); return} const message='مرحبًا أثر، أود الاستفسار عن القطع التالية:\n'+entries.map(([id,q],i)=>`${i+1}- ${products.find(p=>p.id===id).name} × ${q}`).join('\n')+'\nهل يمكن معرفة الأسعار والتوفر؟'; try{await navigator.clipboard.writeText(message); showToast('تم نسخ تفاصيل الاستفسار')}catch{showToast('تعذر النسخ؛ يمكن إرسال لقطة من القائمة')}}
@@ -1588,7 +1168,7 @@ async function initializeCatalog(){
     if(!data||!Array.isArray(data.products))throw new Error('Invalid catalog');
     const cleanImage=v=>typeof v==='string' && (/^assets\/[a-zA-Z0-9._/-]+$/.test(v)||/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(v)||/^https:\/\//.test(v))?v:'assets/round-rosette.webp';
     products=data.products.filter(p=>p&&typeof p.name==='string'&&p.id).map(p=>({...p,image:cleanImage(p.image)}));
-    settings=data.settings||{};window.__atharCollectionSettings=settings;
+    settings=data.settings||{};
     if(settings.heroTitle&&$('#siteHeroTitle'))$('#siteHeroTitle').textContent=settings.heroTitle;
     if(settings.heroDescription&&$('#siteHeroDescription'))$('#siteHeroDescription').textContent=settings.heroDescription;
     if(settings.heroEyebrow&&$('#siteHeroEyebrow'))$('#siteHeroEyebrow').textContent=settings.heroEyebrow;
@@ -1602,50 +1182,6 @@ async function initializeCatalog(){
 }
 window.__atharCatalogReady=initializeCatalog();
 
-
-// Original scroll-driven photo expansion and split Arabic title inspired by the Halde template.
-(function(){
-  const section=document.querySelector('.halde-reveal');
-  const viewport=document.querySelector('[data-halde-viewport]');
-  const manifesto=document.querySelector('[data-word-manifesto]');
-  const statement=document.querySelector('[data-lightup-text]');
-  if(!section||!viewport||!statement)return;
-  const raw=statement.textContent.trim();
-  statement.replaceChildren(...raw.split(/\s+/).flatMap((word,index)=>{
-    const span=document.createElement('span');
-    span.className='word'+(index===9||index===15?' accent-word':'');
-    span.textContent=word;
-    return index===0?[span]:[document.createTextNode(' '),span];
-  }));
-  const words=[...statement.querySelectorAll('.word')];
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp=(n)=>Math.max(0,Math.min(1,n));
-  let ticking=false,lastLit=0;
-  function update(){
-    ticking=false;
-    if(motion.matches){viewport.style.setProperty('--expand','1');viewport.style.setProperty('--fx-progress','1');words.forEach(w=>w.classList.add('lit'));return}
-    const rect=section.getBoundingClientRect();
-    const pinTop=parseFloat(getComputedStyle(viewport).top)||0;
-    const distance=Math.max(1,rect.height-viewport.getBoundingClientRect().height);
-    const progress=clamp((pinTop-rect.top)/distance);
-    const expanded=clamp((progress-.035)/.845);
-    viewport.style.setProperty('--expand',expanded.toFixed(4));
-    viewport.style.setProperty('--fx-progress',progress.toFixed(4));
-    const m=manifesto.getBoundingClientRect();
-    const rp=clamp((innerHeight*.82-m.top)/(m.height*.65+innerHeight*.2));
-    const count=Math.floor(rp*words.length+0.1);
-    if(count!==lastLit){
-      if(count>lastLit){for(let i=Math.max(0,lastLit);i<count;i++)words[i].classList.add('lit')}
-      else{for(let i=lastLit-1;i>=count;i--)words[i].classList.remove('lit')}
-      lastLit=count;
-    }
-  }
-  function schedule(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule,{passive:true});
-  motion.addEventListener?.('change',schedule);
-  schedule();
-})();
 
 // Scroll-driven parallax: position and opacity are derived from scroll, not timers.
 (function(){

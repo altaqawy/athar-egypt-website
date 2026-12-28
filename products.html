@@ -171,11 +171,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .inspiration-copy p{margin:0;color:#5a696e;line-height:2.25;font-size:14px}
 .inspiration-copy ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px}
 .inspiration-copy li{padding:12px 14px;border-radius:16px;background:#faf0e2;color:#5A696E;font-size:12px}
-.cta-panel{padding:0 0 105px}
-.cta-box{background:linear-gradient(135deg,#5A696E,#5A696E);color:#faf0e2;border-radius:34px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
-.cta-box:after{content:'';position:absolute;left:-70px;bottom:-80px;width:250px;height:250px;background:radial-gradient(circle,rgba(184, 198, 195, .15),transparent 72%)}
-.cta-box h2{margin:8px 0 10px;font:400 clamp(36px,4vw,62px)/1.2 var(--serif)}
-.cta-box p{margin:0;color:#F0DFCD;line-height:2.2;font-size:14px;max-width:560px}
 .footer{padding:68px 0 28px;background:#5A696E;color:#faf0e2}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:38px}
 .footer-brand .brand-symbol{background:rgba(255, 249, 237, .03);border-color:rgba(255, 249, 237, .08)}
@@ -183,6 +178,8 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .footer p,.footer a{color:#F0DFCD;font-size:12px;line-height:2.3}
 .footer a:hover{color:#fff9ed}
 .footer-links{display:grid;gap:8px}
+@media(min-width:861px){.footer-links a[href$="#ornament-journey"]{display:none}}
+@media(max-width:860px){.footer-links a[href$="#heritage"]{display:none}}
 .footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid rgba(255, 249, 237, .08);padding-top:20px;color:#5a696e;font-size:11px}
 .overlay{position:fixed;inset:0;background:rgba(90,105,110, .5);opacity:0;pointer-events:none;transition:.25s;z-index:80}.overlay.active{opacity:1;pointer-events:auto}
 .drawer{position:fixed;left:0;top:0;height:100vh;width:min(410px,100vw);background:#faf0e2;transform:translateX(-100%);transition:transform .32s cubic-bezier(.22,.84,.26,.99);z-index:90;display:flex;flex-direction:column;box-shadow:30px 0 60px rgba(90,105,110, .12)}
@@ -215,7 +212,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .hero-logo-panel{gap:14px}.hero-copy h1{font-size:48px}.hero-copy p{font-size:13px}.hero-meta,.feature-grid,.curated-small,.footer-grid{grid-template-columns:1fr}
   .hero-visual{grid-template-columns:1fr}.hero-main-card{min-height:440px}.hero-side-stack{grid-template-columns:1fr 1fr;grid-template-rows:none}.hero-side-card{min-height:210px}
   .section{padding:82px 0}.section-head{flex-direction:column;align-items:flex-start}.section-head h2{font-size:42px}
-  .products-grid,.inspiration-card{grid-template-columns:1fr}.inspiration-card{display:block}.cta-box{grid-template-columns:1fr;padding:34px 24px}
+  .products-grid,.inspiration-card{grid-template-columns:1fr}.inspiration-card{display:block}
   .product-dialog{grid-template-columns:1fr;max-height:88vh;overflow:auto}.product-dialog img{max-height:42vh}
   .mobile-nav{display:grid;gap:10px;position:fixed;top:0;right:0;width:min(340px,100vw);height:100vh;background:#faf0e2;transform:translateX(100%);transition:transform .28s;z-index:91;padding:88px 22px 24px;box-shadow:-26px 0 50px rgba(90,105,110, .12)}
   .mobile-nav.active{transform:translateX(0)}
@@ -226,7 +223,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .container{width:calc(100% - 28px)}
   .topbar{padding:0 14px;text-align:center;line-height:1.4;height:auto;min-height:36px}
   .brand-text strong{font-size:24px}.brand-text span{letter-spacing:.18em}.brand-symbol{width:48px;height:48px;padding:8px;border-radius:15px}
-  .hero-copy h1{font-size:42px}.story-card h3,.inspiration-copy h3,.quote-card h3{font-size:34px}.feature-card,.story-card,.quote-card,.filter-panel,.cta-box,.hero-copy{border-radius:24px}
+  .hero-copy h1{font-size:42px}.story-card h3,.inspiration-copy h3,.quote-card h3{font-size:34px}.feature-card,.story-card,.quote-card,.filter-panel,.hero-copy{border-radius:24px}
   .solid-btn,.outline-btn{width:100%}.hero-actions{flex-direction:column;align-items:stretch}.hero-meta{gap:10px}.meta-card{padding:14px}
   .products-grid{grid-template-columns:1fr}.drawer{width:100vw}.footer-bottom{flex-direction:column;align-items:flex-start}
 }
@@ -371,7 +368,7 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
 .motif-before,.motif-after{bottom:8%;font-weight:700}
 @media(min-width:861px) and (max-width:1180px){.hero-grid{grid-template-columns:1fr 1fr}.hero-visual{grid-template-columns:1fr .5fr}.hero-main-card{min-height:520px}.hero-side-card{min-height:252px}.hero-copy h1{font-size:clamp(42px,4.7vw,62px)}}
 @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero-visual{grid-template-columns:1fr .55fr}.hero-main-card{min-height:480px}.hero-side-stack{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.hero-side-card{min-height:230px}.section{padding:68px 0}.museum-sticky{height:100svh}}
-@media(max-width:600px){.hero{padding-top:10px}.container{width:calc(100% - 28px)}.header-inner{display:flex;gap:8px;height:70px}.header .nav-actions{gap:6px}.header .ghost-btn{width:40px;height:40px}.hero-visual{grid-template-columns:1fr 1fr;gap:8px}.hero-main-card{min-height:270px;grid-column:1/3}.hero-side-stack{grid-column:1/3;grid-template-columns:1fr 1fr;grid-template-rows:170px;gap:8px}.hero-side-card{min-height:170px}.hero-copy h1{font-size:clamp(35px,9.5vw,48px)!important;line-height:1.36}.hero-meta{gap:12px}.hero-copy,.hero-copy.reveal{padding:18px 2px 26px}.museum-sticky{min-height:540px}.museum-heading h2{font-size:clamp(34px,10vw,45px)}.museum-object{width:72vw;top:54%}.museum-note{bottom:5%;right:5%;left:5%}.museum-note h3{font-size:24px}.motif-view{width:100%;aspect-ratio:1}.motif-view-label{padding:6px 9px;font-size:10px}.motif-key{gap:12px}.section-head h2{font-size:clamp(32px,9vw,44px)}.product-dialog{width:calc(100% - 16px)}.dialog-info{padding:24px}.cta-box{padding:30px 20px}.feature-grid{gap:14px}.architecture-card figcaption{right:18px;left:18px}.architecture-card figcaption strong{font-size:29px}}
+@media(max-width:600px){.hero{padding-top:10px}.container{width:calc(100% - 28px)}.header-inner{display:flex;gap:8px;height:70px}.header .nav-actions{gap:6px}.header .ghost-btn{width:40px;height:40px}.hero-visual{grid-template-columns:1fr 1fr;gap:8px}.hero-main-card{min-height:270px;grid-column:1/3}.hero-side-stack{grid-column:1/3;grid-template-columns:1fr 1fr;grid-template-rows:170px;gap:8px}.hero-side-card{min-height:170px}.hero-copy h1{font-size:clamp(35px,9.5vw,48px)!important;line-height:1.36}.hero-meta{gap:12px}.hero-copy,.hero-copy.reveal{padding:18px 2px 26px}.museum-sticky{min-height:540px}.museum-heading h2{font-size:clamp(34px,10vw,45px)}.museum-object{width:72vw;top:54%}.museum-note{bottom:5%;right:5%;left:5%}.museum-note h3{font-size:24px}.motif-view{width:100%;aspect-ratio:1}.motif-view-label{padding:6px 9px;font-size:10px}.motif-key{gap:12px}.section-head h2{font-size:clamp(32px,9vw,44px)}.product-dialog{width:calc(100% - 16px)}.dialog-info{padding:24px}.feature-grid{gap:14px}.architecture-card figcaption{right:18px;left:18px}.architecture-card figcaption strong{font-size:29px}}
 @media(max-width:360px){.brand-minimal .brand-wordmark{width:55px}.hero-copy h1{font-size:34px!important}.museum-heading h2{font-size:33px}.museum-note p{font-size:10px}.hero-side-stack{grid-template-rows:145px}.hero-side-card{min-height:145px}}
 
 
@@ -445,7 +442,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   main#home>.halde-manifesto{order:4}
   main#home>#ornament-journey{order:5}
   main#home>.craft-section{order:7}
-  main#home>#contact{order:10}
   main#home>.feature-belt{display:none!important}
   main#home>#museum,main#home>.architectural-gallery{display:none!important}
   main#home>.section:not(#collection):not(#ornament-journey):not(.feature-belt):not(.craft-section){order:6}
@@ -542,10 +538,6 @@ img{display:block;max-width:100%;width:100%;object-fit:cover}
   .quote-card h3{font-size:32px!important}
   .quote-card p{font-size:12px}
   .inspiration-card{display:none!important}
-  .cta-panel{padding:0 0 60px!important}
-  .cta-box{padding:28px 22px!important;border-radius:21px}
-  .cta-box h2{font-size:37px}
-  .cta-box p{font-size:12px}
   .footer{padding:46px 0 18px}
   .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding-bottom:25px}
   .footer-grid>.footer-brand{grid-column:1 / -1}
@@ -730,7 +722,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 .topbar{font-size:13px;line-height:1.5;padding:4px 12px;height:auto;min-height:36px;text-align:center}
 .solid-btn,.outline-btn,.chip-btn{font-size:15px;line-height:1.5}
 .eyebrow,.hero-copy .eyebrow,.section-head .eyebrow,.motif-stage-copy .eyebrow{font-size:13px!important;line-height:1.5;letter-spacing:normal}
-.hero-copy p,.section-head p,.story-card p,.filter-panel p,.feature-card p,.inspiration-copy p,.quote-card p,.cta-box p,.dialog-info p,.motif-intro-copy p,.motif-text p,.step p{font-size:15px;line-height:1.85}
+.hero-copy p,.section-head p,.story-card p,.filter-panel p,.feature-card p,.inspiration-copy p,.quote-card p,.dialog-info p,.motif-intro-copy p,.motif-text p,.step p{font-size:15px;line-height:1.85}
 .hero-meta .meta-card strong{font-size:15px;line-height:1.5}
 .hero-meta .meta-card span{font-size:13px;line-height:1.75}
 .product-title{font-size:19px;line-height:1.5}
@@ -954,7 +946,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <a href="./#heritage">الهوية</a>
       <a href="#collection">المجموعة</a>
       <a href="./#craft">رحلة القطعة</a>
-      <a href="#contact">تواصل</a>
+      <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">تواصل</a>
     </nav>
     <div class="nav-actions">
       <button id="openCart" class="ghost-btn" aria-label="قائمة الاستفسار">
@@ -995,20 +987,6 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
         <div id="productsGrid" class="products-grid"></div>
       </div>
     </div>
-  </section><section id="contact" class="cta-panel">
-    <div class="container">
-      <div class="cta-box reveal">
-        <div>
-          <span class="eyebrow" style="color:#b8c6c3">تواصل / استفسار</span>
-          <h2>هل لديك قطعة أعجبتك؟</h2>
-          <p>أضفها إلى قائمة الاستفسار، ثم انسخ الرسالة الجاهزة وتواصل مع أثر عبر إنستجرام لمعرفة السعر والتوفر والتفاصيل.</p>
-        </div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <button id="ctaCart" class="solid-btn">افتح قائمة الاستفسار</button>
-          <a class="outline-btn" style="color:#faf0e2;border-color:rgba(255, 249, 237, .18);background:rgba(255, 249, 237, .04)" href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">زيارة إنستجرام ↗</a>
-        </div>
-      </div>
-    </div>
   </section></main>
 
 <footer class="footer">
@@ -1025,6 +1003,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
         <div class="footer-links">
           <a href="./#home">الرئيسية</a>
           <a href="./#heritage">الهوية</a>
+          <a href="./#ornament-journey">الهوية</a>
           <a href="#collection">المجموعة</a>
         </div>
       </div>
@@ -1032,8 +1011,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
         <h4>المحتوى</h4>
         <div class="footer-links">
           <a href="./#craft">رحلة القطعة</a>
-          <a href="#contact">تواصل</a>
-          <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">إنستجرام</a>
+          <a id="contact" href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">إنستجرام</a>
           <a href="admin.html" title="لوحة إدارة العرض التجريبية">لوحة التحكم</a>
         </div>
       </div>
@@ -1080,10 +1058,10 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 <div id="mobileNav" class="mobile-nav">
   <button id="closeMenu" class="menu-close" aria-label="إغلاق القائمة">×</button>
   <a href="./#home">الرئيسية</a>
-  <a href="#ornament-journey">الهوية</a>
+  <a href="./#ornament-journey">الهوية</a>
   <a href="#collection">المجموعة</a>
   <a href="./#craft">رحلة القطعة</a>
-  <a href="#contact">تواصل</a>
+  <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">تواصل</a>
 </div>
 <div id="toast" class="toast" role="status"></div>
 
@@ -1116,7 +1094,7 @@ function closeAll(){closeCart(false);closeDialog(false);toggleOverlay(false)}
 $('#categoryTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]'); if(!b) return; filter=b.dataset.filter; document.querySelectorAll('.chip-btn').forEach(x=>x.classList.toggle('active',x===b)); renderProducts()})
 $('#productsGrid')?.addEventListener('click',e=>{const fav=e.target.closest('[data-fav]'), add=e.target.closest('[data-add]'), det=e.target.closest('[data-detail]'); if(fav){const id=fav.dataset.fav; favorites.has(id)?favorites.delete(id):favorites.add(id);try{localStorage.setItem('athar.favorites.v1',JSON.stringify([...favorites]))}catch(e){} renderProducts(); showToast(favorites.has(id)?'تمت الإضافة للمفضلة':'أُزيلت من المفضلة')} else if(add) addToCart(add.dataset.add); else if(det) showDialog(det.dataset.detail);})
 $('#productsGrid')?.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-detail]')){e.preventDefault();showDialog(e.target.dataset.detail)}})
-$('#openCart').onclick=showCart; $('#ctaCart').onclick=showCart; $('#closeCart').onclick=()=>closeCart(); $('#closeDialog').onclick=()=>closeDialog(); $('#overlay').onclick=()=>{closeAll();closeMenu()};
+$('#openCart').onclick=showCart; $('#closeCart').onclick=()=>closeCart(); $('#closeDialog').onclick=()=>closeDialog(); $('#overlay').onclick=()=>{closeAll();closeMenu()};
 $('#dialogAdd').onclick=()=>{addToCart(selected.id); showCart()}
 $('#cartItems').addEventListener('click',e=>{const plus=e.target.closest('[data-plus]'), minus=e.target.closest('[data-minus]'); if(plus) cart[plus.dataset.plus]++; if(minus){cart[minus.dataset.minus]--; if(cart[minus.dataset.minus]<=0) delete cart[minus.dataset.minus]} renderCart()})
 $('#copyInquiry').onclick=async()=>{const entries=Object.entries(cart); if(!entries.length){showToast('أضف قطعة واحدة على الأقل'); return} const message='مرحبًا أثر، أود الاستفسار عن القطع التالية:\n'+entries.map(([id,q],i)=>`${i+1}- ${products.find(p=>p.id===id).name} × ${q}`).join('\n')+'\nهل يمكن معرفة الأسعار والتوفر؟'; try{await navigator.clipboard.writeText(message); showToast('تم نسخ تفاصيل الاستفسار')}catch{showToast('تعذر النسخ؛ يمكن إرسال لقطة من القائمة')}}

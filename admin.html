@@ -68,8 +68,6 @@ h1,h2,h3,.page-title,.card-title{font-family:var(--serif)}
 ::selection{background:#DCE5E1;color:#26383D}
 
 </style>
-<link rel="stylesheet" href="assets/athar-picks-admin.css">
-<script type="module" src="assets/athar-picks-admin.js"></script>
 </head>
 <body>
 <div class="layout">
@@ -78,7 +76,6 @@ h1,h2,h3,.page-title,.card-title{font-family:var(--serif)}
   <nav class="nav" id="sideNav">
     <button type="button" class="active" data-view="overview">◈ لوحة المعلومات</button>
     <button type="button" data-view="products">◉ إدارة المنتجات</button>
-    <button type="button" data-view="featured">◇ مختارات الرئيسية</button>
     <button type="button" data-view="media">▣ مكتبة الصور</button>
     <button type="button" data-view="content">✎ محتوى الصفحة</button>
     <button type="button" data-view="publish">↥ النشر والنسخ</button>
@@ -106,49 +103,6 @@ h1,h2,h3,.page-title,.card-title{font-family:var(--serif)}
   <section class="view" id="view-products">
     <div class="panel"><div class="panel-heading"><div><h2>المنتجات</h2><p>أضف أو عدّل أو أخفِ القطع، وغيّر الصور والأسعار والتصنيف</p></div><button class="btn primary" id="addProduct" type="button">+ منتج جديد</button></div>
       <div class="search-row"><input id="search" placeholder="ابحث باسم القطعة أو وصفها…" aria-label="البحث في المنتجات"><select id="filterCategory"><option value="all">كل الفئات</option><option value="mirror">المرايا</option><option value="ornament">الزخارف</option><option value="frame">الإطارات</option></select><select id="filterVisible" aria-label="تصفية الحالة"><option value="all">الظاهرة والمخفية</option><option value="visible">المنتجات الظاهرة</option><option value="hidden">المنتجات المخفية</option></select></div><div id="productRows" class="product-table"></div>
-    </div>
-  </section>
-
-  <section class="view" id="view-featured">
-    <div class="panel">
-      <div class="panel-heading">
-        <div><h2>مختارات الصفحة الرئيسية</h2>
-          <p>اختاري القطع واسحبيها لترتيب ظهورها في المشهد</p>
-        </div>
-        <a class="btn primary" href="index.html?preview=1#collection" target="_blank" rel="noopener">معاينة المشهد ↗</a>
-      </div>
-      <div class="picks-layout">
-        <div>
-          <div class="picks-count"><label for="picksCount">عدد القطع المعروضة</label><select id="picksCount"></select></div>
-          <ol id="picksOrder" aria-label="ترتيب الظهور"></ol>
-          <p id="picksEmpty" hidden>أضيفي قطعة ظاهرة من إدارة المنتجات أو اختاري قطعة من القائمة أدناه</p>
-          <label class="field" for="picksAdd"><span>إضافة قطعة للمشهد</span>
-            <select id="picksAdd"></select>
-          </label>
-          <small class="admin-muted">الإزالة من هنا تخص الصفحة الرئيسية فقط ولا تغيّر ترتيب المجموعة الكاملة</small>
-        </div>
-        <div>
-          <label class="switch-field"><span><strong>الحركة التلقائية</strong><small>تتوقف عند اختيار تقليل الحركة في الجهاز</small></span>
-            <input type="checkbox" id="homeGlideAuto">
-          </label>
-          <div class="picks-sliders">
-            <label>سرعة الحركة <output for="homeGlideSpeed"></output>
-              <input type="range" step="1" id="homeGlideSpeed" aria-label="سرعة الحركة">
-            </label>
-            <label>المسافة بين القطع <output for="homeGlideSpacing"></output>
-              <input type="range" step="1" id="homeGlideSpacing" aria-label="المسافة بين القطع">
-            </label>
-            <label>عمق المشهد <output for="homeGlideDepth"></output>
-              <input type="range" step="1" id="homeGlideDepth" aria-label="عمق المشهد">
-            </label>
-          </div>
-          <div class="picks-help">
-            <strong id="picksSaved" role="status">كل تعديل يُحفظ في مسودتك على هذا الجهاز</strong>
-            <p>افتحي المعاينة لرؤية الترتيب والحركة ثم صدّري ملف الكتالوج من تبويب النشر والنسخ</p>
-            <button type="button" class="btn" data-view="publish">النشر والنسخ</button>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 

@@ -1,0 +1,27 @@
+.room-link{white-space:nowrap}
+.room-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:52px;padding:0 22px;border:1px solid #5a696e88;border-radius:999px;
+  color:#4d6066;background:#fff9ed80;font-size:15px;line-height:1.5;font-weight:700;
+  transition:background-color .2s,border-color .2s;
+}
+.room-cta:hover,.room-cta:focus-visible{background:#fff9ed;border-color:#5a696e}
+.hero-actions>.outline-btn{background:transparent;border-color:transparent;padding-inline:4px}
+.piece-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.piece-actions>*{flex:auto;white-space:nowrap;padding-inline:14px}
+@media(min-width:861px) and (max-width:1100px){
+  .header .nav{gap:14px;font-size:14px}
+  .hero-actions{gap:10px}
+  .hero-actions>.solid-btn,.hero-actions>.room-cta{padding-inline:16px}
+}
+@media(max-width:860px){
+  .hero-actions .room-cta{min-height:43px;padding:0 18px;font-size:14px}
+  .hero-actions .room-cta svg{width:18px;height:18px}
+  .piece-actions>*{min-height:46px;flex:1 1 auto;width:auto;font-size:14px}
+  #productDialog .dialog-info{padding:20px}
+  #productDialog .dialog-info p{margin-bottom:10px}
+}
+@media(max-width:400px){
+  .hero .hero-actions>.solid-btn,.hero-actions .room-cta{padding-inline:15px!important}
+  .piece-actions>*{width:100%}
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#FAF0E2">
+  <title>أثر في بيتك | جرّب القطع على حائطك</title>
+  <meta name="description" content="استكشف قطع أثر في إضاءات مختلفة وجرّب القطعة التي تعجبك على صورة من بيتك.">
+  <link rel="preload" href="assets/fonts/ATHER-Naskh-VisualFix.woff2?v=20261216-vf2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/room/morning.webp" as="image">
+  <link rel="stylesheet" href="assets/room/studio.css">
+  <script type="module" src="assets/room/studio.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="dusk" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M7 16a5 5 0 1 1 10 0M12 4v3M5 7l2 2m10 0 2-2M2 12l2 .5m16 0 2-.5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/><path d="M17 2v6m-3-3h6m1 4v2m-1-1h2"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 18 5-5 4 4 5-6 5 5"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M2 9a2 2 0 0 1 2-2h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="basket" viewBox="0 0 24 24"><path d="M2 4h3l2.2 10h12l2.5-7H6"/><circle cx="9" cy="19" r="1.6"/><circle cx="18" cy="19" r="1.6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="return" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 4v6H10M4 10a8.5 8.5 0 1 1 1.2 7"/></symbol>
+    <symbol id="cancel" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <main class="studio" aria-label="أثر في بيتك">
+    <header class="heading">
+      <div class="identity">
+        <h1><img src="assets/logo-transparent.png" alt="أثر"><span>في بيتك</span></h1>
+        <p id="guide">اضغط على قطعة لاكتشافها</p>
+      </div>
+      <a class="back" id="back" href="./"><span>رجوع</span><svg><use href="#return"/></svg></a>
+    </header>
+    <div class="stage">
+      <div class="view" id="view">
+        <div id="example" role="group" aria-label="غرفة أثر التفاعلية">
+          <div class="room-layers" aria-hidden="true">
+            <img id="morning" src="assets/room/morning.webp" fetchpriority="high" alt="">
+            <img id="sunset" src="assets/room/sunset.webp" fetchpriority="low" alt="">
+            <img id="night" src="assets/room/night.webp" fetchpriority="low" alt="">
+          </div>
+          <div id="spots"></div>
+        </div>
+        <div id="personal" hidden>
+          <div id="photoSurface">
+            <img id="myPhoto" draggable="false" alt="صورة الحائط من جهازك">
+            <div class="photo-light" aria-hidden="true"></div>
+            <button type="button" id="placed" class="piece" aria-describedby="guide" aria-label="حرّك القطعة بالأسهم"></button>
+          </div>
+        </div>
+        <div id="notice" role="status"></div>
+        <div class="status" id="loading" role="status">جارٍ تجهيز الغرفة…</div>
+      </div>
+      <div class="tools">
+        <div class="tool-tabs" hidden>
+          <button type="button" id="sizeTool" aria-pressed="true">الحجم</button>
+          <button type="button" id="lightTool" aria-pressed="false">الإضاءة</button>
+        </div>
+        <div class="lighting" id="lighting" role="group" aria-label="إضاءة الغرفة">
+          <div class="day-choices">
+            <button data-time="0" type="button" aria-pressed="true"><svg><use href="#sun"/></svg>الصباح</button>
+            <button data-time="50" type="button" aria-pressed="false"><svg><use href="#dusk"/></svg>الغروب</button>
+            <button data-time="100" type="button" aria-pressed="false"><svg><use href="#moon"/></svg>الليل</button>
+          </div>
+          <input id="time" type="range" min="0" max="100" step="1" value="0" aria-label="وقت اليوم" aria-valuetext="الصباح">
+        </div>
+        <div id="sizeControls" class="scaling" hidden>
+          <button id="smaller" aria-label="تصغير" type="button">−</button>
+          <input id="size" dir="ltr" type="range" min="8" max="96" value="38" step="1" aria-label="حجم القطعة">
+          <button id="larger" aria-label="تكبير" type="button">+</button>
+          <button type="button" id="resetSize" aria-label="إعادة الحجم والموضع"><svg><use href="#reset"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <section class="selection" aria-label="القطعة المختارة">
+      <div class="selection-inner">
+        <div class="product">
+          <div class="thumb" id="thumb" aria-hidden="true"></div>
+          <div class="copy" aria-live="polite" aria-atomic="true">
+            <h2 id="name">أثر في بيتك</h2>
+            <p id="description"></p>
+          </div>
+          <button type="button" id="change" class="change" disabled aria-haspopup="dialog">
+            <svg><use href="#grid"/></svg>كل القطع
+          </button>
+        </div>
+        <div class="actions">
+          <button type="button" class="pill primary" id="try" disabled aria-haspopup="dialog">
+            <svg><use href="#photo"/></svg><span>جرّبها في بيتك</span>
+          </button>
+          <button type="button" class="pill" id="add" disabled><svg><use href="#basket"/></svg><span>أضف للاستفسار</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="chooser" aria-labelledby="chooseTitle">
+    <div class="dialog-heading">
+      <h2 id="chooseTitle">اختر قطعة من أثر</h2>
+      <button type="button" class="close" aria-label="إغلاق"><svg><use href="#cancel"/></svg></button>
+    </div>
+    <div id="choices"></div>
+  </dialog>
+  <dialog id="upload" aria-labelledby="uploadTitle" aria-describedby="privacy">
+    <div class="dialog-heading">
+      <h2 id="uploadTitle">جرّب القطعة على حائطك</h2>
+      <button type="button" class="close" aria-label="إغلاق"><svg><use href="#cancel"/></svg></button>
+    </div>
+    <p>اختر صورة واضحة للحائط من الأمام. حرّك القطعة بإصبعك وكبّرها أو صغّرها لتناسب المكان.</p>
+    <div class="upload-actions">
+      <button class="pill primary" type="button" id="pick"><svg><use href="#photo"/></svg>اختر صورة</button>
+      <button class="pill" type="button" id="shoot"><svg><use href="#camera"/></svg>صوّر الحائط</button>
+    </div>
+    <p id="privacy">الصورة تبقى على جهازك. الحجم والإضاءة في المعاينة تقريبيان.</p>
+    <p id="warning" role="alert" hidden></p>
+    <input id="file" type="file" accept="image/*" hidden>
+    <input id="cameraFile" type="file" capture="environment" accept="image/*" hidden>
+  </dialog>
+  <noscript>شغّل جافاسكريبت لاستكشاف الغرفة. <a href="products.html">العودة للمجموعة</a></noscript>
+</body>
+</html>

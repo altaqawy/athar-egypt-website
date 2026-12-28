@@ -694,6 +694,8 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
 #ornament-journey .motif-intro-copy p{line-height:1.9!important;max-width:650px}
 @media(max-width:860px){#ornament-journey .motif-intro-v7{padding-top:30px!important;padding-bottom:25px!important;min-height:0!important}#ornament-journey .motif-intro-copy h2{font-size:clamp(29px,7vw,40px)!important}#ornament-journey .motif-intro-copy p{font-size:16px!important}}
 </style><style id="athar-merged-journey">#ornament-journey{padding-top:0!important}.motif-merged-title{font-size:clamp(23px,3vw,42px);line-height:1.5;margin:8px 0 14px;color:#5A696E;text-wrap:balance}@media(max-width:860px){#ornament-journey .motif-stage-layout{padding-top:18px!important}.motif-merged-title{font-size:clamp(21px,5.5vw,29px);margin:5px 0 10px}#ornament-journey .motif-stage-copy{gap:5px!important}}</style><style id="athar-remove-intro-final">#ornament-journey .motif-intro-v7,#ornament-journey .motif-intro-copy,#ornament-journey .motif-intro-cue{display:none!important}#ornament-journey{padding-top:0!important;margin-top:0!important}</style>
+
+<link rel="stylesheet" href="assets/room/entry.css">
 </head>
 <body>
 
@@ -819,6 +821,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
       <a href="#home">الرئيسية</a>
       <a href="#heritage">الهوية</a>
       <a href="products.html">المجموعة</a>
+      <a href="room.html" class="room-link">أثر في بيتك</a>
       <a href="#craft">رحلة القطعة</a>
       <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">تواصل</a>
     </nav>
@@ -846,6 +849,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
         </p>
         <div class="hero-actions">
           <a href="products.html" class="solid-btn">استكشف القطع ↙</a>
+          <a href="room.html" class="room-link room-cta"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10a8 8 0 0 1 16 0v11M2 21h20M8 21V10a4 4 0 0 1 8 0v11M8 12h8M12 6v15"/></svg>أثر في بيتك</a>
           <a href="#craft" class="outline-btn">اعرف كيف تُصنع ↗</a>
         </div>
         <div class="hero-meta">
@@ -1100,7 +1104,10 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
     <p id="dialogDescription"></p>
     <p><b>الحالة:</b> متاح للاستفسار والطلب.</p>
     <p><b>السعر:</b> يُرسل عند الاستفسار.</p>
-    <button id="dialogAdd" class="solid-btn">أضف إلى قائمة الاستفسار ↙</button>
+    <div class="piece-actions">
+      <a id="tryPiece" href="room.html" class="room-link room-cta"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V10a8 8 0 0 1 16 0v11M2 21h20M8 21V10a4 4 0 0 1 8 0v11M8 12h8M12 6v15"/></svg>جرّبها في بيتك</a>
+      <button id="dialogAdd" class="solid-btn">أضف إلى قائمة الاستفسار ↙</button>
+    </div>
   </div>
 </div>
 
@@ -1109,6 +1116,7 @@ body :is(p,a,button,label,small,li,span,input,select,textarea){letter-spacing:no
   <a href="#home">الرئيسية</a>
   <a href="#ornament-journey">الهوية</a>
   <a href="products.html">المجموعة</a>
+  <a href="room.html" class="room-link">أثر في بيتك</a>
   <a href="#craft">رحلة القطعة</a>
   <a href="https://www.instagram.com/atharegypt/" target="_blank" rel="noopener">تواصل</a>
 </div>
@@ -1126,7 +1134,14 @@ let products=[
   {id:'wood-frame',name:'إطار حكاية أثر',category:'frame',sub:'إطار خشبي • زخارف ذهبية',image:'assets/wood-frame.webp',tag:'هدية مميزة',desc:'إطار زخرفي غني بالذهب والنقش، مناسب لعرض نص أو صورة لها قيمة وجدانية خاصة.'}
 ];
 let filter='all', selected=null, cart={}, favorites=new Set(), toastTimer=null, searchTerm='';
-try{const saved=JSON.parse(sessionStorage.getItem('athar.inquiry.v1')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))cart=Object.fromEntries(Object.entries(saved).filter(([id,q])=>Number.isInteger(q)&&q>0&&q<1000));const f=JSON.parse(localStorage.getItem('athar.favorites.v1')||'[]');if(Array.isArray(f))favorites=new Set(f.filter(v=>typeof v==='string'))}catch(e){}
+const roomPreview=new URLSearchParams(location.search).get('preview')==='1';
+if(roomPreview)document.querySelectorAll('.room-link').forEach(link=>link.search='?preview=1');
+function restoreInquiry(){
+  try{const saved=JSON.parse(sessionStorage.getItem('athar.inquiry.v1')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))cart=Object.fromEntries(Object.entries(saved).filter(([id,q])=>Number.isInteger(q)&&q>0&&q<1000));}catch{}
+}
+restoreInquiry();
+window.addEventListener('pageshow',event=>{if(event.persisted){restoreInquiry();renderCart()}});
+try{const f=JSON.parse(localStorage.getItem('athar.favorites.v1')||'[]');if(Array.isArray(f))favorites=new Set(f.filter(v=>typeof v==='string'))}catch(e){}
 const $=q=>document.querySelector(q);
 function showToast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
 const escapeHtml=(s)=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1137,7 +1152,7 @@ function addToCart(id){if(!products.some(p=>p.id===id))return;cart[id]=(cart[id]
 function toggleOverlay(on){$('#overlay').classList.toggle('active',on);document.body.classList.toggle('overlay-open',on)}
 function showCart(){closeDialog(false);$('#cartDrawer').classList.add('active');toggleOverlay(true)}
 function closeCart(overlay=true){$('#cartDrawer').classList.remove('active');if(overlay)toggleOverlay(false)}
-function showDialog(id){selected=products.find(p=>p.id===id);if(!selected)return;$('#dialogImage').src=selected.image;$('#dialogImage').alt=selected.name;$('#dialogTitle').textContent=selected.name;$('#dialogDescription').textContent=selected.desc;closeCart(false);$('#productDialog').classList.add('active');toggleOverlay(true)}
+function showDialog(id){selected=products.find(p=>p.id===id);if(!selected)return;$('#dialogImage').src=selected.image;$('#dialogImage').alt=selected.name;$('#dialogTitle').textContent=selected.name;$('#tryPiece').href='room.html?piece='+encodeURIComponent(selected.id)+(roomPreview?'&preview=1':'');$('#dialogDescription').textContent=selected.desc;closeCart(false);$('#productDialog').classList.add('active');toggleOverlay(true)}
 function closeDialog(overlay=true){$('#productDialog').classList.remove('active');if(overlay)toggleOverlay(false)}
 function closeAll(){closeCart(false);closeDialog(false);toggleOverlay(false)}
 $('#categoryTabs')?.addEventListener('click',e=>{const b=e.target.closest('[data-filter]'); if(!b) return; filter=b.dataset.filter; document.querySelectorAll('.chip-btn').forEach(x=>x.classList.toggle('active',x===b)); renderProducts()})
